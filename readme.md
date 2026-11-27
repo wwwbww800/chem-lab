@@ -2,7 +2,11 @@
 
 對應 **108 課綱・高一必修化學** 的互動式網頁複習遊戲。
 <br>
-https://wwwbww800.github.io/chem-lab/
+<a href="https://wwwbww800.github.io/chem-lab/" target="_blank">
+  <button type="button">前往連結</button>
+</a>
+
+
 ---
 
 ## 功能特色
