@@ -1,7 +1,7 @@
 # Chem-Lab：高中化學試煉
 
 對應 **108 課綱・高一必修化學** 的互動式網頁複習遊戲。
-
+https://wwwbww800.github.io/chem-lab/
 ---
 
 ## 功能特色
