@@ -11,23 +11,16 @@
 答題畫面:
 <br>
 <img width="768" height="436" alt="image" src="https://github.com/user-attachments/assets/01ae6ff8-a7ec-4bfa-b422-a55b97679b9b" />
-
 <br>
-
 答題畫面2:
-
+<br>
 <img width="768" height="436" alt="image" src="https://github.com/user-attachments/assets/81b333c9-453b-4bc2-9cc7-0b5c15978618" />
-
 <br>
-
 答錯解析畫面:
-
-<img width="768" height="436" alt="image" src="https://github.com/user-attachments/assets/d600c63f-5e69-4470-9abb-502c1c37711d" />
-
 <br>
-
+<img width="768" height="436" alt="image" src="https://github.com/user-attachments/assets/d600c63f-5e69-4470-9abb-502c1c37711d" />
+<br>
 答題完畢畫面:
-
+<br>
 <img width="463" height="512" alt="image" src="https://github.com/user-attachments/assets/efbea0a3-6bbf-4fc3-b469-0af9f90325f2" />
-
 <br>
