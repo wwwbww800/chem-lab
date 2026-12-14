@@ -1099,7 +1099,7 @@
                 <span class="stage-heading-num stage-num-s3">第三關</span>
                 <span>溶液與化學反應</span>
               </div>
-              <p class="mode-desc">溶液種類與溶解度、調配重量百分濃度與體積莫耳濃度，鹼指示劑滴定、沉澱檢驗與氧化還原</p>
+              <p class="mode-desc">溶液種類與溶解度、調配重量百分濃度與體積莫耳濃度，酸鹼指示劑滴定、沉澱檢驗與氧化還原</p>
             </div>
             <div class="mode-footer" style="color:var(--teal);">開始第三關 →</div>
           </div>
@@ -1214,7 +1214,7 @@
           </div>
 
           <div style="display:flex; flex-direction:column; align-items:center;">
-            <svg id="radar-svg" width="300" height="220" viewBox="0 0 300 220" style="max-width:100%; height:auto;"></svg>
+            <svg id="radar-svg" width="300" height="220" viewBox="-18 0 336 220" style="max-width:100%; height:auto;"></svg>
             <div id="mastery-bars" class="mastery-list" style="width:100%;"></div>
           </div>
         </div>
@@ -1391,7 +1391,7 @@
           ],
           answer: "compound",
           hint: "純蔗糖具有明確分子式 [[C12H22O11]]，由三種元素固定比例組成。",
-          explanation: "純蔗糖具有固定化學式 [[C12H22O11]] 與固定熔點，由碳、氫、氧三種元素化合而成，屬於「化合物」。"
+          explanation: "純蔗糖具有固定化學式 [[C12H22O11]] 與固定組成，由碳、氫、氧三種元素依固定比例化合而成，屬於「化合物」。"
         },
         {
           id: "s1-7",
@@ -1580,7 +1580,7 @@
         { id:"s1-29", unit:"stage1", sec:"1-3", subtype:"dial", prompt:"【分子量】硫酸 [[H2SO4]] 的分子量為多少？（原子量 H=1、S=32、O=16）", unitLabel:"（分子量）", min:0, max:200, step:1, start:50, quickPicks:[49,82,96,98], answer:98, hint:"2 個 H、1 個 S、4 個 O 的原子量總和。", explanation:"分子量 = 1×2 + 32 + 16×4 = 98。" },
         { id:"s1-30", unit:"stage1", sec:"1-3", subtype:"dial", prompt:"【氣體莫耳數】標準狀況（0°C、1 atm）下，11.2 L 的氧氣為多少莫耳？（1 mol 氣體占 22.4 L）", unitLabel:"mol", min:0, max:5, step:0.5, start:1.5, quickPicks:[0.5,1,2,3], answer:0.5, hint:"莫耳數 = 體積 ÷ 22.4。", explanation:"11.2 ÷ 22.4 = 0.5 mol。" },
         { id:"s1-31", unit:"stage1", sec:"1-3", subtype:"dial", prompt:"【質量換算】0.5 mol 的氫氧化鈉（[[NaOH]]，式量 = 40）質量為多少公克？", unitLabel:"g", min:0, max:100, step:5, start:40, quickPicks:[10,20,40,80], answer:20, hint:"質量 = 莫耳數 × 式量。", explanation:"0.5 × 40 = 20 g。" },
-        { id:"s1-32", unit:"stage1", sec:"1-3", subtype:"choice", prompt:"下列各 1 公克的氣體中，何者所含分子數最多？", sample:"相同質量的不同氣體", sampleSub:"分子量 H₂=2、He=4、O₂=32、CO₂=44", bins: opts("[[H2]]","[[He]]","[[O2]]","[[CO2]]"), answer:"a", hint:"質量相同時，分子量愈小，莫耳數愈大。", explanation:"莫耳數 = 質量 ÷ 分子量，[[H2]] 分子量最小（2），莫耳數 0.5 mol 最多。" },
+        { id:"s1-32", unit:"stage1", sec:"1-3", subtype:"choice", prompt:"下列各 1 公克的氣體中，何者所含分子數最多？", sample:"相同質量的不同氣體", sampleSub:"莫耳質量（g/mol）：H₂=2、He=4、O₂=32、CO₂=44", bins: opts("[[H2]]","[[He]]","[[O2]]","[[CO2]]"), answer:"a", hint:"質量相同時，莫耳質量愈小，莫耳數愈大。", explanation:"莫耳數 = 質量 ÷ 莫耳質量，[[H2]] 莫耳質量最小（2 g/mol），莫耳數 0.5 mol 最多。" },
         /* 1-4 原子的結構與元素週期表（補充） */
         { id:"s1-33", unit:"stage1", sec:"1-4", subtype:"choice", prompt:"拉塞福以 α 粒子撞擊金箔的實驗，主要發現了什麼？", sample:"α 粒子散射實驗", sampleSub:"少數粒子大角度偏折", bins: opts("原子核","電子","中子","同位素"), answer:"a", hint:"原子中有一個體積小、帶正電且質量集中的部分。", explanation:"多數 α 粒子直接穿透、少數大角度偏折，顯示原子的正電荷與大部分質量集中於極小的原子核。" },
         { id:"s1-34", unit:"stage1", sec:"1-4", subtype:"choice", prompt:"現代元素週期表是依下列何者的順序排列？", sample:"元素週期表", sampleSub:"門得列夫早期依原子量排列", bins: opts("原子序","原子量","中子數","發現年代"), answer:"a", hint:"也就是原子核中的質子數。", explanation:"現代週期表依原子序（質子數）由小到大排列。" },
@@ -1685,19 +1685,19 @@
         { id:"s2-8", unit:"stage2", sec:"2-1", subtype:"classify", prompt:"請判斷下列物質中主要的化學鍵類型：", sample:"銅線 [[Cu]]", sampleSub:"導電性與延展性良好", bins: opts("金屬鍵","離子鍵","共價鍵"), answer:"a", hint:"金屬原子釋出價電子形成「電子海」。", explanation:"金屬陽離子與可自由移動的價電子之間的吸引力稱為金屬鍵，使金屬能導電、具延展性。" },
         { id:"s2-9", unit:"stage2", sec:"2-1", subtype:"choice", prompt:"固態食鹽不導電，熔融後卻能導電，原因為何？", sample:"離子化合物的導電性", sampleSub:"固態與熔融態比較", bins: opts("熔融後離子可自由移動","熔融後產生自由電子","熔融後變成金屬","固態時不含離子"), answer:"a", hint:"導電需要可移動的帶電粒子。", explanation:"固態時離子固定於晶格中無法移動；熔融後 [[Na^+]] 與 [[Cl^-]] 可自由移動，因而導電。" },
         { id:"s2-10", unit:"stage2", sec:"2-1", subtype:"choice", prompt:"下列何者屬於「共價網狀固體」？", sample:"晶體類型", sampleSub:"原子以共價鍵連成立體網狀結構", bins: opts("二氧化矽 [[SiO2]]","乾冰 [[CO2]]","氯化鉀 [[KCl]]","鐵 [[Fe]]"), answer:"a", hint:"石英的主要成分。", explanation:"[[SiO2]] 中矽與氧以共價鍵連成立體網狀結構，熔點高、硬度大；乾冰則為分子固體。" },
-        { id:"s2-11", unit:"stage2", sec:"2-1", subtype:"dial", prompt:"【共價鍵】一個氮分子（[[N2]]）中，兩個氮原子共用幾對電子？", unitLabel:"對電子", min:0, max:6, step:1, start:1, quickPicks:[1,2,3,4], answer:3, hint:"氮原子有 5 個價電子，需再得到 3 個才達到八隅體。", explanation:"兩個氮原子共用 3 對電子形成參鍵，各自達到八隅體。" },
+        { id:"s2-11", unit:"stage2", sec:"2-1", subtype:"dial", prompt:"【共價鍵】一個氮分子（[[N2]]）中，兩個氮原子共用幾對電子？", unitLabel:"對電子", min:0, max:6, step:1, start:1, quickPicks:[1,2,3,4], answer:3, hint:"氮原子有 5 個價電子，需再共用 3 個才達到八隅體。", explanation:"兩個氮原子共用 3 對電子形成參鍵，各自達到八隅體。" },
         /* 2-2 化學式 */
         { id:"s2-12", unit:"stage2", sec:"2-2", subtype:"choice", prompt:"葡萄糖 [[C6H12O6]] 的「實驗式」為何？", sample:"葡萄糖 [[C6H12O6]]", sampleSub:"實驗式表示原子數最簡整數比", bins: opts("[[CH2O]]","[[C6H12O6]]","[[C3H6O3]]","[[CHO]]"), answer:"a", hint:"將 6 : 12 : 6 約分。", explanation:"C : H : O = 6 : 12 : 6 = 1 : 2 : 1，實驗式為 [[CH2O]]。" },
         { id:"s2-13", unit:"stage2", sec:"2-2", subtype:"choice", prompt:"鋁離子 [[Al^3+]] 與硫酸根離子 [[SO4^2-]] 形成化合物的化學式為何？", sample:"離子化合物的化學式", sampleSub:"正負電荷總和須為零", bins: opts("[[Al2(SO4)3]]","[[AlSO4]]","[[Al3(SO4)2]]","[[Al(SO4)3]]"), answer:"a", hint:"取 3 與 2 的最小公倍數。", explanation:"2 個 [[Al^3+]]（+6）與 3 個 [[SO4^2-]]（−6）電荷抵銷，化學式為 [[Al2(SO4)3]]。" },
         { id:"s2-14", unit:"stage2", sec:"2-2", subtype:"choice", prompt:"下列何者是乙醇的「示性式」？", sample:"乙醇", sampleSub:"示性式可表現出官能基", bins: opts("[[C2H5OH]]","[[C2H6O]]","[[CH3OCH3]]","[[CH3COOH]]"), answer:"a", hint:"乙醇的官能基是羥基 −OH。", explanation:"[[C2H5OH]] 標示出羥基，為示性式；[[C2H6O]] 是分子式，[[CH3OCH3]] 是其同分異構物甲醚。" },
         { id:"s2-15", unit:"stage2", sec:"2-2", subtype:"dial", prompt:"【化學式】1 個單位的氫氧化鈣 [[Ca(OH)2]] 中，共含幾個原子？", unitLabel:"個原子", min:0, max:12, step:1, start:2, quickPicks:[3,4,5,6], answer:5, hint:"括號外的下標要乘入括號內的每個原子。", explanation:"1 個 Ca、2 個 O、2 個 H，共 5 個原子。" },
         { id:"s2-16", unit:"stage2", sec:"2-2", subtype:"dial", prompt:"【分子式】某化合物實驗式為 [[CH2O]]，分子量為 180，其分子式是實驗式的幾倍？", unitLabel:"倍", min:1, max:12, step:1, start:2, quickPicks:[2,3,6,12], answer:6, hint:"實驗式量 = 12 + 2 + 16 = 30。", explanation:"180 ÷ 30 = 6，分子式為 [[C6H12O6]]。" },
-        { id:"s2-17", unit:"stage2", sec:"2-2", subtype:"dial", prompt:"【實驗式】某碳氫化合物含碳 75%、氫 25%（重量百分率），實驗式為 [[CHn]]，n 為多少？（C=12、H=1）", unitLabel:"（n 值）", min:1, max:8, step:1, start:1, quickPicks:[2,3,4,6], answer:4, hint:"各元素質量百分率 ÷ 原子量，得到原子莫耳數比。", explanation:"C : H = 75/12 : 25/1 = 6.25 : 25 = 1 : 4，實驗式為 [[CH4]]。" },
+        { id:"s2-17", unit:"stage2", sec:"2-2", subtype:"dial", prompt:"【實驗式】某碳氫化合物含碳 75%、氫 25%（重量百分率），實驗式為 [[CH_n]]，n 為多少？（C=12、H=1）", unitLabel:"（n 值）", min:1, max:8, step:1, start:1, quickPicks:[2,3,4,6], answer:4, hint:"各元素質量百分率 ÷ 原子量，得到原子莫耳數比。", explanation:"C : H = 75/12 : 25/1 = 6.25 : 25 = 1 : 4，實驗式為 [[CH4]]。" },
         /* 2-3 反應式的平衡與化學計量（補充） */
         { id:"s2-18", unit:"stage2", sec:"2-3", subtype:"balance", prompt:"【反應式平衡】平衡鋁與鹽酸反應之化學反應式（最簡整數比）：", reactants:[{formula:"Al",atoms:{Al:1}},{formula:"HCl",atoms:{H:1,Cl:1}}], products:[{formula:"AlCl3",atoms:{Al:1,Cl:3}},{formula:"H2",atoms:{H:2}}], answer:[2,6,2,3], hint:"[[AlCl3]] 含 3 個 Cl、[[H2]] 含 2 個 H，取最小公倍數 6。", explanation:"平衡式為 2 [[Al]] + 6 [[HCl]] → 2 [[AlCl3]] + 3 [[H2]]。" },
         { id:"s2-19", unit:"stage2", sec:"2-3", subtype:"balance", prompt:"【反應式平衡】平衡乙醇完全燃燒之化學反應式（最簡整數比）：", reactants:[{formula:"C2H5OH",atoms:{C:2,H:6,O:1}},{formula:"O2",atoms:{O:2}}], products:[{formula:"CO2",atoms:{C:1,O:2}},{formula:"H2O",atoms:{H:2,O:1}}], answer:[1,3,2,3], hint:"先平衡 C、H，計算氧時別忘了乙醇本身含 1 個 O。", explanation:"平衡式為 [[C2H5OH]] + 3 [[O2]] → 2 [[CO2]] + 3 [[H2O]]。" },
         { id:"s2-20", unit:"stage2", sec:"2-3", subtype:"balance", prompt:"【反應式平衡】平衡氯酸鉀熱分解之化學反應式（最簡整數比）：", reactants:[{formula:"KClO3",atoms:{K:1,Cl:1,O:3}}], products:[{formula:"KCl",atoms:{K:1,Cl:1}},{formula:"O2",atoms:{O:2}}], answer:[2,2,3], hint:"氧原子左 3、右 2，取最小公倍數 6。", explanation:"平衡式為 2 [[KClO3]] → 2 [[KCl]] + 3 [[O2]]。" },
-        { id:"s2-21", unit:"stage2", sec:"2-3", subtype:"dial", prompt:"【化學計量】依 [[N2]] + 3 [[H2]] → 2 [[NH3]]，6 mol 的氫氣完全反應可生成多少莫耳的氨？", unitLabel:"mol", min:0, max:12, step:1, start:2, quickPicks:[2,3,4,6], answer:4, hint:"[[H2]] : [[NH3]] = 3 : 2。", explanation:"6 × 2/3 = 4 mol。" },
+        { id:"s2-21", unit:"stage2", sec:"2-3", subtype:"dial", prompt:"【化學計量】依 [[N2]] + 3 [[H2]] → 2 [[NH3]]，6 mol 的氫氣與足量氮氣完全反應，可生成多少莫耳的氨？", unitLabel:"mol", min:0, max:12, step:1, start:2, quickPicks:[2,3,4,6], answer:4, hint:"[[H2]] : [[NH3]] = 3 : 2。", explanation:"6 × 2/3 = 4 mol。" },
         { id:"s2-22", unit:"stage2", sec:"2-3", subtype:"dial", prompt:"【限量試劑】依 2 [[H2]] + [[O2]] → 2 [[H2O]]，4 mol 氫氣與 1 mol 氧氣反應，最多生成多少莫耳的水？", unitLabel:"mol", min:0, max:8, step:1, start:1, quickPicks:[1,2,4,5], answer:2, hint:"先找出哪一種反應物先用完。", explanation:"1 mol [[O2]] 只需 2 mol [[H2]]，氧氣為限量試劑，生成 2 mol 水，剩餘 2 mol 氫氣。" },
         { id:"s2-23", unit:"stage2", sec:"2-3", subtype:"dial", prompt:"【質量計量】50 g 的 [[CaCO3]]（式量 100）完全分解：[[CaCO3]] → [[CaO]] + [[CO2]]，可得多少公克的 [[CO2]]（分子量 44）？", unitLabel:"g", min:0, max:50, step:1, start:10, quickPicks:[11,22,28,44], answer:22, hint:"先換算莫耳數，再依係數比換算。", explanation:"50 ÷ 100 = 0.5 mol，生成 0.5 mol [[CO2]] = 22 g。" },
         /* 2-4 化學反應熱 */
@@ -1705,9 +1705,9 @@
         { id:"s2-25", unit:"stage2", sec:"2-4", subtype:"classify", prompt:"請判斷下列反應或過程屬於放熱或吸熱：", sample:"硝酸銨溶於水", sampleSub:"常用於速冷冰袋", bins: opts("吸熱","放熱"), answer:"a", hint:"冰袋摸起來是冷的。", explanation:"硝酸銨溶解時自周圍吸收熱量，使溫度下降，屬於吸熱過程。" },
         { id:"s2-26", unit:"stage2", sec:"2-4", subtype:"classify", prompt:"請判斷下列反應或過程屬於放熱或吸熱：", sample:"植物的光合作用", sampleSub:"[[CO2]] 與水生成葡萄糖和氧氣", bins: opts("吸熱","放熱"), answer:"a", hint:"需要持續吸收陽光。", explanation:"光合作用吸收光能轉為化學能儲存於葡萄糖，屬於吸熱反應。" },
         { id:"s2-27", unit:"stage2", sec:"2-4", subtype:"choice", prompt:"某反應的 ΔH < 0，下列敘述何者正確？", sample:"反應熱 ΔH", sampleSub:"ΔH = 生成物熱含量 − 反應物熱含量", bins: opts("放熱，生成物能量低於反應物","放熱，生成物能量高於反應物","吸熱，生成物能量低於反應物","吸熱，生成物能量高於反應物"), answer:"a", hint:"ΔH 為負，代表系統能量減少。", explanation:"ΔH < 0 表示生成物熱含量小於反應物，多出的能量以熱放出。" },
-        { id:"s2-28", unit:"stage2", sec:"2-4", subtype:"dial", prompt:"【反應熱計量】[[H2]] + ½ [[O2]] → [[H2O]](l)，ΔH = −286 kJ。燃燒 4 g 氫氣（分子量 2）共放出多少 kJ？", unitLabel:"kJ", min:0, max:1200, step:1, start:100, quickPicks:[143,286,572,1144], answer:572, hint:"先求氫氣莫耳數。", explanation:"4 g 氫氣為 2 mol，放熱 2 × 286 = 572 kJ。" },
+        { id:"s2-28", unit:"stage2", sec:"2-4", subtype:"dial", prompt:"【反應熱計量】[[H2]](g) + ½ [[O2]](g) → [[H2O]](l)，ΔH = −286 kJ。燃燒 4 g 氫氣（分子量 2）共放出多少 kJ？", unitLabel:"kJ", min:0, max:1200, step:1, start:100, quickPicks:[143,286,572,1144], answer:572, hint:"先求氫氣莫耳數。", explanation:"4 g 氫氣為 2 mol，放熱 2 × 286 = 572 kJ。" },
         { id:"s2-29", unit:"stage2", sec:"2-4", subtype:"dial", prompt:"【反應熱計量】甲烷的莫耳燃燒熱為放熱 890 kJ/mol。燃燒 8 g 甲烷（分子量 16）放出多少 kJ？", unitLabel:"kJ", min:0, max:2000, step:5, start:100, quickPicks:[223,445,890,1780], answer:445, hint:"8 g 甲烷是幾莫耳？", explanation:"8 ÷ 16 = 0.5 mol，放熱 0.5 × 890 = 445 kJ。" },
-        { id:"s2-30", unit:"stage2", sec:"2-4", subtype:"choice", prompt:"已知 [[H2]] + ½ [[O2]] → [[H2O]](l)，ΔH = −286 kJ，則 [[H2O]](l) → [[H2]] + ½ [[O2]] 的 ΔH 為何？", sample:"反應熱的方向性", sampleSub:"逆反應", bins: opts("+286 kJ","−286 kJ","+572 kJ","0 kJ"), answer:"a", hint:"反應式反向寫，ΔH 變號。", explanation:"逆反應的反應熱大小相同、正負號相反，故 ΔH = +286 kJ。" }
+        { id:"s2-30", unit:"stage2", sec:"2-4", subtype:"choice", prompt:"已知 [[H2]](g) + ½ [[O2]](g) → [[H2O]](l)，ΔH = −286 kJ，則 [[H2O]](l) → [[H2]](g) + ½ [[O2]](g) 的 ΔH 為何？", sample:"反應熱的方向性", sampleSub:"逆反應", bins: opts("+286 kJ","−286 kJ","+572 kJ","0 kJ"), answer:"a", hint:"反應式反向寫，ΔH 變號。", explanation:"逆反應的反應熱大小相同、正負號相反，故 ΔH = +286 kJ。" }
       ],
 
       /* ---------- 第三關：溶液、酸鹼與氧化還原（3-1 ～ 3-5） ---------- */
@@ -1820,14 +1820,14 @@
           initColor: "rgba(148, 163, 184, 0.22)",
           initLabel: "無色澄清含 [[Cl^-]] 水溶液",
           reagents: [
-            { id: "AgNO3", label: "加入硝酸銀 [[AgNO3]]", effect: "white", resultColor: "rgba(226, 232, 240, 0.65)", resultText: "生成白色 AgCl 沉澱" },
+            { id: "AgNO3", label: "加入硝酸銀 [[AgNO3]]", effect: "white", resultColor: "rgba(226, 232, 240, 0.65)", resultText: "生成白色 [[AgCl]] 沉澱" },
             { id: "NaNO3", label: "加入硝酸鈉 [[NaNO3]]", effect: "none", resultColor: "rgba(148, 163, 184, 0.22)", resultText: "無明顯變化" },
             { id: "KCl", label: "加入氯化鉀 [[KCl]]", effect: "none", resultColor: "rgba(148, 163, 184, 0.22)", resultText: "無明顯變化" },
             { id: "HNO3", label: "加入稀硝酸 [[HNO3]]", effect: "none", resultColor: "rgba(148, 163, 184, 0.22)", resultText: "無明顯變化" }
           ],
           answer: "AgNO3",
           hint: "鹵素離子（氯、溴、碘離子）與銀離子（[[Ag^+]]）結合會形成難溶於水的沉澱。",
-          explanation: "銀離子與氯離子結合會產生難溶的白色氯化銀沉澱：[[Ag^+]] + [[Cl^-]] → [[AgCl]](s)，且不溶於稀硝酸。鈉、鉀及硝酸根離子通常皆可溶。"
+          explanation: "銀離子與氯離子結合會產生難溶的白色氯化銀沉澱：[[Ag^+]] + [[Cl^-]] → [[AgCl]](s)，且不溶於稀硝酸。鈉鹽、鉀鹽及硝酸鹽通常皆可溶。"
         },
         {
           id: "s3-8",
@@ -1851,7 +1851,7 @@
         /* 3-1 溶液的種類與特性 */
         { id:"s3-9", unit:"stage3", sec:"3-1", subtype:"choice", prompt:"下列何者屬於「固態溶液」？", sample:"溶液的種類", sampleSub:"溶液不一定是液態", bins: opts("黃銅（銅鋅合金）","空氣","汽水","食鹽水"), answer:"a", hint:"均勻混合且呈固態。", explanation:"黃銅是鋅均勻溶於銅中形成的固態溶液；空氣為氣態溶液，汽水與食鹽水為液態溶液。" },
         { id:"s3-10", unit:"stage3", sec:"3-1", subtype:"choice", prompt:"以雷射光照射時，可觀察到明顯光束路徑（廷得耳效應）的是下列何者？", sample:"廷得耳效應", sampleSub:"膠體粒子可散射光線", bins: opts("稀釋的牛奶","食鹽水","糖水","酒精水溶液"), answer:"a", hint:"找出膠體溶液。", explanation:"牛奶為膠體，粒子大小約 1～1000 nm，可散射光線；真溶液粒子太小，不產生明顯散射。" },
-        { id:"s3-11", unit:"stage3", sec:"3-1", subtype:"choice", prompt:"下列何者溶於水後為「非電解質」？", sample:"電解質與非電解質", sampleSub:"依水溶液能否導電區分", bins: opts("蔗糖","氯化鈉","鹽酸","氫氧化鈉"), answer:"a", hint:"溶解後以分子形式存在，不解離。", explanation:"蔗糖溶於水仍以分子存在，不產生離子，水溶液不導電。" },
+        { id:"s3-11", unit:"stage3", sec:"3-1", subtype:"choice", prompt:"下列何者溶於水後為「非電解質」？", sample:"電解質與非電解質", sampleSub:"依水溶液能否導電區分", bins: opts("蔗糖","氯化鈉","氯化氫","氫氧化鈉"), answer:"a", hint:"溶解後以分子形式存在，不解離。", explanation:"蔗糖溶於水仍以分子存在，不產生離子，水溶液不導電。" },
         { id:"s3-12", unit:"stage3", sec:"3-1", subtype:"classify", prompt:"請判斷下列混合物的類型：", sample:"靜置後會分層沉降的泥水", sampleSub:"顆粒較大，肉眼可見混濁", bins: opts("懸浮液","膠體溶液","真溶液"), answer:"a", hint:"靜置後粒子會沉下來。", explanation:"懸浮液的粒子大於約 1000 nm，靜置後會沉降，可用過濾法分離。" },
         /* 3-2 水溶液的濃度（補充） */
         { id:"s3-13", unit:"stage3", sec:"3-2", subtype:"conc_wt", prompt:"【重量百分濃度調配】燒杯中已有 90 g 純水，請加入適量食鹽（[[NaCl]]），調配出「10% 食鹽水溶液」：", initSolute:0, initSolvent:90, targetPct:10, soluteName:"食鹽", controls:[{label:"+5 g 食鹽",dSolute:5,dSolvent:0},{label:"+10 g 食鹽",dSolute:10,dSolvent:0},{label:"+20 g 純水",dSolute:0,dSolvent:20}], hint:"分母是溶液總重（溶質＋溶劑）。", explanation:"10 ÷ (10 + 90) = 10%，需加入 10 g 食鹽。" },
@@ -1864,14 +1864,14 @@
         { id:"s3-19", unit:"stage3", sec:"3-3", subtype:"choice", prompt:"打開汽水瓶蓋後大量冒泡，主要原因為何？", sample:"氣體的溶解度", sampleSub:"開瓶瞬間壓力改變", bins: opts("壓力下降使 [[CO2]] 溶解度減小","壓力下降使 [[CO2]] 溶解度增大","溫度下降使 [[CO2]] 溶解度減小","水分解產生氣體"), answer:"a", hint:"氣體溶解度與其分壓成正比（亨利定律）。", explanation:"瓶內原以高壓溶入 [[CO2]]，開瓶後壓力下降、溶解度減小，氣體逸出。" },
         { id:"s3-20", unit:"stage3", sec:"3-3", subtype:"choice", prompt:"在某飽和食鹽水中再加入少量食鹽（溫度不變），結果為何？", sample:"飽和溶液", sampleSub:"已達溶解平衡", bins: opts("食鹽沉在底部，濃度不變","食鹽繼續溶解，濃度變大","食鹽沉在底部，濃度變小","整杯溶液立即結晶"), answer:"a", hint:"飽和代表此溫度下已溶到上限。", explanation:"飽和溶液在定溫下濃度固定，再加入的溶質無法淨溶解，沉於底部。" },
         { id:"s3-21", unit:"stage3", sec:"3-3", subtype:"dial", prompt:"【溶解度】某溫度下食鹽的溶解度為 36 g／100 g 水，250 g 水最多可溶解多少公克食鹽？", unitLabel:"g", min:0, max:150, step:1, start:36, quickPicks:[36,72,90,108], answer:90, hint:"溶解量與水量成正比。", explanation:"36 × 250 / 100 = 90 g。" },
-        { id:"s3-22", unit:"stage3", sec:"3-3", subtype:"dial", prompt:"【再結晶】設硝酸鉀在 60°C 溶解度 110 g、20°C 溶解度 32 g（每 100 g 水）。100 g 水的 60°C 飽和溶液冷卻至 20°C，析出多少公克？", unitLabel:"g", min:0, max:150, step:1, start:32, quickPicks:[32,68,78,142], answer:78, hint:"兩溫度溶解度的差。", explanation:"110 − 32 = 78 g。" },
-        { id:"s3-23", unit:"stage3", sec:"3-3", subtype:"beaker_reaction", prompt:"【沉澱檢驗】燒杯中含有「鋇離子（[[Ba^2+]]）」。請選擇適當試劑，使其生成白色硫酸鋇沉澱：", initColor:"rgba(148, 163, 184, 0.22)", initLabel:"無色澄清含 [[Ba^2+]] 水溶液", reagents:[{id:"Na2SO4",label:"加入硫酸鈉 [[Na2SO4]]",effect:"white",resultColor:"rgba(226, 232, 240, 0.65)",resultText:"生成白色 BaSO4 沉澱"},{id:"NaNO3",label:"加入硝酸鈉 [[NaNO3]]",effect:"none",resultColor:"rgba(148, 163, 184, 0.22)",resultText:"無明顯變化"},{id:"KCl",label:"加入氯化鉀 [[KCl]]",effect:"none",resultColor:"rgba(148, 163, 184, 0.22)",resultText:"無明顯變化"}], answer:"Na2SO4", hint:"哪一個試劑含有硫酸根離子？", explanation:"[[Ba^2+]] + [[SO4^2-]] → [[BaSO4]](s)，硫酸鋇為難溶的白色固體。" },
-        { id:"s3-24", unit:"stage3", sec:"3-3", subtype:"beaker_reaction", prompt:"【沉澱反應】燒杯中為硝酸鉛 [[Pb(NO3)2]] 水溶液。請選擇適當試劑，使其生成黃色沉澱：", initColor:"rgba(148, 163, 184, 0.22)", initLabel:"無色 [[Pb(NO3)2]] 水溶液", reagents:[{id:"KI",label:"加入碘化鉀 [[KI]]",effect:"yellow",resultColor:"rgba(250, 204, 21, 0.3)",resultText:"生成黃色 PbI2 沉澱"},{id:"KNO3",label:"加入硝酸鉀 [[KNO3]]",effect:"none",resultColor:"rgba(148, 163, 184, 0.22)",resultText:"無明顯變化"},{id:"HNO3",label:"加入稀硝酸 [[HNO3]]",effect:"none",resultColor:"rgba(148, 163, 184, 0.22)",resultText:"無明顯變化"}], answer:"KI", hint:"鉛離子與某種鹵素離子形成鮮黃色沉澱。", explanation:"[[Pb^2+]] + 2 [[I^-]] → [[PbI2]](s)，碘化鉛為黃色沉澱。" },
+        { id:"s3-22", unit:"stage3", sec:"3-3", subtype:"dial", prompt:"【再結晶】設硝酸鉀在 60°C 溶解度 110 g、20°C 溶解度 32 g（每 100 g 水）。含 100 g 水的 60°C 飽和溶液冷卻至 20°C，析出多少公克？", unitLabel:"g", min:0, max:150, step:1, start:32, quickPicks:[32,68,78,142], answer:78, hint:"兩溫度溶解度的差。", explanation:"110 − 32 = 78 g。" },
+        { id:"s3-23", unit:"stage3", sec:"3-3", subtype:"beaker_reaction", prompt:"【沉澱檢驗】燒杯中含有「鋇離子（[[Ba^2+]]）」。請選擇適當試劑，使其生成白色硫酸鋇沉澱：", initColor:"rgba(148, 163, 184, 0.22)", initLabel:"無色澄清含 [[Ba^2+]] 水溶液", reagents:[{id:"Na2SO4",label:"加入硫酸鈉 [[Na2SO4]]",effect:"white",resultColor:"rgba(226, 232, 240, 0.65)",resultText:"生成白色 [[BaSO4]] 沉澱"},{id:"NaNO3",label:"加入硝酸鈉 [[NaNO3]]",effect:"none",resultColor:"rgba(148, 163, 184, 0.22)",resultText:"無明顯變化"},{id:"KCl",label:"加入氯化鉀 [[KCl]]",effect:"none",resultColor:"rgba(148, 163, 184, 0.22)",resultText:"無明顯變化"}], answer:"Na2SO4", hint:"哪一個試劑含有硫酸根離子？", explanation:"[[Ba^2+]] + [[SO4^2-]] → [[BaSO4]](s)，硫酸鋇為難溶的白色固體。" },
+        { id:"s3-24", unit:"stage3", sec:"3-3", subtype:"beaker_reaction", prompt:"【沉澱反應】燒杯中為硝酸鉛 [[Pb(NO3)2]] 水溶液。請選擇適當試劑，使其生成黃色沉澱：", initColor:"rgba(148, 163, 184, 0.22)", initLabel:"無色 [[Pb(NO3)2]] 水溶液", reagents:[{id:"KI",label:"加入碘化鉀 [[KI]]",effect:"yellow",resultColor:"rgba(250, 204, 21, 0.3)",resultText:"生成黃色 [[PbI2]] 沉澱"},{id:"KNO3",label:"加入硝酸鉀 [[KNO3]]",effect:"none",resultColor:"rgba(148, 163, 184, 0.22)",resultText:"無明顯變化"},{id:"HNO3",label:"加入稀硝酸 [[HNO3]]",effect:"none",resultColor:"rgba(148, 163, 184, 0.22)",resultText:"無明顯變化"}], answer:"KI", hint:"鉛離子與某種鹵素離子形成鮮黃色沉澱。", explanation:"[[Pb^2+]] + 2 [[I^-]] → [[PbI2]](s)，碘化鉛為黃色沉澱。" },
         /* 3-4 水溶液中的酸鹼反應（補充） */
-        { id:"s3-25", unit:"stage3", sec:"3-4", subtype:"ph_titration", prompt:"【酚酞滴定】燒杯內為 pH = 12 的 [[NaOH]] 溶液，已加入酚酞（粉紅色）。請滴加稀鹽酸至粉紅色「完全消失（pH < 8）」：", indicator:"phenolphthalein", initPH:12, checkFn:(ph) => ph < 8, targetDesc:"pH < 8（無色）", hint:"酚酞在酸性與中性皆為無色。", explanation:"加酸中和使 pH 降至 8 以下，酚酞由粉紅色變為無色。" },
-        { id:"s3-26", unit:"stage3", sec:"3-4", subtype:"ph_titration", prompt:"【石蕊指示劑】燒杯內為 pH = 4 的稀酸，加入石蕊呈紅色。請滴加鹼液使其變為「藍色（鹼性）」：", indicator:"litmus", initPH:4, checkFn:(ph) => ph > 7, targetDesc:"pH > 7（藍色鹼性）", hint:"石蕊遇酸呈紅色、遇鹼呈藍色。", explanation:"加鹼使 pH 大於 7，石蕊轉為藍色。" },
+        { id:"s3-25", unit:"stage3", sec:"3-4", subtype:"ph_titration", prompt:"【酚酞滴定】燒杯內為 pH = 12 的 [[NaOH]] 溶液，已加入酚酞（粉紅色）。請滴加稀鹽酸至粉紅色「完全消失（pH ≤ 8）」：", indicator:"phenolphthalein", initPH:12, checkFn:(ph) => ph <= 8, targetDesc:"pH ≤ 8（無色）", hint:"酚酞變色範圍為 pH 8.2～10.0，在 pH < 8.2 時呈無色。", explanation:"加酸中和使 pH 降至 8.2 以下（本實驗 pH ≤ 8），酚酞由粉紅色變為無色。" },
+        { id:"s3-26", unit:"stage3", sec:"3-4", subtype:"ph_titration", prompt:"【石蕊指示劑】燒杯內為 pH = 4 的稀酸，加入石蕊呈紅色。請滴加鹼液使其完全變為「藍色（pH ≥ 9）」：", indicator:"litmus", initPH:4, checkFn:(ph) => ph >= 9, targetDesc:"pH ≥ 9（藍色鹼性）", hint:"石蕊變色範圍約在 pH 5.0～8.0，高於變色範圍（pH ≥ 9）才會明顯呈藍色。", explanation:"石蕊變色範圍約為 pH 4.5～8.3，加鹼使 pH 達 9 以上即呈明顯藍色。" },
         { id:"s3-27", unit:"stage3", sec:"3-4", subtype:"classify", prompt:"請判斷下列物質的水溶液性質分類：", sample:"醋酸 [[CH3COOH]]", sampleSub:"食醋的主要酸性成分", bins: opts("酸","鹼","鹽"), answer:"a", hint:"可部分解離出 [[H^+]]。", explanation:"醋酸在水中部分解離出 [[H^+]]，屬於弱酸；結構中的 −COOH 不會解離出 [[OH^-]]。" },
-        { id:"s3-28", unit:"stage3", sec:"3-4", subtype:"dial", prompt:"【pH 值】25°C 時，某水溶液的 [[H^+]] 濃度為 0.001 M，其 pH 值為多少？", unitLabel:"（pH）", min:0, max:14, step:1, start:7, quickPicks:[1,3,7,11], answer:3, hint:"pH = −log[[[H^+]]]。", explanation:"0.001 = 10⁻³，pH = 3。" },
+        { id:"s3-28", unit:"stage3", sec:"3-4", subtype:"dial", prompt:"【pH 值】25°C 時，某水溶液的 [[H^+]] 濃度為 0.001 M，其 pH 值為多少？", unitLabel:"（pH）", min:0, max:14, step:1, start:7, quickPicks:[1,3,7,11], answer:3, hint:"pH = −log&#91;[[H^+]]&#93;。", explanation:"0.001 = 10⁻³，pH = 3。" },
         { id:"s3-29", unit:"stage3", sec:"3-4", subtype:"dial", prompt:"【中和計量】中和 10 mL 的 0.1 M [[H2SO4]]，需要多少 mL 的 0.1 M [[NaOH]]？", unitLabel:"mL", min:0, max:50, step:5, start:5, quickPicks:[5,10,20,30], answer:20, hint:"硫酸是雙質子酸。", explanation:"[[H^+]] 毫莫耳數 = 0.1 × 10 × 2 = 2，需 2 ÷ 0.1 = 20 mL [[NaOH]]。" },
         /* 3-5 氧化還原反應（補充） */
         { id:"s3-30", unit:"stage3", sec:"3-5", subtype:"choice", prompt:"反應 [[Zn]] + [[Cu^2+]] → [[Zn^2+]] + [[Cu]] 中，何者是「還原劑」？", sample:"鋅銅置換反應", sampleSub:"還原劑本身被氧化", bins: opts("[[Zn]]","[[Cu^2+]]","[[Zn^2+]]","[[Cu]]"), answer:"a", hint:"找出反應物中失去電子者。", explanation:"[[Zn]] 失去電子被氧化，使 [[Cu^2+]] 還原，故 [[Zn]] 為還原劑。" },
@@ -1899,10 +1899,10 @@
         { id:"s4-12", unit:"stage4", sec:"4-2", subtype:"choice", prompt:"在硬水中使用肥皂，清潔力降低的原因為何？", sample:"硬水與肥皂", sampleSub:"硬水含較多礦物質離子", bins: opts("[[Ca^2+]]、[[Mg^2+]] 與肥皂生成沉澱","[[Na^+]] 使肥皂分解","硬水呈強酸性","硬水不含氧氣"), answer:"a", hint:"洗完後常見白色皂垢。", explanation:"鈣、鎂離子與脂肪酸根結合成難溶的皂垢，消耗肥皂。" },
         { id:"s4-13", unit:"stage4", sec:"4-2", subtype:"dial", prompt:"【皂化計量】1 mol 三酸甘油酯完全皂化，需要多少莫耳的 [[NaOH]]？", unitLabel:"mol", min:0, max:6, step:1, start:1, quickPicks:[1,2,3,4], answer:3, hint:"三酸甘油酯含幾個酯基？", explanation:"每個分子含 3 個酯基，需 3 mol [[NaOH]]，生成 3 mol 肥皂與 1 mol 甘油。" },
         /* 4-3 環境與化學 */
-        { id:"s4-14", unit:"stage4", sec:"4-3", subtype:"choice", prompt:"下列何者是造成酸雨的主要污染物？", sample:"酸雨", sampleSub:"一般指 pH 小於 5.0～5.6 的降水", bins: opts("[[SO2]] 與氮氧化物","[[N2]] 與 [[O2]]","甲烷與氬氣","氦氣與氖氣"), answer:"a", hint:"溶於雨水後可形成硫酸與硝酸。", explanation:"硫氧化物與氮氧化物在大氣中反應生成硫酸、硝酸，使雨水 pH 值下降。" },
+        { id:"s4-14", unit:"stage4", sec:"4-3", subtype:"choice", prompt:"下列何者是造成酸雨的主要污染物？", sample:"酸雨", sampleSub:"正常雨水因溶有 [[CO2]] 約 pH 5.6，酸雨一般指 pH 小於 5.0 的降水", bins: opts("[[SO2]] 與氮氧化物","[[N2]] 與 [[O2]]","甲烷與氬氣","氦氣與氖氣"), answer:"a", hint:"溶於雨水後可形成硫酸與硝酸。", explanation:"硫氧化物與氮氧化物在大氣中反應生成硫酸、硝酸，使雨水 pH 值下降。" },
         { id:"s4-15", unit:"stage4", sec:"4-3", subtype:"choice", prompt:"下列何者「不是」主要的溫室氣體？", sample:"溫室效應", sampleSub:"氣體吸收紅外線", bins: opts("[[N2]]","[[CO2]]","[[CH4]]","[[N2O]]"), answer:"a", hint:"大氣中含量最多的氣體幾乎不吸收紅外線。", explanation:"氮氣幾乎不吸收紅外線；二氧化碳、甲烷與氧化亞氮皆為溫室氣體。" },
         { id:"s4-16", unit:"stage4", sec:"4-3", subtype:"choice", prompt:"破壞平流層臭氧層的主要物質為何？", sample:"臭氧層破洞", sampleSub:"紫外線照射量增加", bins: opts("氟氯碳化物","二氧化碳","二氧化硫","氮氣"), answer:"a", hint:"早期常用作冷媒與噴霧推進劑。", explanation:"氟氯碳化物受紫外線分解出氯原子，催化臭氧分解。" },
-        { id:"s4-17", unit:"stage4", sec:"4-3", subtype:"choice", prompt:"水體「優養化」主要與哪些元素的過量排放有關？", sample:"優養化", sampleSub:"藻類大量繁殖、水中溶氧下降", bins: opts("氮與磷","汞與鎘","鈉與氯","氦與氖"), answer:"a", hint:"肥料與含磷清潔劑。", explanation:"氮、磷是植物營養鹽，過量排入水中使藻類暴增，分解時消耗大量溶氧。" },
+        { id:"s4-17", unit:"stage4", sec:"4-3", subtype:"choice", prompt:"水體「優養化」主要與哪些元素的過量排放有關？", sample:"優養化", sampleSub:"藻類大量繁殖、水中溶氧下降", bins: opts("氮與磷","汞與鎘","鈉與氯","氦與氖"), answer:"a", hint:"肥料與含磷清潔劑。", explanation:"氮、磷是植物營養鹽，過量排入水中使藻類暴增，藻類死亡後經微生物分解時消耗大量溶氧。" },
         { id:"s4-18", unit:"stage4", sec:"4-3", subtype:"choice", prompt:"汽車觸媒轉化器可將 [[CO]] 與 [[NO]] 主要轉化為下列何者？", sample:"觸媒轉化器", sampleSub:"以鉑、鈀、銠等為觸媒", bins: opts("[[CO2]] 與 [[N2]]","[[C]] 與 [[NO2]]","[[CH4]] 與 [[NH3]]","[[CO2]] 與 [[HNO3]]"), answer:"a", hint:"轉成毒性較低的穩定氣體。", explanation:"2 [[CO]] + 2 [[NO]] → 2 [[CO2]] + [[N2]]。" },
         { id:"s4-19", unit:"stage4", sec:"4-3", subtype:"choice", prompt:"下列何者最符合「綠色化學」的理念？", sample:"綠色化學", sampleSub:"從源頭減少危害", bins: opts("設計製程，從源頭減少廢棄物","排放前才大量加水稀釋","增加有毒溶劑用量","使用一次性且難分解的材料"), answer:"a", hint:"預防勝於處理。", explanation:"綠色化學強調污染預防、提高原子經濟性、使用較安全的物質與可再生原料。" },
         { id:"s4-20", unit:"stage4", sec:"4-3", subtype:"dial", prompt:"【空氣品質】PM2.5 是指氣動粒徑小於或等於多少微米（μm）的懸浮微粒？", unitLabel:"μm", min:0, max:15, step:0.5, start:5, quickPicks:[1,2.5,10], answer:2.5, hint:"答案就藏在名稱裡。", explanation:"PM2.5 指粒徑 2.5 μm 以下的細懸浮微粒，可深入肺泡。" },
@@ -1924,6 +1924,7 @@
       s = s.replace(/(\d+)_(\d+)([A-Z][a-z]?)/g, "<sup>$1</sup><sub>$2</sub>$3");
       s = s.replace(/\^(\d*[+-])/g, "<sup>$1</sup>");
       s = s.replace(/([A-Za-z\)])(\d+)/g, "$1<sub>$2</sub>");
+      s = s.replace(/([A-Za-z\)])_([a-z])/g, "$1<sub>$2</sub>");
       return s;
     }
 
@@ -1968,6 +1969,7 @@
       catalyst: 0,
       catalystBoostActive: false,
       timerId: null,
+      reactionTimerId: null,
       toastTimerId: null,
       timeLeft: QUESTION_TIME_LIMIT,
       unitStats: newUnitStats(),
@@ -2000,7 +2002,15 @@
       return shuffleArray(picked);
     }
 
+    function clearReactionTimer() {
+      if (state.reactionTimerId) {
+        clearTimeout(state.reactionTimerId);
+        state.reactionTimerId = null;
+      }
+    }
+
     function startGame(mode) {
+      clearReactionTimer();
       state.mode = mode;
 
       if (mode === "all") {
@@ -2028,11 +2038,13 @@
 
     function exitToMenu() {
       stopTimer();
+      clearReactionTimer();
       switchScreen("screen-start");
     }
 
     function backToMenu() {
       stopTimer();
+      clearReactionTimer();
       switchScreen("screen-start");
     }
 
@@ -2120,6 +2132,7 @@
        5. 題目渲染引擎（依據三大關卡動態切換互動介面）
        ========================================================================= */
     function loadCurrentQuestion() {
+      clearReactionTimer();
       const q = state.queue[state.qIndex];
       state.catalystBoostActive = false;
       const hintBox = document.getElementById("hint-box");
@@ -2142,9 +2155,9 @@
     }
 
     const STAGE_INFO = {
-      stage1: { label: "第一關", title: "物質分類與分離" },
-      stage2: { label: "第二關", title: "微觀粒子與反應式" },
-      stage3: { label: "第三關", title: "溶液濃度與酸鹼反應" },
+      stage1: { label: "第一關", title: "物質的組成" },
+      stage2: { label: "第二關", title: "物質間的反應" },
+      stage3: { label: "第三關", title: "溶液與化學反應" },
       stage4: { label: "第四關", title: "生活中的化學" }
     };
 
@@ -2395,7 +2408,7 @@
       if (q.subtype === "conc_wt") {
         state.lab = { solute: q.initSolute, solvent: q.initSolvent };
         arena.innerHTML = `
-          <div class="q-header"><div class="q-meta"><span class="q-stage-title">第三關</span><span>溶液濃度與酸鹼反應（重量百分濃度）</span></div></div>
+          ${stageHeader(q, "重量百分濃度")}
           <div class="q-prompt">${formatChemText(q.prompt)}</div>
           <div class="lab-bench">
             <div class="beaker-stage">
@@ -2427,7 +2440,7 @@
       } else if (q.subtype === "conc_molar") {
         state.lab = { moles: q.initMoles, vol: q.initVol };
         arena.innerHTML = `
-          <div class="q-header"><div class="q-meta"><span class="q-stage-title">第三關</span><span>溶液濃度與酸鹼反應（體積莫耳濃度）</span></div></div>
+          ${stageHeader(q, "體積莫耳濃度")}
           <div class="q-prompt">${formatChemText(q.prompt)}</div>
           <div class="lab-bench">
             <div class="beaker-stage">
@@ -2458,7 +2471,7 @@
       } else if (q.subtype === "ph_titration") {
         state.lab = { ph: q.initPH };
         arena.innerHTML = `
-          <div class="q-header"><div class="q-meta"><span class="q-stage-title">第三關</span><span>溶液濃度與酸鹼反應（滴定與指示劑）</span></div></div>
+          ${stageHeader(q, "滴定與指示劑")}
           <div class="q-prompt">${formatChemText(q.prompt)}</div>
           <div class="lab-bench">
             <div class="beaker-stage">
@@ -2475,10 +2488,10 @@
                 <div class="metric-box"><div class="metric-label">指示劑顯色</div><div id="m-color-name" class="metric-val" style="font-size:15.5px;">--</div></div>
               </div>
               <div class="reagent-buttons">
-                <button class="btn btn-warning" onclick="adjustPH(-2)">滴入強酸 [[HCl]] (−2)</button>
-                <button class="btn" onclick="adjustPH(-1)">微滴稀酸 (−1)</button>
-                <button class="btn" onclick="adjustPH(1)">微滴稀鹼 (+1)</button>
-                <button class="btn btn-primary" onclick="adjustPH(2)">滴入強鹼 [[NaOH]] (+2)</button>
+                <button class="btn btn-warning" onclick="adjustPH(-2)">滴入 [[HCl]]（多量，−2）</button>
+                <button class="btn" onclick="adjustPH(-1)">微滴 [[HCl]]（微量，−1）</button>
+                <button class="btn" onclick="adjustPH(1)">微滴 [[NaOH]]（微量，+1）</button>
+                <button class="btn btn-primary" onclick="adjustPH(2)">滴入 [[NaOH]]（多量，+2）</button>
                 <button class="btn btn-outline" onclick="resetLab()">重置</button>
               </div>
               <div>
@@ -2495,7 +2508,7 @@
         const reagents = shuffleArray(q.reagents);
         state.lab = { chosen: null };
         arena.innerHTML = `
-          <div class="q-header"><div class="q-meta"><span class="q-stage-title">第三關</span><span>溶液濃度與酸鹼反應（沉澱與氧化還原）</span></div></div>
+          ${stageHeader(q, "沉澱與氧化還原")}
           <div class="q-prompt">${formatChemText(q.prompt)}</div>
           <div class="lab-bench">
             <div class="beaker-stage">
@@ -2620,12 +2633,14 @@
 
     function getIndicatorStyle(indicator, ph) {
       if (indicator === "phenolphthalein") {
-        if (ph < 8) return { color: "rgba(203, 213, 225, 0.3)", name: "無色（酸性／中性）" };
-        if (ph === 8) return { color: "rgba(244, 114, 182, 0.35)", name: "淡粉紅色（微鹼）" };
+        if (ph <= 8) return { color: "rgba(203, 213, 225, 0.3)", name: "無色（pH < 8.2）" };
+        if (ph === 9) return { color: "rgba(244, 114, 182, 0.42)", name: "淡粉紅色（變色範圍內）" };
         return { color: "rgba(219, 39, 119, 0.72)", name: "粉紅色（鹼性）" };
       }
-      if (ph <= 6) return { color: "rgba(220, 38, 38, 0.7)", name: "紅色（酸性）" };
+      if (ph <= 5) return { color: "rgba(220, 38, 38, 0.7)", name: "紅色（酸性）" };
+      if (ph === 6) return { color: "rgba(168, 85, 247, 0.58)", name: "偏紅紫色（變色區）" };
       if (ph === 7) return { color: "rgba(124, 58, 237, 0.7)", name: "紫色（中性）" };
+      if (ph === 8) return { color: "rgba(99, 102, 241, 0.65)", name: "偏藍紫色（變色區）" };
       return { color: "rgba(37, 99, 235, 0.74)", name: "藍色（鹼性）" };
     }
 
@@ -2655,13 +2670,15 @@
       prec.className = "precipitate-layer";
       if (r.effect === "white") prec.classList.add("white");
       if (r.effect !== "white" && r.effect !== "none") prec.classList.add(r.effect);
-      document.getElementById("lab-readout").textContent = r.resultText;
+      document.getElementById("lab-readout").innerHTML = formatChemText(r.resultText);
 
       stopTimer();
       const buttons = document.querySelectorAll("#stage-arena .btn");
       buttons.forEach(b => b.disabled = true);
 
-      setTimeout(() => {
+      clearReactionTimer();
+      state.reactionTimerId = setTimeout(() => {
+        state.reactionTimerId = null;
         const correctReagent = q.reagents.find(item => item.id === q.answer);
         handleAnswer(reagentId === q.answer, `正確試劑：${correctReagent.label}`);
       }, 650);
@@ -2838,10 +2855,10 @@
         ${rings}
         ${axes}
         <polygon points="${dataPts}" fill="rgba(30, 58, 95, 0.2)" stroke="#1e3a5f" stroke-width="2" />
-        <text x="150" y="28" fill="#334155" font-size="12" text-anchor="middle" font-weight="700">物質組成</text>
-        <text x="230" y="116" fill="#334155" font-size="12" text-anchor="start" font-weight="700">構造與反應</text>
-        <text x="150" y="203" fill="#334155" font-size="12" text-anchor="middle" font-weight="700">溶液與酸鹼</text>
-        <text x="75" y="116" fill="#334155" font-size="12" text-anchor="end" font-weight="700">生活中的化學</text>
+        <text x="150" y="28" fill="#334155" font-size="12" text-anchor="middle" font-weight="700">物質的組成</text>
+        <text x="228" y="116" fill="#334155" font-size="12" text-anchor="start" font-weight="700">物質間的反應</text>
+        <text x="150" y="203" fill="#334155" font-size="12" text-anchor="middle" font-weight="700">溶液與化學反應</text>
+        <text x="72" y="116" fill="#334155" font-size="12" text-anchor="end" font-weight="700">生活中的化學</text>
       `;
     }
 
@@ -2858,9 +2875,9 @@
 
       const modeName = {
         all: "四單元綜合評量",
-        stage1: "第一關：物質分類與分離",
-        stage2: "第二關：微觀粒子與反應式",
-        stage3: "第三關：溶液濃度與酸鹼反應",
+        stage1: "第一關：物質的組成",
+        stage2: "第二關：物質間的反應",
+        stage3: "第三關：溶液與化學反應",
         stage4: "第四關：生活中的化學"
       }[state.mode];
 
