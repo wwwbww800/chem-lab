@@ -3,25 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chem-Lab：高中化學試煉</title>
+  <title>高一必修化學｜核心觀念演練系統</title>
   <style>
     :root {
-      --bg-deep: #0b1220;
-      --bg-main: #131c2e;
-      --bg-card: #1e293b;
-      --bg-card-hover: #273549;
-      --border: rgba(148, 163, 184, 0.2);
-      --text-main: #f1f5f9;
-      --text-sub: #94a3b8;
-      --accent-blue: #38bdf8;
-      --accent-green: #34d399;
-      --accent-orange: #fb923c;
-      --accent-pink: #f472b6;
-      --accent-purple: #a78bfa;
-      --accent-red: #f87171;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --bg-page: #f3f5f8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #eef2f6;
+      --border: #dce3ec;
+      --border-strong: #cbd5e1;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --navy: #1e3a5f;
+      --navy-hover: #162c49;
+      --navy-soft: #eaf0f7;
+      --slate-blue: #2563eb;
+      --teal: #0f766e;
+      --teal-soft: #e6f4f1;
+      --indigo: #4338ca;
+      --indigo-soft: #eef2ff;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --crimson: #b91c1c;
+      --crimson-soft: #fee2e2;
+      --plum: #9d174d;
+      --plum-soft: #fce7f3;
+
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
     }
 
     * {
@@ -32,68 +47,61 @@
 
     body {
       font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-deep);
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08), transparent 35%),
-        radial-gradient(circle at 85% 85%, rgba(52, 211, 153, 0.08), transparent 35%),
-        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
-      color: var(--text-main);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
       min-height: 100vh;
-      line-height: 1.6;
-      padding: 20px 14px 40px;
+      line-height: 1.65;
+      padding: 28px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
 
     .app-container {
-      max-width: 960px;
+      max-width: 920px;
       margin: 0 auto;
     }
 
     .screen {
       display: none;
-      animation: fadeSlideUp 0.35s ease;
+      animation: fadeIn 0.25s ease;
     }
     .screen.active {
       display: block;
     }
 
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(14px); }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     /* 通用卡片與按鈕 */
     .card {
-      background: var(--bg-card);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow-card);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
+      gap: 6px;
+      padding: 10px 18px;
       border-radius: var(--radius-md);
-      border: 1px solid transparent;
-      font-size: 15px;
+      border: 1px solid var(--border-strong);
+      font-size: 14.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease, opacity 0.2s;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
       font-family: inherit;
-      color: var(--text-main);
-      background: var(--bg-card-hover);
+      color: var(--text-primary);
+      background: var(--bg-surface);
     }
 
     .btn:hover:not(:disabled) {
-      transform: translateY(-2px);
-    }
-    .btn:active:not(:disabled) {
-      transform: translateY(0);
+      background: var(--bg-muted);
+      border-color: #94a3b8;
     }
     .btn:disabled {
       opacity: 0.45;
@@ -101,33 +109,43 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
-      color: #082f49;
-      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.3);
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
     }
     .btn-primary:hover:not(:disabled) {
-      box-shadow: 0 6px 22px rgba(56, 189, 248, 0.45);
+      background: var(--navy-hover);
+      border-color: var(--navy-hover);
     }
 
     .btn-success {
-      background: linear-gradient(135deg, #059669, #34d399);
-      color: #022c22;
-      box-shadow: 0 4px 16px rgba(52, 211, 153, 0.3);
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+    .btn-success:hover:not(:disabled) {
+      background: #115e59;
+      border-color: #115e59;
     }
 
     .btn-warning {
-      background: linear-gradient(135deg, #ea580c, #fb923c);
-      color: #431407;
+      background: #fffbeb;
+      border-color: #d97706;
+      color: #92400e;
+    }
+    .btn-warning:hover:not(:disabled) {
+      background: #fef3c7;
     }
 
     .btn-outline {
       background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
     }
     .btn-outline:hover:not(:disabled) {
-      border-color: var(--accent-blue);
-      color: var(--accent-blue);
+      border-color: var(--navy);
+      color: var(--navy);
+      background: var(--bg-subtle);
     }
 
     .chem {
@@ -143,35 +161,36 @@
     /* ========== 主選單 START_SCREEN ========== */
     .hero-header {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
     }
 
     .hero-badge {
       display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--accent-blue);
-      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--navy-soft);
+      border: 1px solid #cbd9ea;
+      color: var(--navy);
+      font-size: 12.5px;
       font-weight: 600;
+      letter-spacing: 0.04em;
       margin-bottom: 12px;
     }
 
     .hero-title {
-      font-size: clamp(26px, 4.5vw, 38px);
+      font-size: clamp(24px, 3.8vw, 32px);
       font-weight: 800;
-      letter-spacing: 0.03em;
-      background: linear-gradient(90deg, #f8fafc, #38bdf8, #34d399);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
       margin-bottom: 8px;
     }
 
     .hero-subtitle {
-      color: var(--text-sub);
+      color: var(--text-secondary);
       font-size: 15px;
-      max-width: 620px;
+      max-width: 600px;
       margin: 0 auto;
     }
 
@@ -182,14 +201,12 @@
     }
 
     .mode-card {
-      background: var(--bg-main);
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
+      border-radius: 12px;
+      padding: 22px 24px;
       cursor: pointer;
-      transition: all 0.22s ease;
-      position: relative;
-      overflow: hidden;
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -197,198 +214,207 @@
     }
 
     .mode-card:hover {
-      border-color: var(--accent-blue);
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.14);
+      border-color: var(--navy);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-md);
     }
 
     .mode-card.full-trial {
       grid-column: 1 / -1;
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(16, 185, 129, 0.14));
-      border-color: rgba(56, 189, 248, 0.45);
+      background: #f5f8fc;
+      border: 1.5px solid #b8cae0;
+    }
+    .mode-card.full-trial:hover {
+      border-color: var(--navy);
+      background: #ffffff;
     }
 
     .mode-tag {
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: var(--radius-sm);
       width: fit-content;
       display: inline-block;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
     }
-    .tag-s1 { background: rgba(56, 189, 248, 0.18); color: var(--accent-blue); }
-    .tag-s2 { background: rgba(167, 139, 250, 0.18); color: var(--accent-purple); }
-    .tag-s3 { background: rgba(52, 211, 153, 0.18); color: var(--accent-green); }
-    .tag-all { background: rgba(251, 146, 60, 0.22); color: var(--accent-orange); }
+    .tag-s1 { background: var(--navy-soft); color: var(--navy); }
+    .tag-s2 { background: var(--indigo-soft); color: var(--indigo); }
+    .tag-s3 { background: var(--teal-soft); color: var(--teal); }
+    .tag-s4 { background: var(--plum-soft); color: var(--plum); }
+    .tag-all { background: var(--amber-soft); color: var(--amber); }
 
     .mode-title {
-      font-size: clamp(20px, 2.6vw, 24px);
-      font-weight: 800;
+      font-size: clamp(19px, 2.3vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
       display: flex;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
       line-height: 1.35;
       margin-bottom: 6px;
     }
 
     .stage-heading-num {
-      font-size: clamp(26px, 3.4vw, 32px);
-      font-weight: 900;
+      font-size: clamp(24px, 3vw, 29px);
+      font-weight: 800;
       letter-spacing: 0.04em;
     }
-    .stage-num-s1 { color: var(--accent-blue); }
-    .stage-num-s2 { color: var(--accent-purple); }
-    .stage-num-s3 { color: var(--accent-green); }
-    .stage-num-all { color: var(--accent-orange); }
+    .stage-num-s1 { color: var(--navy); }
+    .stage-num-s2 { color: var(--indigo); }
+    .stage-num-s3 { color: var(--teal); }
+    .stage-num-s4 { color: var(--plum); }
+    .stage-num-all { color: var(--amber); }
 
     .mode-desc {
       font-size: 14px;
-      color: var(--text-sub);
+      color: var(--text-secondary);
     }
 
-    /* ========== 戰鬥抬頭顯示器 HUD ========== */
+    .mode-footer {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ========== 狀態列 HUD ========== */
     .hud-bar {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
-      gap: 14px;
+      gap: 18px;
       align-items: center;
-      margin-bottom: 16px;
-      padding: 16px 20px;
+      margin-bottom: 14px;
+      padding: 16px 22px;
     }
 
     .hud-block {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .hud-label {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
-      color: var(--text-sub);
+      font-size: 12.5px;
+      color: var(--text-secondary);
       font-weight: 600;
     }
 
     .bar-track {
-      height: 10px;
-      background: var(--bg-deep);
+      height: 8px;
+      background: var(--bg-muted);
       border-radius: 999px;
       overflow: hidden;
-      border: 1px solid var(--border);
     }
 
     .bar-fill {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.35s ease;
     }
-    .fill-hp { background: linear-gradient(90deg, #ef4444, #f472b6); }
-    .fill-boss { background: linear-gradient(90deg, #f97316, #facc15); }
-    .fill-catalyst { background: linear-gradient(90deg, #06b6d4, #34d399); }
+    .fill-hp { background: #dc2626; }
+    .fill-progress { background: var(--navy); }
+    .fill-hint { background: var(--teal); }
 
     .hud-center {
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
+      padding: 0 12px;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
     }
 
     .timer-pill {
       font-size: 20px;
-      font-weight: 800;
-      padding: 4px 16px;
-      border-radius: 999px;
-      background: var(--bg-deep);
-      border: 1px solid var(--border);
-      color: var(--accent-blue);
-      min-width: 96px;
+      font-weight: 700;
+      padding: 3px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--navy);
+      min-width: 86px;
       font-variant-numeric: tabular-nums;
     }
     .timer-pill.danger {
-      color: var(--accent-red);
-      border-color: var(--accent-red);
-      animation: pulseWarn 0.8s infinite;
-    }
-
-    @keyframes pulseWarn {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
+      color: var(--crimson);
+      border-color: #fca5a5;
+      background: var(--crimson-soft);
     }
 
     .combo-badge {
       font-size: 12px;
-      font-weight: 700;
-      color: var(--accent-orange);
+      font-weight: 600;
+      color: var(--text-muted);
     }
 
-    /* 魔王橫幅 */
-    .boss-banner {
+    /* 單元導覽橫幅 */
+    .unit-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       padding: 14px 20px;
-      margin-bottom: 16px;
-      background: linear-gradient(90deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+      margin-bottom: 14px;
+      background: var(--bg-surface);
       border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
       border-radius: var(--radius-md);
-      position: relative;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
     }
 
-    .boss-info {
+    .unit-banner.hit {
+      border-left-color: var(--teal);
+      background: #f4fbf9;
+    }
+
+    .unit-info {
       display: flex;
       align-items: center;
       gap: 14px;
     }
 
-    .boss-avatar {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
-      background: rgba(251, 146, 60, 0.14);
-      border: 1px solid rgba(251, 146, 60, 0.35);
+    .unit-badge-box {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--navy-soft);
+      border: 1px solid #cbd9ea;
+      color: var(--navy);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
+      font-size: 15px;
+      font-weight: 800;
       flex-shrink: 0;
+      letter-spacing: 0.02em;
     }
 
-    .boss-banner.hit {
-      animation: bossShake 0.4s ease;
-      border-color: var(--accent-green);
-      box-shadow: 0 0 22px rgba(52, 211, 153, 0.3);
-    }
-    @keyframes bossShake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px); }
-      50% { transform: translateX(8px); }
-      75% { transform: translateX(-4px); }
-    }
-
-    .boss-actions {
+    .unit-actions {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .catalyst-btn {
+    .hint-btn {
       font-size: 13px;
       padding: 8px 14px;
     }
-    .catalyst-btn.ready {
-      background: linear-gradient(135deg, #06b6d4, #34d399);
-      color: #022c22;
-      animation: glowReady 1.5s infinite;
+    .hint-btn.ready {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
     }
-    @keyframes glowReady {
-      0%, 100% { box-shadow: 0 0 8px rgba(52, 211, 153, 0.4); }
-      50% { box-shadow: 0 0 20px rgba(56, 189, 248, 0.75); }
+    .hint-btn.ready:hover:not(:disabled) {
+      background: #115e59;
     }
 
     .hint-box {
@@ -396,14 +422,14 @@
       margin-bottom: 14px;
       padding: 12px 16px;
       border-radius: var(--radius-md);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #bae6fd;
+      background: var(--teal-soft);
+      border: 1px solid #99d6c9;
+      color: #134e4a;
       font-size: 14px;
     }
     .hint-box.show {
       display: block;
-      animation: fadeSlideUp 0.25s ease;
+      animation: fadeIn 0.2s ease;
     }
 
     /* ========== 關卡主要互動區 ========== */
@@ -417,126 +443,122 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
       gap: 10px;
       flex-wrap: wrap;
     }
 
     .q-meta {
-      font-size: 16px;
-      color: var(--accent-blue);
-      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-secondary);
+      font-weight: 600;
       display: flex;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
     }
 
     .q-stage-title {
-      font-size: 24px;
-      font-weight: 900;
+      font-size: 22px;
+      font-weight: 800;
       letter-spacing: 0.04em;
-      color: #f8fafc;
-      background: rgba(56, 189, 248, 0.18);
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--navy);
+      background: var(--navy-soft);
+      border: 1px solid #cbd9ea;
       padding: 2px 14px;
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
     }
 
     .q-prompt {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
+      color: var(--text-primary);
       margin-bottom: 20px;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
-    /* --- 第一關：輸送帶拖曳分類 --- */
+    /* --- 第一關：拖曳／點擊分類 --- */
     .conveyor-zone {
-      background: var(--bg-main);
-      border: 1px dashed rgba(56, 189, 248, 0.45);
-      border-radius: 16px;
-      padding: 20px;
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
       text-align: center;
       margin-bottom: 22px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .conveyor-belt {
-      height: 8px;
-      margin-top: 14px;
-      border-radius: 999px;
-      background: repeating-linear-gradient(
-        90deg,
-        rgba(56, 189, 248, 0.35) 0 18px,
-        rgba(30, 41, 59, 0.8) 18px 36px
-      );
-      background-size: 36px 8px;
-      animation: beltMove 1.4s linear infinite;
-    }
-    @keyframes beltMove {
-      from { background-position: 0 0; }
-      to { background-position: 36px 0; }
     }
 
     .sample-card {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      padding: 16px 28px;
-      background: linear-gradient(145deg, #273549, #1e293b);
-      border: 2px solid var(--accent-blue);
-      border-radius: 16px;
+      gap: 4px;
+      padding: 16px 32px;
+      background: var(--bg-surface);
+      border: 2px solid var(--navy);
+      border-radius: var(--radius-md);
       cursor: grab;
       user-select: none;
-      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.2);
-      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
       max-width: 100%;
     }
-    .sample-card:active { cursor: grabbing; transform: scale(0.97); }
+    .sample-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+    .sample-card:active { cursor: grabbing; transform: scale(0.98); }
     .sample-card.dragging { opacity: 0.55; }
-    .sample-name { font-size: 21px; font-weight: 800; color: #f8fafc; }
-    .sample-sub { font-size: 13px; color: var(--text-sub); }
+    .sample-name { font-size: 21px; font-weight: 800; color: var(--text-primary); }
+    .sample-sub { font-size: 13px; color: var(--text-secondary); }
+    .sample-drag-hint { font-size: 12px; color: var(--text-muted); margin-top: 10px; }
 
     .bins-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 14px;
     }
 
     .beaker-bin {
-      background: var(--bg-main);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 14px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 20px 14px;
       text-align: center;
       cursor: pointer;
-      transition: all 0.2s ease;
-      position: relative;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
     }
     .beaker-bin:hover, .beaker-bin.drag-over {
-      border-color: var(--accent-green);
-      background: rgba(52, 211, 153, 0.1);
-      transform: translateY(-4px);
+      border-color: var(--navy);
+      background: var(--navy-soft);
     }
-    .bin-icon { font-size: 30px; margin-bottom: 6px; display: block; }
-    .bin-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
-    .bin-hint { font-size: 12px; color: var(--text-sub); }
+    .bin-code {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--bg-surface);
+      border: 1px solid #cbd9ea;
+      border-radius: var(--radius-sm);
+      padding: 2px 8px;
+      margin-bottom: 8px;
+    }
+    .bin-title { font-size: 16.5px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+    .bin-hint { font-size: 12.5px; color: var(--text-secondary); }
 
-    /* --- 第二關：天平平衡 & 莫耳轉盤 --- */
+    /* --- 第二關：天平平衡 & 數值轉盤 --- */
     .balance-visual {
       display: flex;
       flex-direction: column;
       align-items: center;
       margin-bottom: 20px;
-      background: var(--bg-main);
-      border-radius: 16px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
       padding: 16px;
       border: 1px solid var(--border);
     }
 
     .balance-beam-group {
-      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
       transform-origin: 180px 55px;
     }
 
@@ -544,26 +566,27 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       margin-top: 10px;
     }
 
     .atom-chip {
-      padding: 5px 12px;
-      border-radius: 999px;
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
       font-size: 13px;
       font-weight: 600;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
     }
     .atom-chip.balanced {
-      border-color: var(--accent-green);
-      color: var(--accent-green);
-      background: rgba(52, 211, 153, 0.12);
+      border-color: #99d6c9;
+      color: var(--teal);
+      background: var(--teal-soft);
     }
     .atom-chip.unbalanced {
-      border-color: var(--accent-orange);
-      color: var(--accent-orange);
+      border-color: #fcd34d;
+      color: var(--amber);
+      background: #fffbeb;
     }
 
     .equation-row {
@@ -579,44 +602,44 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--bg-main);
-      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
       padding: 8px 12px;
-      border-radius: 12px;
+      border-radius: var(--radius-md);
     }
 
     .coeff-btn {
       width: 30px;
       height: 30px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-card-hover);
-      color: var(--text-main);
-      font-size: 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
-    .coeff-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+    .coeff-btn:hover { border-color: var(--navy); color: var(--navy); background: var(--navy-soft); }
 
     .coeff-val {
       min-width: 24px;
       text-align: center;
       font-size: 19px;
       font-weight: 800;
-      color: var(--accent-blue);
+      color: var(--navy);
     }
 
-    .eq-formula { font-size: 20px; margin-left: 4px; }
-    .eq-op { font-size: 22px; font-weight: 800; color: var(--text-sub); }
+    .eq-formula { font-size: 20px; margin-left: 4px; color: var(--text-primary); }
+    .eq-op { font-size: 20px; font-weight: 700; color: var(--text-muted); }
 
-    /* 數位轉盤（原子結構與莫耳換算） */
+    /* 數值設定盤 */
     .dial-panel {
-      background: var(--bg-main);
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: var(--radius-md);
       padding: 24px;
       text-align: center;
     }
@@ -624,32 +647,32 @@
     .dial-display {
       display: inline-flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       margin: 14px 0 20px;
     }
 
     .dial-btn {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-main);
-      font-size: 26px;
-      font-weight: 700;
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 24px;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.15s;
     }
-    .dial-btn:hover { border-color: var(--accent-blue); background: var(--bg-card-hover); }
+    .dial-btn:hover { border-color: var(--navy); background: var(--navy-soft); color: var(--navy); }
 
     .dial-number {
-      min-width: 110px;
-      font-size: 42px;
+      min-width: 112px;
+      font-size: 40px;
       font-weight: 800;
-      color: var(--accent-blue);
-      background: var(--bg-deep);
-      border: 2px solid rgba(56, 189, 248, 0.4);
-      border-radius: 16px;
+      color: var(--navy);
+      background: var(--bg-surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
       padding: 8px 18px;
       font-variant-numeric: tabular-nums;
     }
@@ -663,25 +686,25 @@
     }
     .quick-chip {
       padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-sub);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
       cursor: pointer;
       font-size: 14px;
       font-weight: 600;
     }
-    .quick-chip:hover { color: var(--accent-blue); border-color: var(--accent-blue); }
+    .quick-chip:hover { color: var(--navy); border-color: var(--navy); background: var(--navy-soft); }
 
-    /* --- 第三關：滴定管與互動燒杯 --- */
+    /* --- 第三關：滴定與互動燒杯 --- */
     .lab-bench {
       display: grid;
       grid-template-columns: 240px 1fr;
       gap: 24px;
       align-items: center;
-      background: var(--bg-main);
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: var(--radius-md);
       padding: 22px;
     }
 
@@ -693,43 +716,44 @@
     }
 
     .burette-tip {
-      width: 16px;
-      height: 36px;
-      background: linear-gradient(90deg, #475569, #94a3b8, #475569);
-      border-radius: 4px 4px 8px 8px;
+      width: 14px;
+      height: 34px;
+      background: linear-gradient(90deg, #94a3b8, #cbd5e1, #94a3b8);
+      border: 1px solid #64748b;
+      border-radius: 3px 3px 6px 6px;
       position: relative;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .liquid-drop {
       position: absolute;
-      top: 34px;
+      top: 32px;
       left: 50%;
-      width: 10px;
-      height: 14px;
-      background: var(--accent-blue);
+      width: 9px;
+      height: 13px;
+      background: #0284c7;
       border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
       transform: translateX(-50%);
       opacity: 0;
     }
     .liquid-drop.falling {
-      animation: dropFall 0.45s ease-in;
+      animation: dropFall 0.42s ease-in;
     }
     @keyframes dropFall {
-      0% { top: 34px; opacity: 1; }
-      100% { top: 105px; opacity: 0; }
+      0% { top: 32px; opacity: 1; }
+      100% { top: 102px; opacity: 0; }
     }
 
     .beaker-glass {
       width: 150px;
       height: 165px;
-      border: 3px solid rgba(226, 232, 240, 0.55);
+      border: 2.5px solid #64748b;
       border-top: none;
-      border-radius: 0 0 22px 22px;
+      border-radius: 0 0 18px 18px;
       position: relative;
       overflow: hidden;
-      background: rgba(15, 23, 42, 0.6);
-      box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.06);
+      background: #e9eff5;
+      box-shadow: inset 0 0 12px rgba(15, 23, 42, 0.06);
     }
 
     .beaker-marks {
@@ -745,9 +769,10 @@
     }
     .beaker-marks span {
       display: block;
-      width: 14px;
-      height: 2px;
-      background: rgba(226, 232, 240, 0.45);
+      width: 12px;
+      height: 1.5px;
+      background: #64748b;
+      opacity: 0.55;
     }
 
     .beaker-liquid {
@@ -756,27 +781,27 @@
       left: 0;
       right: 0;
       height: 45%;
-      background: rgba(56, 189, 248, 0.55);
-      transition: height 0.45s ease, background-color 0.5s ease;
+      background: rgba(14, 116, 144, 0.5);
+      transition: height 0.4s ease, background-color 0.45s ease;
     }
 
     .bubble {
       position: absolute;
       bottom: 6px;
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.45);
-      animation: riseBubble 2.4s infinite ease-in;
+      background: rgba(255, 255, 255, 0.55);
+      animation: riseBubble 2.6s infinite ease-in;
     }
-    .bubble:nth-child(1) { left: 22%; animation-delay: 0s; width: 6px; height: 6px; }
-    .bubble:nth-child(2) { left: 52%; animation-delay: 0.8s; width: 9px; height: 9px; }
-    .bubble:nth-child(3) { left: 74%; animation-delay: 1.5s; width: 7px; height: 7px; }
+    .bubble:nth-child(1) { left: 22%; animation-delay: 0s; width: 5px; height: 5px; }
+    .bubble:nth-child(2) { left: 52%; animation-delay: 0.9s; width: 8px; height: 8px; }
+    .bubble:nth-child(3) { left: 74%; animation-delay: 1.6s; width: 6px; height: 6px; }
 
     @keyframes riseBubble {
       0% { transform: translateY(0) scale(0.8); opacity: 0; }
-      30% { opacity: 0.7; }
-      100% { transform: translateY(-90px) scale(1.2); opacity: 0; }
+      30% { opacity: 0.65; }
+      100% { transform: translateY(-85px) scale(1.15); opacity: 0; }
     }
 
     .precipitate-layer {
@@ -785,30 +810,41 @@
       left: 0;
       right: 0;
       height: 0;
-      transition: height 0.7s ease;
+      transition: height 0.65s ease;
       z-index: 2;
     }
     .precipitate-layer.white {
-      height: 26px;
-      background: radial-gradient(circle at 20% 40%, #fff, #e2e8f0 60%, #cbd5e1);
-      opacity: 0.92;
+      height: 28px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 65%, #e2e8f0 100%);
+      border-top: 2px dashed #94a3b8;
+    }
+    .precipitate-layer.yellow {
+      height: 28px;
+      background: linear-gradient(180deg, #fde047 0%, #facc15 65%, #eab308 100%);
+      border-top: 2px dashed #ca8a04;
+    }
+    .precipitate-layer.silver {
+      height: 24px;
+      background: linear-gradient(180deg, #e5e7eb 0%, #9ca3af 60%, #d1d5db 100%);
+      border-top: 1.5px solid #6b7280;
     }
     .precipitate-layer.copper {
-      height: 22px;
-      background: radial-gradient(circle at 30% 40%, #fb923c, #c2410c 70%, #7c2d12);
-      opacity: 0.92;
+      height: 24px;
+      background: linear-gradient(180deg, #d97706 0%, #b45309 65%, #7c2d12 100%);
+      border-top: 1.5px solid #92400e;
     }
 
     .lab-readout {
       margin-top: 12px;
       font-size: 13px;
-      color: var(--text-sub);
+      color: var(--text-secondary);
       text-align: center;
-      background: var(--bg-card);
+      background: var(--bg-surface);
       padding: 8px 12px;
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       width: 100%;
+      font-weight: 600;
     }
 
     .lab-controls {
@@ -824,23 +860,23 @@
     }
 
     .metric-box {
-      background: var(--bg-card);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       padding: 10px 14px;
     }
-    .metric-label { font-size: 12px; color: var(--text-sub); }
-    .metric-val { font-size: 18px; font-weight: 800; color: var(--accent-blue); }
+    .metric-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .metric-val { font-size: 18px; font-weight: 700; color: var(--navy); }
 
     .reagent-buttons {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 9px;
     }
 
     .inline-notice {
       font-size: 13.5px;
-      color: var(--accent-orange);
+      color: var(--amber);
       min-height: 20px;
       font-weight: 600;
     }
@@ -849,8 +885,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -859,44 +895,44 @@
     }
     .modal-backdrop.open {
       display: flex;
-      animation: fadeSlideUp 0.2s ease;
+      animation: fadeIn 0.18s ease;
     }
 
     .modal-card {
-      max-width: 560px;
+      max-width: 540px;
       width: 100%;
-      background: var(--bg-card);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: var(--radius-lg);
       padding: 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.22);
     }
 
     .modal-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
+      display: inline-block;
+      font-size: 13px;
       font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
     }
-    .status-err { background: rgba(248, 113, 113, 0.16); color: var(--accent-red); }
+    .status-err { background: var(--crimson-soft); color: var(--crimson); }
 
     .modal-title {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 800;
-      margin-bottom: 10px;
+      color: var(--text-primary);
+      margin-bottom: 8px;
     }
 
     .lab-note {
-      background: var(--bg-main);
-      border-left: 4px solid var(--accent-blue);
+      background: var(--bg-subtle);
+      border-left: 3.5px solid var(--navy);
       padding: 14px 16px;
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       margin: 14px 0 20px;
       font-size: 15px;
+      color: var(--text-primary);
       line-height: 1.65;
     }
 
@@ -905,25 +941,24 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 20px;
-      margin: 20px 0;
+      margin: 22px 0;
       align-items: center;
     }
 
     .rank-box {
       text-align: center;
-      padding: 20px;
-      background: var(--bg-main);
-      border-radius: 16px;
+      padding: 22px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
       border: 1px solid var(--border);
     }
 
     .rank-letter {
-      font-size: 64px;
-      font-weight: 900;
+      font-size: 58px;
+      font-weight: 800;
       line-height: 1.1;
-      background: linear-gradient(135deg, #38bdf8, #34d399);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--navy);
+      margin: 4px 0;
     }
 
     .stats-row {
@@ -934,32 +969,33 @@
     }
 
     .stat-pill {
-      background: var(--bg-card);
-      border-radius: 10px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-sm);
       padding: 10px 8px;
       border: 1px solid var(--border);
     }
-    .stat-pill .val { font-size: 20px; font-weight: 800; color: var(--accent-blue); }
-    .stat-pill .lbl { font-size: 12px; color: var(--text-sub); }
+    .stat-pill .val { font-size: 19px; font-weight: 800; color: var(--navy); }
+    .stat-pill .lbl { font-size: 12px; color: var(--text-muted); }
 
     .mastery-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-top: 12px;
+      gap: 12px;
+      margin-top: 10px;
     }
 
     .wrong-list {
-      margin-top: 20px;
+      margin-top: 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .wrong-item {
-      background: var(--bg-main);
-      border: 1px solid rgba(248, 113, 113, 0.3);
-      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--crimson);
+      border-radius: var(--radius-sm);
       padding: 14px 16px;
       font-size: 14px;
     }
@@ -967,8 +1003,8 @@
     .report-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 22px;
+      gap: 10px;
+      margin-top: 24px;
       justify-content: center;
     }
 
@@ -976,17 +1012,18 @@
       position: fixed;
       bottom: 24px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--accent-green);
-      color: #022c22;
-      font-weight: 700;
-      padding: 10px 22px;
-      border-radius: 999px;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--text-primary);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.25s ease;
+      transition: all 0.22s ease;
       z-index: 200;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
     }
     .toast.show {
       opacity: 1;
@@ -999,9 +1036,16 @@
       }
       .hud-bar {
         grid-template-columns: 1fr;
-        gap: 10px;
+        gap: 12px;
       }
-      .boss-banner {
+      .hud-center {
+        border-left: none;
+        border-right: none;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 10px 0;
+      }
+      .unit-banner {
         flex-direction: column;
         align-items: flex-start;
       }
@@ -1017,148 +1061,160 @@
     <!-- ==================== 畫面一：主選單 ==================== -->
     <section id="screen-start" class="screen active">
       <div class="hero-header">
-        <span class="hero-badge">108 課綱・高一必修化學／化學(全)</span>
-        <h1 class="hero-title">Chem-Lab：高中化學試煉</h1>
-        <p class="hero-subtitle">你是一位見習煉金術師，請你運用物質組成、微觀反應與溶液酸鹼知識，擊敗各章節的迷思概念魔王！</p>
+      
+        <h1 class="hero-title">化學觀念演練程式</h1>
+        <p class="hero-subtitle">範圍:物質的組成、物質間的反應、溶液 酸鹼與氧化還原、生活中的化學</p>
       </div>
 
       <div class="card">
         <div class="mode-grid">
           <div class="mode-card" onclick="startGame('stage1')">
             <div>
-              <span class="mode-tag tag-s1">單元一・物質的組成</span>
+              <span class="mode-tag tag-s1">單元一</span>
               <div class="mode-title">
                 <span class="stage-heading-num stage-num-s1">第一關</span>
-                <span>物質分類與分離塔</span>
+                <span>物質的組成</span>
               </div>
-              <p class="mode-desc">【輸送帶拖曳／點擊分類】複習純物質、混合物、物理／化學變化與四大分離技術。</p>
+              <p class="mode-desc">純物質、混合物、物理與化學變化、分離技術、道耳頓原子說、原子量與莫耳數、原子結構與週期表</p>
             </div>
-            <div style="font-size:13px; color:var(--accent-blue); font-weight:600;">挑戰魔王：渾沌混合魔像 →</div>
+            <div class="mode-footer">開始第一關 →</div>
           </div>
 
           <div class="mode-card" onclick="startGame('stage2')">
             <div>
-              <span class="mode-tag tag-s2">單元二・物質的構造與反應</span>
+              <span class="mode-tag tag-s2">單元二</span>
               <div class="mode-title">
                 <span class="stage-heading-num stage-num-s2">第二關</span>
-                <span>微觀粒子反應爐</span>
+                <span>物質間的反應</span>
               </div>
-              <p class="mode-desc">【天平係數平衡 & 莫耳轉盤】練習反應式平衡、原子結構、同位素與莫耳數換算。</p>
+              <p class="mode-desc">化學鍵、化學式、反應式平衡與化學計量、化學反應熱</p>
             </div>
-            <div style="font-size:13px; color:var(--accent-purple); font-weight:600;">挑戰魔王：失衡粒子巨核 →</div>
+            <div class="mode-footer" style="color:var(--indigo);">開始第二關 →</div>
           </div>
 
-          <div class="mode-card" onclick="startGame('stage3')" style="grid-column: 1 / -1;">
+          <div class="mode-card" onclick="startGame('stage3')">
             <div>
-              <span class="mode-tag tag-s3">單元三・溶液與化學反應</span>
+              <span class="mode-tag tag-s3">單元三</span>
               <div class="mode-title">
                 <span class="stage-heading-num stage-num-s3">第三關</span>
-                <span>溶液調配與酸鹼戰</span>
+                <span>溶液與化學反應</span>
               </div>
-              <p class="mode-desc">【滴定管調配 & 指示劑變色】親手調配重量百分濃度與體積莫耳濃度，操作酸鹼指示劑、沉澱與氧化還原實驗。</p>
+              <p class="mode-desc">溶液種類與溶解度、調配重量百分濃度與體積莫耳濃度，鹼指示劑滴定、沉澱檢驗與氧化還原</p>
             </div>
-            <div style="font-size:13px; color:var(--accent-green); font-weight:600;">挑戰魔王：狂暴酸鹼史萊姆 →</div>
+            <div class="mode-footer" style="color:var(--teal);">開始第三關 →</div>
+          </div>
+
+          <div class="mode-card" onclick="startGame('stage4')">
+            <div>
+              <span class="mode-tag tag-s4">單元四</span>
+              <div class="mode-title">
+                <span class="stage-heading-num stage-num-s4">第四關</span>
+                <span>生活中的化學</span>
+              </div>
+              <p class="mode-desc">生物體分子、藥物與界面活性劑、環境與化學、化學的現代應用</p>
+            </div>
+            <div class="mode-footer" style="color:var(--plum);">開始第四關 →</div>
           </div>
 
           <div class="mode-card full-trial" onclick="startGame('all')">
             <div>
-              <span class="mode-tag tag-all">綜合挑戰・共 12 題</span>
+              <span class="mode-tag tag-all">綜合測驗</span>
               <div class="mode-title">
-                <span class="stage-heading-num stage-num-all">學測真題練習</span>
-                <span>（三關連戰全真試煉）</span>
+                <span class="stage-heading-num stage-num-all">四單元綜合測驗</span>
+                <span></span>
               </div>
-              <p class="mode-desc">橫跨高一必修三大單元，依序挑戰三大迷思魔王，完成後產出完整學習歷程雷達戰報！</p>
+              <p class="mode-desc">涵蓋高一必修化學四單元</p>
             </div>
-            <div style="font-size:13px; color:var(--accent-blue); font-weight:700;">點此進入學測真題練習 →</div>
+            <div class="mode-footer" style="color:var(--amber);">開始綜合測驗 →</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 畫面二：遊戲進行中 ==================== -->
+    <!-- ==================== 畫面二：演練進行中 ==================== -->
     <section id="screen-play" class="screen">
-      <!-- HUD 狀態列 -->
+      <!-- 狀態列 HUD -->
       <div class="card hud-bar">
         <div class="hud-block">
           <div class="hud-label">
-            <span>❤️ 術師生命值</span>
+            <span>容錯次數</span>
             <span id="hud-hp-text">5 / 5</span>
           </div>
           <div class="bar-track"><div id="hud-hp-bar" class="bar-fill fill-hp" style="width:100%"></div></div>
           <div class="hud-label" style="margin-top:4px;">
-            <span>⚡ 催化劑能量</span>
+            <span>"提示"可用進度</span>
             <span id="hud-cat-text">0%</span>
           </div>
-          <div class="bar-track"><div id="hud-cat-bar" class="bar-fill fill-catalyst" style="width:0%"></div></div>
+          <div class="bar-track"><div id="hud-cat-bar" class="bar-fill fill-hint" style="width:0%"></div></div>
         </div>
 
         <div class="hud-center">
           <div id="hud-timer" class="timer-pill">60s</div>
-          <div id="hud-score" style="font-size:14px; font-weight:700;">得分：0</div>
-          <div id="hud-combo" class="combo-badge">Combo ×0</div>
+          <div id="hud-score" style="font-size:13.5px; font-weight:700; color:var(--text-primary);">得分：0</div>
+          <div id="hud-combo" class="combo-badge">連續答對 0 題</div>
         </div>
 
         <div class="hud-block">
           <div class="hud-label">
-            <span id="hud-boss-name">👾 迷思魔王</span>
-            <span id="hud-boss-hp-text">100%</span>
+            <span id="hud-unit-name">目前單元</span>
+            <span id="hud-remain-text">100%</span>
           </div>
-          <div class="bar-track"><div id="hud-boss-bar" class="bar-fill fill-boss" style="width:100%"></div></div>
+          <div class="bar-track"><div id="hud-remain-bar" class="bar-fill fill-progress" style="width:100%"></div></div>
           <div class="hud-label" style="margin-top:4px;">
-            <span>📊 試煉進度</span>
+            <span>作答題數</span>
             <span id="hud-progress-text">1 / 8</span>
           </div>
         </div>
       </div>
 
-      <!-- 魔王與技能列 -->
-      <div id="boss-banner" class="boss-banner">
-        <div class="boss-info">
-          <div id="boss-avatar" class="boss-avatar">🧪</div>
+      <!-- 單元導覽與提示列 -->
+      <div id="unit-banner" class="unit-banner">
+        <div class="unit-info">
+          <div id="unit-code" class="unit-badge-box">U1</div>
           <div>
-            <div id="boss-title" style="font-weight:800; font-size:16px;">渾沌混合魔像</div>
-            <div id="boss-quote" style="font-size:13px; color:var(--text-sub);">「青銅不就是一種純元素嗎？讓我看看你的判斷！」</div>
+            <div id="unit-title" style="font-weight:700; font-size:15.5px; color:var(--text-primary);">單元一：物質的組成</div>
+            <div id="unit-desc" style="font-size:13px; color:var(--text-secondary);">重點：辨別純物質、混合物與常見分離技術。</div>
           </div>
         </div>
-        <div class="boss-actions">
-          <button id="btn-catalyst" class="btn catalyst-btn" disabled onclick="useCatalyst()">
-            ⚡ 施放催化劑大招
+        <div class="unit-actions">
+          <button id="btn-catalyst" class="btn hint-btn" disabled onclick="useCatalyst()">
+            解題提示 (0%)
           </button>
           <button class="btn btn-outline" style="padding:8px 12px; font-size:13px;" onclick="exitToMenu()">
-            離開試煉
+            返回選單
           </button>
         </div>
       </div>
 
-      <!-- 催化劑提示橫幅 -->
+      <!-- 觀念提示區 -->
       <div id="hint-box" class="hint-box"></div>
 
       <!-- 關卡互動舞台 -->
       <div id="stage-arena" class="card stage-arena"></div>
     </section>
 
-    <!-- ==================== 畫面三：實驗結算單 ==================== -->
+    <!-- ==================== 畫面三：測驗結果報告 ==================== -->
     <section id="screen-report" class="screen">
       <div class="card">
         <div style="text-align:center;">
-          <span class="hero-badge">實驗結算報告</span>
-          <h2 id="report-heading" style="font-size:28px; font-weight:800; margin-bottom:4px;">試煉完成！</h2>
+          <span class="hero-badge">測驗結果報告</span>
+          <h2 id="report-heading" style="font-size:25px; font-weight:800; color:var(--text-primary); margin-bottom:4px;">演練完成</h2>
         </div>
 
         <div class="report-grid">
           <div class="rank-box">
-            <div style="font-size:13px; color:var(--text-sub);">煉金評級</div>
+            <div style="font-size:13px; color:var(--text-muted); font-weight:600;">綜合評級</div>
             <div id="report-rank" class="rank-letter">S</div>
-            <div id="report-rank-title" style="font-weight:700; color:var(--accent-green); margin-top:4px;">首席煉金術師</div>
+            <div id="report-rank-title" style="font-weight:700; color:var(--teal); font-size:14.5px; margin-top:4px;">精熟 — 觀念掌握穩固</div>
             <div class="stats-row">
               <div class="stat-pill"><div id="rep-score" class="val">0</div><div class="lbl">總分</div></div>
               <div class="stat-pill"><div id="rep-acc" class="val">0%</div><div class="lbl">正確率</div></div>
-              <div class="stat-pill"><div id="rep-combo" class="val">0</div><div class="lbl">最高連擊</div></div>
+              <div class="stat-pill"><div id="rep-combo" class="val">0</div><div class="lbl">最高連對</div></div>
             </div>
           </div>
 
           <div style="display:flex; flex-direction:column; align-items:center;">
-            <svg id="radar-svg" width="240" height="215" viewBox="0 0 240 215"></svg>
+            <svg id="radar-svg" width="300" height="220" viewBox="0 0 300 220" style="max-width:100%; height:auto;"></svg>
             <div id="mastery-bars" class="mastery-list" style="width:100%;"></div>
           </div>
         </div>
@@ -1166,9 +1222,9 @@
         <div id="wrong-review-section"></div>
 
         <div class="report-actions">
-          <button class="btn btn-success" onclick="copyReportText()">📋 一鍵複製學習歷程戰報</button>
-          <button class="btn btn-primary" onclick="restartSameMode()">🔄 再挑戰一次</button>
-          <button class="btn btn-outline" onclick="backToMenu()">🏠 返回主選單</button>
+          <button class="btn btn-success" onclick="copyReportText()">複製測驗結果摘要</button>
+          <button class="btn btn-primary" onclick="restartSameMode()">重新測驗</button>
+          <button class="btn btn-outline" onclick="backToMenu()">返回主選單</button>
         </div>
       </div>
     </section>
@@ -1177,252 +1233,370 @@
   <!-- ==================== 錯誤觀念解析彈窗 ==================== -->
   <div id="feedback-modal" class="modal-backdrop">
     <div class="modal-card">
-      <div id="modal-status" class="modal-status status-err">❌ 實驗發生偏差</div>
-      <h3 id="modal-title" class="modal-title">🧪 實驗室筆記：觀念解析</h3>
-      <div id="modal-answer" style="font-size:14px; color:var(--accent-blue); font-weight:700;"></div>
+      <div id="modal-status" class="modal-status status-err">答題未通過（容錯次數 −1）</div>
+      <h3 id="modal-title" class="modal-title">觀念解析</h3>
+      <div id="modal-answer" style="font-size:14.5px; color:var(--navy); font-weight:700;"></div>
       <div id="modal-note" class="lab-note"></div>
       <div style="text-align:right;">
-        <button id="modal-next-btn" class="btn btn-primary" onclick="closeModalAndNext()">繼續實驗 →</button>
+        <button id="modal-next-btn" class="btn btn-primary" onclick="closeModalAndNext()">繼續下一題 →</button>
       </div>
     </div>
   </div>
 
-  <div id="toast" class="toast">已複製戰報文字！</div>
+  <div id="toast" class="toast">已複製測驗摘要</div>
 
   <script>
     /* =========================================================================
-       1. 題庫資料區（JSON 化結構：教師可直接於此區新增、修改高一必修化學題目）
+       1. 題庫資料區（JSON 化結構：可直接新增、修改高一必修化學題目）
        化學式標記語法：以 [[...]] 包裹，例如 [[H2SO4]]、[[Ca^2+]]、[[14_6C]]
+       sec 欄位為課綱小節（抽題時依小節平均分配）
+       選擇／分類題可用 opts("正確選項", "干擾項1", ...) 搭配 answer:"a"，顯示時會自動洗牌
        ========================================================================= */
-    const QUESTION_TIME_LIMIT = 60; // 每題時間限制：60 秒（1 分鐘）
+    const QUESTION_TIME_LIMIT = 60; // 每題時間限制：60 秒
+    const QUESTIONS_PER_STAGE = { stage1: 8, stage2: 8, stage3: 10, stage4: 8 }; // 各關出題數（每小節 2 題）
 
-    const BOSS_META = {
+    function opts(...titles) {
+      return titles.map((title, i) => ({ id: "abcd"[i], title }));
+    }
+
+    const UNIT_KEYS = ["stage1", "stage2", "stage3", "stage4"];
+
+    const UNIT_META = {
       stage1: {
-        name: "渾沌混合魔像",
+        code: "U1",
+        name: "單元一：物質的組成",
         unit: "物質的組成",
-        avatar: "🗿",
-        quote: "「純物質、混合物與分離技術，你能在一瞬間分清嗎？」"
+        focus: "核心重點：判別元素、化合物與混合物、物理／化學變化與分離原理，以及原子說、原子量、莫耳數、原子結構與週期表。"
       },
       stage2: {
-        name: "失衡粒子巨核",
-        unit: "物質的構造與反應",
-        avatar: "⚛️",
-        quote: "「原子不滅與莫耳換算，是最基礎卻最致命的試煉！」"
+        code: "U2",
+        name: "單元二：物質間的反應",
+        unit: "物質間的反應",
+        focus: "核心重點：掌握化學鍵、化學式、反應式係數平衡、化學計量與反應熱。"
       },
       stage3: {
-        name: "狂暴酸鹼史萊姆",
+        code: "U3",
+        name: "單元三：溶液與化學反應",
         unit: "溶液與化學反應",
-        avatar: "🧪",
-        quote: "「濃度差一點、pH 偏一格，整杯藥劑就會失控！」"
+        focus: "核心重點：熟悉溶液種類、濃度調配、溶解度、酸鹼指示劑變色、沉澱與氧化還原反應。"
+      },
+      stage4: {
+        code: "U4",
+        name: "單元四：生活中的化學",
+        unit: "生活中的化學",
+        focus: "核心重點：認識生物體分子、藥物與界面活性劑、環境與化學，以及化學的現代應用。"
       }
     };
 
     const QUESTION_BANK = {
-      /* ---------- 第一關：物質分類與分離塔（拖曳／點擊分類） ---------- */
+      /* ---------- 第一關：物質的組成（1-1 ～ 1-4） ---------- */
       stage1: [
         {
           id: "s1-1",
           unit: "stage1",
+          sec: "1-1",
           subtype: "classify",
-          prompt: "將輸送帶上的物質拖曳（或點擊下方燒杯）歸類到正確的物質類別：",
+          prompt: "請將下方樣本拖曳或點擊歸類至正確的物質類別：",
           sample: "青銅（銅錫合金）",
-          sampleSub: "常用於製作鐘鼎與雕塑",
+          sampleSub: "常用於鑄造器物與雕塑",
           bins: [
-            { id: "element", icon: "🔷", title: "元素", hint: "單一元素構成的純物質" },
-            { id: "compound", icon: "🧬", title: "化合物", hint: "多種元素固定比例化合" },
-            { id: "mixture", icon: "🥣", title: "混合物", hint: "兩種以上物質物理混合" }
+            { id: "element", code: "純物質", title: "元素", hint: "由單一元素構成" },
+            { id: "compound", code: "純物質", title: "化合物", hint: "由多種元素依固定比例化合" },
+            { id: "mixture", code: "混合態", title: "混合物", hint: "由兩種以上物質物理混合" }
           ],
           answer: "mixture",
-          hint: "合金是由多種金屬依不同比例熔合而成，沒有固定熔點喔！",
-          explanation: "青銅是銅（[[Cu]]）與錫（[[Sn]]）混合而成的合金，各成分比例可調整、無固定熔沸點，因此屬於「混合物」。"
+          hint: "合金是由多種金屬依不同比例熔合而成，不具固定熔點。",
+          explanation: "青銅是由銅（[[Cu]]）與錫（[[Sn]]）混合而成的合金，各成分比例可調整且無固定熔沸點，屬於「混合物」。"
         },
         {
           id: "s1-2",
           unit: "stage1",
+          sec: "1-1",
           subtype: "classify",
-          prompt: "請判斷輸送帶上的樣本屬於哪一類物質：",
+          prompt: "請判斷下列樣本所屬的物質類別：",
           sample: "臭氧 [[O3]]",
           sampleSub: "存在於平流層，可吸收紫外線",
           bins: [
-            { id: "element", icon: "🔷", title: "元素", hint: "單一元素構成的純物質" },
-            { id: "compound", icon: "🧬", title: "化合物", hint: "多種元素固定比例化合" },
-            { id: "mixture", icon: "🥣", title: "混合物", hint: "兩種以上物質物理混合" }
+            { id: "element", code: "純物質", title: "元素", hint: "由單一元素構成" },
+            { id: "compound", code: "純物質", title: "化合物", hint: "由多種元素依固定比例化合" },
+            { id: "mixture", code: "混合態", title: "混合物", hint: "由兩種以上物質物理混合" }
           ],
           answer: "element",
-          hint: "觀察它的化學式 [[O3]]，裡面含有幾「種」元素呢？",
-          explanation: "臭氧（[[O3]]）雖然每個分子含 3 個氧原子，但僅由「氧」單一元素組成，與氧氣（[[O2]]）互為同素異形體，皆屬於「元素」。"
+          hint: "檢視化學式 [[O3]]，其中僅包含幾種元素。",
+          explanation: "臭氧（[[O3]]）雖每個分子含 3 個氧原子，但僅由「氧」單一元素組成，與氧氣（[[O2]]）互為同素異形體，皆屬於「元素」。"
         },
         {
           id: "s1-3",
           unit: "stage1",
+          sec: "1-1",
           subtype: "classify",
-          prompt: "請將輸送帶上的物質分類至正確的燒杯：",
+          prompt: "請將下列樣本歸類至正確的物質類別：",
           sample: "乾冰 [[CO2]](s)",
-          sampleSub: "常用於舞台煙霧與低溫保鮮",
+          sampleSub: "常用於低溫保鮮與冷卻",
           bins: [
-            { id: "element", icon: "🔷", title: "元素", hint: "單一元素構成的純物質" },
-            { id: "compound", icon: "🧬", title: "化合物", hint: "多種元素固定比例化合" },
-            { id: "mixture", icon: "🥣", title: "混合物", hint: "兩種以上物質物理混合" }
+            { id: "element", code: "純物質", title: "元素", hint: "由單一元素構成" },
+            { id: "compound", code: "純物質", title: "化合物", hint: "由多種元素依固定比例化合" },
+            { id: "mixture", code: "混合態", title: "混合物", hint: "由兩種以上物質物理混合" }
           ],
           answer: "compound",
-          hint: "乾冰就是固態的二氧化碳，具有固定化學式與明確昇華點。",
-          explanation: "乾冰是固態二氧化碳（[[CO2]]），由碳與氧兩種元素依固定原子數比（1:2）化合而成的純物質，屬於「化合物」。"
+          hint: "乾冰為固態二氧化碳，具固定化學式與明確昇華點。",
+          explanation: "乾冰為固態二氧化碳（[[CO2]]），由碳與氧兩種元素依固定原子數比（1:2）化合而成，屬於「化合物」。"
         },
         {
           id: "s1-4",
           unit: "stage1",
+          sec: "1-1",
           subtype: "classify",
-          prompt: "請將輸送帶上的日常物質歸類：",
+          prompt: "請判斷下列常見溶液的物質分類：",
           sample: "生理食鹽水",
           sampleSub: "0.9% [[NaCl]] 水溶液",
           bins: [
-            { id: "element", icon: "🔷", title: "元素", hint: "單一元素構成的純物質" },
-            { id: "compound", icon: "🧬", title: "化合物", hint: "多種元素固定比例化合" },
-            { id: "mixture", icon: "🥣", title: "混合物", hint: "兩種以上物質物理混合" }
+            { id: "element", code: "純物質", title: "元素", hint: "由單一元素構成" },
+            { id: "compound", code: "純物質", title: "化合物", hint: "由多種元素依固定比例化合" },
+            { id: "mixture", code: "混合態", title: "混合物", hint: "由兩種以上物質物理混合" }
           ],
           answer: "mixture",
-          hint: "「水溶液」包含溶質與水兩種純物質！",
+          hint: "水溶液包含溶質與溶劑兩種以上的純物質。",
           explanation: "生理食鹽水由氯化鈉（[[NaCl]]）與水（[[H2O]]）均勻混合而成，屬於均勻「混合物」（溶液）。"
         },
         {
           id: "s1-5",
           unit: "stage1",
+          sec: "1-1",
           subtype: "classify",
-          prompt: "請判斷此晶體屬於哪一種物質：",
+          prompt: "請判斷此晶體所屬的物質類別：",
           sample: "鑽石 [[C]]",
-          sampleSub: "自然界硬度極高的晶體",
+          sampleSub: "自然界硬度極高的共價網狀晶體",
           bins: [
-            { id: "element", icon: "🔷", title: "元素", hint: "單一元素構成的純物質" },
-            { id: "compound", icon: "🧬", title: "化合物", hint: "多種元素固定比例化合" },
-            { id: "mixture", icon: "🥣", title: "混合物", hint: "兩種以上物質物理混合" }
+            { id: "element", code: "純物質", title: "元素", hint: "由單一元素構成" },
+            { id: "compound", code: "純物質", title: "化合物", hint: "由多種元素依固定比例化合" },
+            { id: "mixture", code: "混合態", title: "混合物", hint: "由兩種以上物質物理混合" }
           ],
           answer: "element",
-          hint: "鑽石與石墨一樣，全部都是由碳原子構成的！",
-          explanation: "鑽石僅由碳（[[C]]）單一元素以共價鍵構成網狀結構，屬於純物質中的「元素」。"
+          hint: "鑽石與石墨皆完全由碳原子構成。",
+          explanation: "鑽石僅由碳（[[C]]）單一元素以共價鍵形成網狀結構，屬於純物質中的「元素」。"
         },
         {
           id: "s1-6",
           unit: "stage1",
+          sec: "1-1",
           subtype: "classify",
-          prompt: "請判斷此常見食品成分的分類：",
+          prompt: "請判斷此物質所屬的分類：",
           sample: "純蔗糖 [[C12H22O11]]",
           sampleSub: "由甘蔗提煉出的純白色結晶",
           bins: [
-            { id: "element", icon: "🔷", title: "元素", hint: "單一元素構成的純物質" },
-            { id: "compound", icon: "🧬", title: "化合物", hint: "多種元素固定比例化合" },
-            { id: "mixture", icon: "🥣", title: "混合物", hint: "兩種以上物質物理混合" }
+            { id: "element", code: "純物質", title: "元素", hint: "由單一元素構成" },
+            { id: "compound", code: "純物質", title: "化合物", hint: "由多種元素依固定比例化合" },
+            { id: "mixture", code: "混合態", title: "混合物", hint: "由兩種以上物質物理混合" }
           ],
           answer: "compound",
-          hint: "它有明確的分子式 [[C12H22O11]]，由三種元素固定比例組成。",
+          hint: "純蔗糖具有明確分子式 [[C12H22O11]]，由三種元素固定比例組成。",
           explanation: "純蔗糖具有固定化學式 [[C12H22O11]] 與固定熔點，由碳、氫、氧三種元素化合而成，屬於「化合物」。"
         },
         {
           id: "s1-7",
           unit: "stage1",
+          sec: "1-1",
           subtype: "change",
-          prompt: "請判斷輸送帶上的現象屬於物理變化還是化學變化：",
-          sample: "乾冰昇華冒出陣陣白煙",
-          sampleSub: "常見於演唱會舞台特效",
+          prompt: "請判斷下列現象屬於物理變化或化學變化：",
+          sample: "乾冰昇華並於周圍產生白霧",
+          sampleSub: "固態二氧化碳轉為氣態並使空氣中水氣凝結",
           bins: [
-            { id: "physical", icon: "❄️", title: "物理變化", hint: "狀態或外觀改變，無新物質生成" },
-            { id: "chemical", icon: "🔥", title: "化學變化", hint: "原子重新排列，產生新物質" }
+            { id: "physical", code: "性質不變", title: "物理變化", hint: "狀態或外觀改變，無新物質生成" },
+            { id: "chemical", code: "產生新物質", title: "化學變化", hint: "原子重新排列，生成新物質" }
           ],
           answer: "physical",
-          hint: "白煙其實是空氣中水蒸氣遇冷凝結成的小水滴，二氧化碳和水都沒變質！",
-          explanation: "乾冰昇華（固態→氣態 [[CO2]]）與周圍水蒸氣凝結成小水滴皆僅為相態改變，並未產生新物質，屬於「物理變化」。"
+          hint: "白霧為空氣中水蒸氣遇冷凝結的小水滴，二氧化碳與水分子本身皆未改變。",
+          explanation: "乾冰昇華（固態→氣態 [[CO2]]）與周圍水蒸氣凝結皆僅涉及相態改變，未產生新物質，屬於「物理變化」。"
         },
         {
           id: "s1-8",
           unit: "stage1",
+          sec: "1-1",
           subtype: "change",
-          prompt: "請判斷此實驗反應屬於物理變化還是化學變化：",
+          prompt: "請判斷下列實驗現象屬於物理變化或化學變化：",
           sample: "雙氧水加入 [[MnO2]] 產生大量氣泡",
-          sampleSub: "可使餘燼線香復燃",
+          sampleSub: "生成氣體可使餘燼線香復燃",
           bins: [
-            { id: "physical", icon: "❄️", title: "物理變化", hint: "狀態或外觀改變，無新物質生成" },
-            { id: "chemical", icon: "🔥", title: "化學變化", hint: "原子重新排列，產生新物質" }
+            { id: "physical", code: "性質不變", title: "物理變化", hint: "狀態或外觀改變，無新物質生成" },
+            { id: "chemical", code: "產生新物質", title: "化學變化", hint: "原子重新排列，生成新物質" }
           ],
           answer: "chemical",
-          hint: "雙氧水（[[H2O2]]）分解產生了全新的物質——水與氧氣！",
-          explanation: "過氧化氫（[[H2O2]]）經二氧化錳催化分解為水（[[H2O]]）與氧氣（[[O2]]），產生了新物質，屬於「化學變化」。"
+          hint: "雙氧水（[[H2O2]]）分解後產生了新的物質——水與氧氣。",
+          explanation: "過氧化氫（[[H2O2]]）經二氧化錳催化分解為水（[[H2O]]）與氧氣（[[O2]]），有新物質生成，屬於「化學變化」。"
         },
         {
           id: "s1-9",
           unit: "stage1",
+          sec: "1-1",
           subtype: "separation",
-          prompt: "請將此分離任務配對至最適合的實驗儀器與分離技術：",
+          prompt: "請選擇最適合此分離情境的實驗技術：",
           sample: "分離食鹽水中的泥沙",
           sampleSub: "泥沙不溶於水，顆粒較大",
           bins: [
-            { id: "filtration", icon: "⏳", title: "過濾法", hint: "利用顆粒大小與溶解度差異" },
-            { id: "distillation", icon: "🌡️", title: "蒸餾法", hint: "利用成分沸點差異" },
-            { id: "extraction", icon: "🧪", title: "萃取法", hint: "利用兩互不相溶溶劑的溶解度差" },
-            { id: "chromatography", icon: "🎨", title: "層析法", hint: "利用附著力與溶解度差異" }
+            { id: "filtration", code: "顆粒／溶解度", title: "過濾法", hint: "以濾紙截留不溶性固體" },
+            { id: "distillation", code: "沸點差異", title: "蒸餾法", hint: "利用各成分沸點不同分離" },
+            { id: "extraction", code: "溶解度差異", title: "萃取法", hint: "利用互不相溶溶劑的溶解度差" },
+            { id: "chromatography", code: "附著力差異", title: "層析法", hint: "利用附著力與溶解度差異" }
           ],
           answer: "filtration",
-          hint: "使用漏斗與濾紙即可將不溶的固體截留！",
-          explanation: "泥沙不溶於水且顆粒大於濾紙孔隙，利用「過濾法」即可使食鹽水穿過濾紙、將泥沙留在濾紙上。"
+          hint: "使用漏斗與濾紙即可將不溶於水的固體雜質截留。",
+          explanation: "泥沙不溶於水且顆粒大於濾紙孔隙，利用「過濾法」可使食鹽水穿過濾紙，並將泥沙留在濾紙上。"
         },
         {
           id: "s1-10",
           unit: "stage1",
+          sec: "1-1",
           subtype: "separation",
           prompt: "請選擇最適合此情境的物質分離技術：",
           sample: "從海水淡化取得純水",
           sampleSub: "水沸點 100°C，食鹽沸點極高",
           bins: [
-            { id: "filtration", icon: "⏳", title: "過濾法", hint: "利用顆粒大小與溶解度差異" },
-            { id: "distillation", icon: "🌡️", title: "蒸餾法", hint: "利用成分沸點差異" },
-            { id: "extraction", icon: "🧪", title: "萃取法", hint: "利用兩互不相溶溶劑的溶解度差" },
-            { id: "chromatography", icon: "🎨", title: "層析法", hint: "利用附著力與溶解度差異" }
+            { id: "filtration", code: "顆粒／溶解度", title: "過濾法", hint: "以濾紙截留不溶性固體" },
+            { id: "distillation", code: "沸點差異", title: "蒸餾法", hint: "利用各成分沸點不同分離" },
+            { id: "extraction", code: "溶解度差異", title: "萃取法", hint: "利用互不相溶溶劑的溶解度差" },
+            { id: "chromatography", code: "附著力差異", title: "層析法", hint: "利用附著力與溶解度差異" }
           ],
           answer: "distillation",
-          hint: "需要加熱沸騰後再冷凝收集純水，關鍵性質是「沸點」！",
-          explanation: "「蒸餾法」利用混合物中各成分沸點不同，將低沸點的水加熱汽化後，再經冷凝管冷卻收集純水。"
+          hint: "需加熱使低沸點液體汽化，再經冷凝收集，關鍵性質為「沸點」。",
+          explanation: "「蒸餾法」利用混合物中各成分沸點差異，將低沸點的水加熱汽化後，經冷凝管冷卻收集純水。"
         },
         {
           id: "s1-11",
           unit: "stage1",
+          sec: "1-1",
           subtype: "separation",
           prompt: "請選擇最適合此情境的物質分離技術：",
-          sample: "用正己烷分離碘水中的碘 [[I2]]",
-          sampleSub: "正己烷與水互不相溶，碘極易溶於正己烷",
+          sample: "以正己烷分離碘水中的碘 [[I2]]",
+          sampleSub: "正己烷與水互不相溶，碘易溶於正己烷",
           bins: [
-            { id: "filtration", icon: "⏳", title: "過濾法", hint: "利用顆粒大小與溶解度差異" },
-            { id: "distillation", icon: "🌡️", title: "蒸餾法", hint: "利用成分沸點差異" },
-            { id: "extraction", icon: "🧪", title: "萃取法", hint: "利用兩互不相溶溶劑的溶解度差" },
-            { id: "chromatography", icon: "🎨", title: "層析法", hint: "利用附著力與溶解度差異" }
+            { id: "filtration", code: "顆粒／溶解度", title: "過濾法", hint: "以濾紙截留不溶性固體" },
+            { id: "distillation", code: "沸點差異", title: "蒸餾法", hint: "利用各成分沸點不同分離" },
+            { id: "extraction", code: "溶解度差異", title: "萃取法", hint: "利用互不相溶溶劑的溶解度差" },
+            { id: "chromatography", code: "附著力差異", title: "層析法", hint: "利用附著力與溶解度差異" }
           ],
           answer: "extraction",
-          hint: "需要用到「分液漏斗」，將溶質從一種溶劑轉移到另一種互不相溶的溶劑中！",
-          explanation: "利用碘分子（[[I2]]）在有機溶劑（正己烷）中的溶解度遠大於在水中，且兩液體互不相溶分層，此法稱為「萃取法」。"
+          hint: "利用分液漏斗將溶質從原溶劑轉移至另一互不相溶溶劑中。",
+          explanation: "利用碘分子（[[I2]]）在有機溶劑（正己烷）中的溶解度遠大於在水中，且兩溶劑互不相溶分層，此法稱為「萃取法」。"
         },
         {
           id: "s1-12",
           unit: "stage1",
+          sec: "1-1",
           subtype: "separation",
           prompt: "請選擇最適合此情境的物質分離技術：",
-          sample: "分離菠菜汁中的葉綠素與葉黃素",
-          sampleSub: "將色點滴於濾紙條並置入展開液",
+          sample: "分離菠菜萃取液中的葉綠素與葉黃素",
+          sampleSub: "將樣本點於濾紙條並置入展開液",
           bins: [
-            { id: "filtration", icon: "⏳", title: "過濾法", hint: "利用顆粒大小與溶解度差異" },
-            { id: "distillation", icon: "🌡️", title: "蒸餾法", hint: "利用成分沸點差異" },
-            { id: "extraction", icon: "🧪", title: "萃取法", hint: "利用兩互不相溶溶劑的溶解度差" },
-            { id: "chromatography", icon: "🎨", title: "層析法", hint: "利用附著力與溶解度差異" }
+            { id: "filtration", code: "顆粒／溶解度", title: "過濾法", hint: "以濾紙截留不溶性固體" },
+            { id: "distillation", code: "沸點差異", title: "蒸餾法", hint: "利用各成分沸點不同分離" },
+            { id: "extraction", code: "溶解度差異", title: "萃取法", hint: "利用互不相溶溶劑的溶解度差" },
+            { id: "chromatography", code: "附著力差異", title: "層析法", hint: "利用附著力與溶解度差異" }
           ],
           answer: "chromatography",
-          hint: "不同色素隨展開液在濾紙上移動速率不同而分開！",
+          hint: "不同色素隨展開液在濾紙上的移動速率不同而逐漸分開。",
           explanation: "「濾紙層析法」利用各色素對固定相（濾紙）的附著力與對流動相（展開液）的溶解度差異，使移動速率不同而分離。"
-        }
+        },
+        {
+          id: "s1-13",
+          unit: "stage1",
+          sec: "1-3",
+          subtype: "dial",
+          prompt: "【莫耳數換算】36 公克的純水（[[H2O]]，分子量 = 18），共含有多少莫耳（mol）的水分子？",
+          unitLabel: "mol",
+          min: 0, max: 10, step: 0.5, start: 1,
+          quickPicks: [0.5, 1, 2, 3, 4],
+          answer: 2,
+          hint: "莫耳數 = 質量（g）÷ 分子量（g/mol）。",
+          explanation: "水的莫耳數 = 36 ÷ 18 = 2 mol。"
+        },
+        {
+          id: "s1-14",
+          unit: "stage1",
+          sec: "1-3",
+          subtype: "dial",
+          prompt: "【原子莫耳數】44 公克的二氧化碳（[[CO2]]，分子量 = 44），共含有多少莫耳的「氧原子（O）」？",
+          unitLabel: "mol 氧原子",
+          min: 0, max: 10, step: 0.5, start: 1,
+          quickPicks: [0.5, 1, 2, 3, 4],
+          answer: 2,
+          hint: "先計算 [[CO2]] 分子莫耳數，再乘以每個 [[CO2]] 分子所含的氧原子數（2 個）。",
+          explanation: "44 g 的 [[CO2]] 為 44 ÷ 44 = 1 mol 分子；每 1 mol [[CO2]] 含 2 mol 氧原子，故共含 1 × 2 = 2 mol 氧原子。"
+        },
+        {
+          id: "s1-15",
+          unit: "stage1",
+          sec: "1-4",
+          subtype: "dial",
+          prompt: "【原子結構】碳的放射性同位素 [[14_6C]]，其原子核內的「中子數」為多少？",
+          unitLabel: "個中子",
+          min: 0, max: 20, step: 1, start: 6,
+          quickPicks: [6, 7, 8, 12, 14],
+          answer: 8,
+          hint: "質量數（左上標）= 質子數（左下標）+ 中子數。",
+          explanation: "[[14_6C]] 的質量數為 14、質子數（原子序）為 6，故中子數 = 14 − 6 = 8。"
+        },
+        {
+          id: "s1-16",
+          unit: "stage1",
+          sec: "1-4",
+          subtype: "dial",
+          prompt: "【離子電子數】鎂離子 [[Mg^2+]]（鎂之原子序為 12）核外共有幾個「電子」？",
+          unitLabel: "個電子",
+          min: 0, max: 20, step: 1, start: 12,
+          quickPicks: [8, 10, 12, 14],
+          answer: 10,
+          hint: "帶 2+ 正電荷代表原子失去了 2 個帶負電的電子。",
+          explanation: "電中性鎂原子含 12 個質子與 12 個電子；形成 [[Mg^2+]] 時失去 2 個價電子，剩餘 12 − 2 = 10 個電子（與氖 [[Ne]] 相同）。"
+        },
+        {
+          id: "s1-17",
+          unit: "stage1",
+          sec: "1-4",
+          subtype: "dial",
+          prompt: "【價電子數】氯原子（[[Cl]]，原子序 17，屬第 17 族／VIIA 族）的「價電子數」為多少？",
+          unitLabel: "個價電子",
+          min: 0, max: 18, step: 1, start: 1,
+          quickPicks: [1, 5, 7, 8, 17],
+          answer: 7,
+          hint: "電子殼層排列為 2、8、7，最外層即為價電子。",
+          explanation: "原子序 17 的氯原子電子排列為 (2, 8, 7)，最外層價電子數為 7（鹵素族皆具 7 個價電子）。"
+        },
+
+        /* 1-1 物質的分類與分離（補充） */
+        { id:"s1-18", unit:"stage1", sec:"1-1", subtype:"separation", prompt:"請選擇最適合此情境的物質分離技術：", sample:"由含少量食鹽的硝酸鉀中純化硝酸鉀", sampleSub:"硝酸鉀溶解度受溫度影響大，食鹽受溫度影響小", bins: opts("再結晶法","過濾法","萃取法","層析法"), answer:"a", hint:"高溫溶解後降溫，哪一種物質會大量析出？", explanation:"硝酸鉀的溶解度隨溫度下降而大幅減少，熱飽和溶液冷卻後硝酸鉀大量結晶析出，食鹽仍留在溶液中，此法為「再結晶法」。" },
+        { id:"s1-19", unit:"stage1", sec:"1-1", subtype:"choice", prompt:"下列何者是「混合物」？", sample:"純物質與混合物", sampleSub:"混合物沒有固定組成", bins: opts("空氣","蒸餾水","氧氣","氯化鈉"), answer:"a", hint:"找出含兩種以上純物質的選項。", explanation:"空氣含氮氣、氧氣、氬氣與二氧化碳等多種物質，組成可改變，屬於混合物；其餘三者皆為純物質。" },
+        /* 1-2 道耳頓的原子說 */
+        { id:"s1-20", unit:"stage1", sec:"1-2", subtype:"choice", prompt:"下列何者「不是」道耳頓原子說的內容？", sample:"道耳頓原子說", sampleSub:"19 世紀初提出", bins: opts("原子由質子、中子與電子組成","物質由不可分割的原子組成","化合物由不同原子以簡單整數比結合","化學反應是原子的重新排列"), answer:"a", hint:"想想次原子粒子是在道耳頓之前還是之後發現的。", explanation:"電子、質子與中子皆在道耳頓之後才被發現；原子說認為原子是不可再分割的最小粒子。" },
+        { id:"s1-21", unit:"stage1", sec:"1-2", subtype:"choice", prompt:"「同位素」的發現，修正了原子說的哪一項主張？", sample:"同位素", sampleSub:"例如 [[12_6C]] 與 [[14_6C]]", bins: opts("同一元素的原子，質量與性質皆相同","不同元素的原子質量不同","原子以簡單整數比形成化合物","反應前後原子數目不變"), answer:"a", hint:"同位素是質子數相同、中子數不同的原子。", explanation:"同位素屬於同一元素，但中子數不同、質量數不同，因此同一元素的原子質量不一定相同。" },
+        { id:"s1-22", unit:"stage1", sec:"1-2", subtype:"choice", prompt:"湯姆森發現「電子」，修正了原子說的哪一項主張？", sample:"陰極射線實驗", sampleSub:"發現帶負電的粒子", bins: opts("原子是不可分割的最小粒子","化學反應遵守質量守恆","化合物有固定組成","不同元素的原子性質不同"), answer:"a", hint:"電子來自原子內部。", explanation:"電子是原子內部的粒子，代表原子仍有內部構造，並非不可分割。" },
+        { id:"s1-23", unit:"stage1", sec:"1-2", subtype:"choice", prompt:"原子說如何解釋「質量守恆定律」？", sample:"質量守恆定律", sampleSub:"反應前後總質量不變", bins: opts("反應前後原子的種類與數目不變","反應前後分子的數目一定不變","反應時原子會轉變成其他原子","反應前後物質的體積不變"), answer:"a", hint:"化學反應只是原子重新組合。", explanation:"化學反應中原子僅重新排列，沒有產生或消失，種類與數目不變，故總質量守恆。分子數與體積則可能改變。" },
+        { id:"s1-24", unit:"stage1", sec:"1-2", subtype:"dial", prompt:"【定比定律】水中氫與氧的質量比固定為 1 : 8。4 g 氫完全反應生成水，需要多少公克的氧？", unitLabel:"g 氧", min:0, max:64, step:1, start:8, quickPicks:[8,16,32,36], answer:32, hint:"氧的質量 = 氫的質量 × 8。", explanation:"依定比定律，氫 : 氧 = 1 : 8 = 4 : 32，需 32 g 氧，生成 36 g 水。" },
+        { id:"s1-25", unit:"stage1", sec:"1-2", subtype:"dial", prompt:"【倍比定律】[[CO]] 與 [[CO2]] 中，固定碳的質量時，兩者所含氧的質量比為 1 : x，x 為多少？", unitLabel:"（x 值）", min:0, max:10, step:1, start:1, quickPicks:[1,2,3,4], answer:2, hint:"比較兩個化學式中，每個碳原子結合幾個氧原子。", explanation:"固定 1 個碳原子，[[CO]] 含 1 個氧、[[CO2]] 含 2 個氧，氧質量比為 1 : 2，符合倍比定律。" },
+        { id:"s1-26", unit:"stage1", sec:"1-2", subtype:"dial", prompt:"【質量守恆】12 g 的碳與 32 g 的氧氣恰好完全反應，可生成多少公克的二氧化碳？", unitLabel:"g", min:0, max:80, step:1, start:20, quickPicks:[20,28,44,64], answer:44, hint:"反應前後總質量不變。", explanation:"依質量守恆定律，生成物質量 = 12 + 32 = 44 g。" },
+        /* 1-3 原子量與莫耳數（補充） */
+        { id:"s1-27", unit:"stage1", sec:"1-3", subtype:"choice", prompt:"現行原子量是以下列何者的質量定為 12 作為比較基準？", sample:"原子量標準", sampleSub:"原子量為相對質量", bins: opts("[[12_6C]]","[[1_1H]]","[[16_8O]]","[[14_6C]]"), answer:"a", hint:"碳的某一種同位素。", explanation:"國際上以碳-12（[[12_6C]]）原子質量定為 12，其他原子的質量與之比較得到原子量。" },
+        { id:"s1-28", unit:"stage1", sec:"1-3", subtype:"dial", prompt:"【平均原子量】氯有 [[35_17Cl]]（占 75%）與 [[37_17Cl]]（占 25%）兩種同位素，氯的平均原子量約為多少？（以質量數近似）", unitLabel:"（原子量）", min:30, max:40, step:0.5, start:36, quickPicks:[35,35.5,36,37], answer:35.5, hint:"各同位素質量 × 含量百分率後相加。", explanation:"35 × 0.75 + 37 × 0.25 = 35.5。" },
+        { id:"s1-29", unit:"stage1", sec:"1-3", subtype:"dial", prompt:"【分子量】硫酸 [[H2SO4]] 的分子量為多少？（原子量 H=1、S=32、O=16）", unitLabel:"（分子量）", min:0, max:200, step:1, start:50, quickPicks:[49,82,96,98], answer:98, hint:"2 個 H、1 個 S、4 個 O 的原子量總和。", explanation:"分子量 = 1×2 + 32 + 16×4 = 98。" },
+        { id:"s1-30", unit:"stage1", sec:"1-3", subtype:"dial", prompt:"【氣體莫耳數】標準狀況（0°C、1 atm）下，11.2 L 的氧氣為多少莫耳？（1 mol 氣體占 22.4 L）", unitLabel:"mol", min:0, max:5, step:0.5, start:1.5, quickPicks:[0.5,1,2,3], answer:0.5, hint:"莫耳數 = 體積 ÷ 22.4。", explanation:"11.2 ÷ 22.4 = 0.5 mol。" },
+        { id:"s1-31", unit:"stage1", sec:"1-3", subtype:"dial", prompt:"【質量換算】0.5 mol 的氫氧化鈉（[[NaOH]]，式量 = 40）質量為多少公克？", unitLabel:"g", min:0, max:100, step:5, start:40, quickPicks:[10,20,40,80], answer:20, hint:"質量 = 莫耳數 × 式量。", explanation:"0.5 × 40 = 20 g。" },
+        { id:"s1-32", unit:"stage1", sec:"1-3", subtype:"choice", prompt:"下列各 1 公克的氣體中，何者所含分子數最多？", sample:"相同質量的不同氣體", sampleSub:"分子量 H₂=2、He=4、O₂=32、CO₂=44", bins: opts("[[H2]]","[[He]]","[[O2]]","[[CO2]]"), answer:"a", hint:"質量相同時，分子量愈小，莫耳數愈大。", explanation:"莫耳數 = 質量 ÷ 分子量，[[H2]] 分子量最小（2），莫耳數 0.5 mol 最多。" },
+        /* 1-4 原子的結構與元素週期表（補充） */
+        { id:"s1-33", unit:"stage1", sec:"1-4", subtype:"choice", prompt:"拉塞福以 α 粒子撞擊金箔的實驗，主要發現了什麼？", sample:"α 粒子散射實驗", sampleSub:"少數粒子大角度偏折", bins: opts("原子核","電子","中子","同位素"), answer:"a", hint:"原子中有一個體積小、帶正電且質量集中的部分。", explanation:"多數 α 粒子直接穿透、少數大角度偏折，顯示原子的正電荷與大部分質量集中於極小的原子核。" },
+        { id:"s1-34", unit:"stage1", sec:"1-4", subtype:"choice", prompt:"現代元素週期表是依下列何者的順序排列？", sample:"元素週期表", sampleSub:"門得列夫早期依原子量排列", bins: opts("原子序","原子量","中子數","發現年代"), answer:"a", hint:"也就是原子核中的質子數。", explanation:"現代週期表依原子序（質子數）由小到大排列。" },
+        { id:"s1-35", unit:"stage1", sec:"1-4", subtype:"choice", prompt:"鋰（[[Li]]）、鈉（[[Na]]）、鉀（[[K]]）在週期表中屬於哪一類元素？", sample:"第 1 族元素", sampleSub:"最外層有 1 個電子，易與水反應", bins: opts("鹼金屬","鹼土金屬","鹵素","惰性氣體"), answer:"a", hint:"第 1 族（氫除外）。", explanation:"第 1 族（不含氫）稱為鹼金屬，易失去 1 個價電子形成 +1 價離子。" },
+        { id:"s1-36", unit:"stage1", sec:"1-4", subtype:"choice", prompt:"某原子的電子排列為 (2, 8, 8, 1)，此元素為何？", sample:"電子排列 (2, 8, 8, 1)", sampleSub:"電中性原子", bins: opts("鉀 [[K]]","鈉 [[Na]]","鈣 [[Ca]]","氬 [[Ar]]"), answer:"a", hint:"電子總數即為原子序。", explanation:"電子總數 2+8+8+1 = 19，原子序 19 為鉀。" },
+        { id:"s1-37", unit:"stage1", sec:"1-4", subtype:"dial", prompt:"【原子結構】鋁原子 [[27_13Al]] 的原子核內有幾個中子？", unitLabel:"個中子", min:0, max:30, step:1, start:13, quickPicks:[13,14,27,40], answer:14, hint:"中子數 = 質量數 − 原子序。", explanation:"27 − 13 = 14。" }
       ],
 
-      /* ---------- 第二關：微觀粒子反應爐（天平係數平衡 & 數位轉盤） ---------- */
+      /* ---------- 第二關：物質間的反應（2-1 ～ 2-4） ---------- */
       stage2: [
         {
           id: "s2-1",
           unit: "stage2",
+          sec: "2-3",
           subtype: "balance",
-          prompt: "【係數平衡挑戰】調整哈伯法製氨的係數（最簡整數比），使原子天平達成水平：",
+          prompt: "【反應式平衡】調整哈伯法製氨之係數（最簡整數比），使左右原子數守恆：",
           reactants: [
             { formula: "N2", atoms: { N: 2 } },
             { formula: "H2", atoms: { H: 2 } }
@@ -1431,14 +1605,15 @@
             { formula: "NH3", atoms: { N: 1, H: 3 } }
           ],
           answer: [1, 3, 2],
-          hint: "先看氮原子：左邊 [[N2]] 有 2 個 N，先把右邊 [[NH3]] 係數調成 2，再數氫原子！",
+          hint: "先觀察氮原子：左方 [[N2]] 含 2 個 N，可先將右方 [[NH3]] 係數設為 2，再平衡氫原子。",
           explanation: "平衡式為 [[N2]] + 3 [[H2]] → 2 [[NH3]]。左右各有 2 個 N 原子與 6 個 H 原子，係數比 1 : 3 : 2 為最簡整數比。"
         },
         {
           id: "s2-2",
           unit: "stage2",
+          sec: "2-3",
           subtype: "balance",
-          prompt: "【係數平衡挑戰】平衡鐵生鏽生成氧化鐵的化學反應式（最簡整數比）：",
+          prompt: "【反應式平衡】平衡鐵氧化生成氧化鐵之化學反應式（最簡整數比）：",
           reactants: [
             { formula: "Fe", atoms: { Fe: 1 } },
             { formula: "O2", atoms: { O: 2 } }
@@ -1447,14 +1622,15 @@
             { formula: "Fe2O3", atoms: { Fe: 2, O: 3 } }
           ],
           answer: [4, 3, 2],
-          hint: "氧原子左邊 2 個、右邊 3 個，取最小公倍數 6（3 個 [[O2]] 配 2 個 [[Fe2O3]]）！",
+          hint: "氧原子左方 2 個、右方 3 個，取最小公倍數 6（3 個 [[O2]] 配 2 個 [[Fe2O3]]）。",
           explanation: "平衡式為 4 [[Fe]] + 3 [[O2]] → 2 [[Fe2O3]]。左右各有 4 個 Fe 原子與 6 個 O 原子。"
         },
         {
           id: "s2-3",
           unit: "stage2",
+          sec: "2-3",
           subtype: "balance",
-          prompt: "【係數平衡挑戰】平衡天然氣（甲烷）完全燃燒的化學反應式：",
+          prompt: "【反應式平衡】平衡甲烷完全燃燒之化學反應式（最簡整數比）：",
           reactants: [
             { formula: "CH4", atoms: { C: 1, H: 4 } },
             { formula: "O2", atoms: { O: 2 } }
@@ -1464,14 +1640,15 @@
             { formula: "H2O", atoms: { H: 2, O: 1 } }
           ],
           answer: [1, 2, 1, 2],
-          hint: "先令 [[CH4]] 為 1，由 C 和 H 決定 [[CO2]] 與 [[H2O]]，最後計算氧氣係數！",
-          explanation: "平衡式為 [[CH4]] + 2 [[O2]] → [[CO2]] + 2 [[H2O]]。碳 1、氫 4、氧 4 左右完全守恆。"
+          hint: "先令 [[CH4]] 係數為 1，依碳與氫數目決定 [[CO2]] 與 [[H2O]]，最後計算氧氣係數。",
+          explanation: "平衡式為 [[CH4]] + 2 [[O2]] → [[CO2]] + 2 [[H2O]]。左右各含碳 1、氫 4、氧 4 原子。"
         },
         {
           id: "s2-4",
           unit: "stage2",
+          sec: "2-3",
           subtype: "balance",
-          prompt: "【係數平衡挑戰】平衡桶裝瓦斯（丙烷）完全燃燒的化學反應式：",
+          prompt: "【反應式平衡】平衡丙烷完全燃燒之化學反應式（最簡整數比）：",
           reactants: [
             { formula: "C3H8", atoms: { C: 3, H: 8 } },
             { formula: "O2", atoms: { O: 2 } }
@@ -1481,14 +1658,15 @@
             { formula: "H2O", atoms: { H: 2, O: 1 } }
           ],
           answer: [1, 5, 3, 4],
-          hint: "令 [[C3H8]] = 1，則 [[CO2]] = 3、[[H2O]] = 4，算算右邊共有幾個氧原子？",
-          explanation: "平衡式為 [[C3H8]] + 5 [[O2]] → 3 [[CO2]] + 4 [[H2O]]。右邊氧原子共 3×2 + 4×1 = 10 個，故左邊需 5 個 [[O2]]。"
+          hint: "令 [[C3H8]] = 1，可得 [[CO2]] = 3、[[H2O]] = 4，再加總右方氧原子數。",
+          explanation: "平衡式為 [[C3H8]] + 5 [[O2]] → 3 [[CO2]] + 4 [[H2O]]。右方氧原子共 3×2 + 4×1 = 10 個，故左方需 5 個 [[O2]]。"
         },
         {
           id: "s2-5",
           unit: "stage2",
+          sec: "2-3",
           subtype: "balance",
-          prompt: "【係數平衡挑戰】平衡雙氧水催化分解的化學反應式：",
+          prompt: "【反應式平衡】平衡過氧化氫催化分解之化學反應式（最簡整數比）：",
           reactants: [
             { formula: "H2O2", atoms: { H: 2, O: 2 } }
           ],
@@ -1497,78 +1675,49 @@
             { formula: "O2", atoms: { O: 2 } }
           ],
           answer: [2, 2, 1],
-          hint: "將 [[O2]] 設為 1，觀察左右氫氧數量是否需要倍增！",
-          explanation: "平衡式為 2 [[H2O2]] → 2 [[H2O]] + [[O2]]。左右各有 4 個 H 與 4 個 O 原子。"
+          hint: "先將 [[O2]] 設為 1，檢視左右氫與氧原子數量是否相等。",
+          explanation: "平衡式為 2 [[H2O2]] → 2 [[H2O]] + [[O2]]。左右各有 4 個 H 原子與 4 個 O 原子。"
         },
-        {
-          id: "s2-6",
-          unit: "stage2",
-          subtype: "dial",
-          prompt: "【原子結構轉盤】碳的放射性同位素 [[14_6C]]，其原子核內的「中子數」為多少？",
-          unitLabel: "個中子",
-          min: 0, max: 20, step: 1, start: 6,
-          quickPicks: [6, 7, 8, 12, 14],
-          answer: 8,
-          hint: "質量數（左上角）= 質子數（左下角）+ 中子數！",
-          explanation: "[[14_6C]] 的質量數為 14、質子數（原子序）為 6，因此中子數 = 14 − 6 = 8。"
-        },
-        {
-          id: "s2-7",
-          unit: "stage2",
-          subtype: "dial",
-          prompt: "【原子結構轉盤】鎂離子 [[Mg^2+]]（鎂的原子序為 12）核外共有幾個「電子」？",
-          unitLabel: "個電子",
-          min: 0, max: 20, step: 1, start: 12,
-          quickPicks: [8, 10, 12, 14],
-          answer: 10,
-          hint: "帶 2+ 正電代表「失去」了 2 個帶負電的電子喔！",
-          explanation: "電中性鎂原子有 12 個質子與 12 個電子；形成 [[Mg^2+]] 時失去 2 個價電子，故剩下 12 − 2 = 10 個電子（與氖 [[Ne]] 相同）。"
-        },
-        {
-          id: "s2-8",
-          unit: "stage2",
-          subtype: "dial",
-          prompt: "【週期表價電子】氯原子（[[Cl]]，原子序 17，屬於第 17 族／VIIA 族）的「價電子數」為多少？",
-          unitLabel: "個價電子",
-          min: 0, max: 18, step: 1, start: 1,
-          quickPicks: [1, 5, 7, 8, 17],
-          answer: 7,
-          hint: "電子殼層排列為 2、8、7，最外層有幾個電子呢？",
-          explanation: "原子序 17 的氯，其電子分層排列為 (2, 8, 7)，最外層即為價電子，共有 7 個（鹵素皆為 7 個價電子）。"
-        },
-        {
-          id: "s2-9",
-          unit: "stage2",
-          subtype: "dial",
-          prompt: "【莫耳計算機】36 公克的純水（[[H2O]]，分子量 = 18），共含有多少莫耳（mol）的水分子？",
-          unitLabel: "mol",
-          min: 0, max: 10, step: 0.5, start: 1,
-          quickPicks: [0.5, 1, 2, 3, 4],
-          answer: 2,
-          hint: "莫耳數 = 質量（g）÷ 分子量（g/mol）。",
-          explanation: "水的莫耳數 = 36 ÷ 18 = 2 mol。"
-        },
-        {
-          id: "s2-10",
-          unit: "stage2",
-          subtype: "dial",
-          prompt: "【莫耳陷阱題】44 公克的二氧化碳（[[CO2]]，分子量 = 44），總共含有多少莫耳的「氧原子（O）」？",
-          unitLabel: "mol 氧原子",
-          min: 0, max: 10, step: 0.5, start: 1,
-          quickPicks: [0.5, 1, 2, 3, 4],
-          answer: 2,
-          hint: "先算出 [[CO2]] 分子有幾莫耳，再留意 1 個 [[CO2]] 分子含有「2 個」氧原子！",
-          explanation: "44 g 的 [[CO2]] 為 44 ÷ 44 = 1 mol 分子；每 1 mol [[CO2]] 含有 2 mol 氧原子，故共含 1 × 2 = 2 mol 氧原子。"
-        }
+
+        /* 2-1 化學鍵 */
+        { id:"s2-6", unit:"stage2", sec:"2-1", subtype:"classify", prompt:"請判斷下列物質中主要的化學鍵類型：", sample:"氯化鈉 [[NaCl]]", sampleSub:"食鹽晶體", bins: opts("離子鍵","共價鍵","金屬鍵"), answer:"a", hint:"金屬與非金屬元素之間。", explanation:"鈉失去電子成 [[Na^+]]、氯得到電子成 [[Cl^-]]，兩者以靜電引力結合為離子鍵。" },
+        { id:"s2-7", unit:"stage2", sec:"2-1", subtype:"classify", prompt:"請判斷下列分子內原子間的化學鍵類型：", sample:"水 [[H2O]]", sampleSub:"氫原子與氧原子的結合", bins: opts("共價鍵","離子鍵","金屬鍵"), answer:"a", hint:"非金屬原子之間共用電子。", explanation:"氫與氧皆為非金屬，以共用電子對的方式形成共價鍵。" },
+        { id:"s2-8", unit:"stage2", sec:"2-1", subtype:"classify", prompt:"請判斷下列物質中主要的化學鍵類型：", sample:"銅線 [[Cu]]", sampleSub:"導電性與延展性良好", bins: opts("金屬鍵","離子鍵","共價鍵"), answer:"a", hint:"金屬原子釋出價電子形成「電子海」。", explanation:"金屬陽離子與可自由移動的價電子之間的吸引力稱為金屬鍵，使金屬能導電、具延展性。" },
+        { id:"s2-9", unit:"stage2", sec:"2-1", subtype:"choice", prompt:"固態食鹽不導電，熔融後卻能導電，原因為何？", sample:"離子化合物的導電性", sampleSub:"固態與熔融態比較", bins: opts("熔融後離子可自由移動","熔融後產生自由電子","熔融後變成金屬","固態時不含離子"), answer:"a", hint:"導電需要可移動的帶電粒子。", explanation:"固態時離子固定於晶格中無法移動；熔融後 [[Na^+]] 與 [[Cl^-]] 可自由移動，因而導電。" },
+        { id:"s2-10", unit:"stage2", sec:"2-1", subtype:"choice", prompt:"下列何者屬於「共價網狀固體」？", sample:"晶體類型", sampleSub:"原子以共價鍵連成立體網狀結構", bins: opts("二氧化矽 [[SiO2]]","乾冰 [[CO2]]","氯化鉀 [[KCl]]","鐵 [[Fe]]"), answer:"a", hint:"石英的主要成分。", explanation:"[[SiO2]] 中矽與氧以共價鍵連成立體網狀結構，熔點高、硬度大；乾冰則為分子固體。" },
+        { id:"s2-11", unit:"stage2", sec:"2-1", subtype:"dial", prompt:"【共價鍵】一個氮分子（[[N2]]）中，兩個氮原子共用幾對電子？", unitLabel:"對電子", min:0, max:6, step:1, start:1, quickPicks:[1,2,3,4], answer:3, hint:"氮原子有 5 個價電子，需再得到 3 個才達到八隅體。", explanation:"兩個氮原子共用 3 對電子形成參鍵，各自達到八隅體。" },
+        /* 2-2 化學式 */
+        { id:"s2-12", unit:"stage2", sec:"2-2", subtype:"choice", prompt:"葡萄糖 [[C6H12O6]] 的「實驗式」為何？", sample:"葡萄糖 [[C6H12O6]]", sampleSub:"實驗式表示原子數最簡整數比", bins: opts("[[CH2O]]","[[C6H12O6]]","[[C3H6O3]]","[[CHO]]"), answer:"a", hint:"將 6 : 12 : 6 約分。", explanation:"C : H : O = 6 : 12 : 6 = 1 : 2 : 1，實驗式為 [[CH2O]]。" },
+        { id:"s2-13", unit:"stage2", sec:"2-2", subtype:"choice", prompt:"鋁離子 [[Al^3+]] 與硫酸根離子 [[SO4^2-]] 形成化合物的化學式為何？", sample:"離子化合物的化學式", sampleSub:"正負電荷總和須為零", bins: opts("[[Al2(SO4)3]]","[[AlSO4]]","[[Al3(SO4)2]]","[[Al(SO4)3]]"), answer:"a", hint:"取 3 與 2 的最小公倍數。", explanation:"2 個 [[Al^3+]]（+6）與 3 個 [[SO4^2-]]（−6）電荷抵銷，化學式為 [[Al2(SO4)3]]。" },
+        { id:"s2-14", unit:"stage2", sec:"2-2", subtype:"choice", prompt:"下列何者是乙醇的「示性式」？", sample:"乙醇", sampleSub:"示性式可表現出官能基", bins: opts("[[C2H5OH]]","[[C2H6O]]","[[CH3OCH3]]","[[CH3COOH]]"), answer:"a", hint:"乙醇的官能基是羥基 −OH。", explanation:"[[C2H5OH]] 標示出羥基，為示性式；[[C2H6O]] 是分子式，[[CH3OCH3]] 是其同分異構物甲醚。" },
+        { id:"s2-15", unit:"stage2", sec:"2-2", subtype:"dial", prompt:"【化學式】1 個單位的氫氧化鈣 [[Ca(OH)2]] 中，共含幾個原子？", unitLabel:"個原子", min:0, max:12, step:1, start:2, quickPicks:[3,4,5,6], answer:5, hint:"括號外的下標要乘入括號內的每個原子。", explanation:"1 個 Ca、2 個 O、2 個 H，共 5 個原子。" },
+        { id:"s2-16", unit:"stage2", sec:"2-2", subtype:"dial", prompt:"【分子式】某化合物實驗式為 [[CH2O]]，分子量為 180，其分子式是實驗式的幾倍？", unitLabel:"倍", min:1, max:12, step:1, start:2, quickPicks:[2,3,6,12], answer:6, hint:"實驗式量 = 12 + 2 + 16 = 30。", explanation:"180 ÷ 30 = 6，分子式為 [[C6H12O6]]。" },
+        { id:"s2-17", unit:"stage2", sec:"2-2", subtype:"dial", prompt:"【實驗式】某碳氫化合物含碳 75%、氫 25%（重量百分率），實驗式為 [[CHn]]，n 為多少？（C=12、H=1）", unitLabel:"（n 值）", min:1, max:8, step:1, start:1, quickPicks:[2,3,4,6], answer:4, hint:"各元素質量百分率 ÷ 原子量，得到原子莫耳數比。", explanation:"C : H = 75/12 : 25/1 = 6.25 : 25 = 1 : 4，實驗式為 [[CH4]]。" },
+        /* 2-3 反應式的平衡與化學計量（補充） */
+        { id:"s2-18", unit:"stage2", sec:"2-3", subtype:"balance", prompt:"【反應式平衡】平衡鋁與鹽酸反應之化學反應式（最簡整數比）：", reactants:[{formula:"Al",atoms:{Al:1}},{formula:"HCl",atoms:{H:1,Cl:1}}], products:[{formula:"AlCl3",atoms:{Al:1,Cl:3}},{formula:"H2",atoms:{H:2}}], answer:[2,6,2,3], hint:"[[AlCl3]] 含 3 個 Cl、[[H2]] 含 2 個 H，取最小公倍數 6。", explanation:"平衡式為 2 [[Al]] + 6 [[HCl]] → 2 [[AlCl3]] + 3 [[H2]]。" },
+        { id:"s2-19", unit:"stage2", sec:"2-3", subtype:"balance", prompt:"【反應式平衡】平衡乙醇完全燃燒之化學反應式（最簡整數比）：", reactants:[{formula:"C2H5OH",atoms:{C:2,H:6,O:1}},{formula:"O2",atoms:{O:2}}], products:[{formula:"CO2",atoms:{C:1,O:2}},{formula:"H2O",atoms:{H:2,O:1}}], answer:[1,3,2,3], hint:"先平衡 C、H，計算氧時別忘了乙醇本身含 1 個 O。", explanation:"平衡式為 [[C2H5OH]] + 3 [[O2]] → 2 [[CO2]] + 3 [[H2O]]。" },
+        { id:"s2-20", unit:"stage2", sec:"2-3", subtype:"balance", prompt:"【反應式平衡】平衡氯酸鉀熱分解之化學反應式（最簡整數比）：", reactants:[{formula:"KClO3",atoms:{K:1,Cl:1,O:3}}], products:[{formula:"KCl",atoms:{K:1,Cl:1}},{formula:"O2",atoms:{O:2}}], answer:[2,2,3], hint:"氧原子左 3、右 2，取最小公倍數 6。", explanation:"平衡式為 2 [[KClO3]] → 2 [[KCl]] + 3 [[O2]]。" },
+        { id:"s2-21", unit:"stage2", sec:"2-3", subtype:"dial", prompt:"【化學計量】依 [[N2]] + 3 [[H2]] → 2 [[NH3]]，6 mol 的氫氣完全反應可生成多少莫耳的氨？", unitLabel:"mol", min:0, max:12, step:1, start:2, quickPicks:[2,3,4,6], answer:4, hint:"[[H2]] : [[NH3]] = 3 : 2。", explanation:"6 × 2/3 = 4 mol。" },
+        { id:"s2-22", unit:"stage2", sec:"2-3", subtype:"dial", prompt:"【限量試劑】依 2 [[H2]] + [[O2]] → 2 [[H2O]]，4 mol 氫氣與 1 mol 氧氣反應，最多生成多少莫耳的水？", unitLabel:"mol", min:0, max:8, step:1, start:1, quickPicks:[1,2,4,5], answer:2, hint:"先找出哪一種反應物先用完。", explanation:"1 mol [[O2]] 只需 2 mol [[H2]]，氧氣為限量試劑，生成 2 mol 水，剩餘 2 mol 氫氣。" },
+        { id:"s2-23", unit:"stage2", sec:"2-3", subtype:"dial", prompt:"【質量計量】50 g 的 [[CaCO3]]（式量 100）完全分解：[[CaCO3]] → [[CaO]] + [[CO2]]，可得多少公克的 [[CO2]]（分子量 44）？", unitLabel:"g", min:0, max:50, step:1, start:10, quickPicks:[11,22,28,44], answer:22, hint:"先換算莫耳數，再依係數比換算。", explanation:"50 ÷ 100 = 0.5 mol，生成 0.5 mol [[CO2]] = 22 g。" },
+        /* 2-4 化學反應熱 */
+        { id:"s2-24", unit:"stage2", sec:"2-4", subtype:"classify", prompt:"請判斷下列反應或過程屬於放熱或吸熱：", sample:"天然氣燃燒", sampleSub:"[[CH4]] 與氧氣反應", bins: opts("放熱","吸熱"), answer:"a", hint:"燃燒可用來煮飯。", explanation:"燃燒反應釋放熱能，屬於放熱反應，ΔH < 0。" },
+        { id:"s2-25", unit:"stage2", sec:"2-4", subtype:"classify", prompt:"請判斷下列反應或過程屬於放熱或吸熱：", sample:"硝酸銨溶於水", sampleSub:"常用於速冷冰袋", bins: opts("吸熱","放熱"), answer:"a", hint:"冰袋摸起來是冷的。", explanation:"硝酸銨溶解時自周圍吸收熱量，使溫度下降，屬於吸熱過程。" },
+        { id:"s2-26", unit:"stage2", sec:"2-4", subtype:"classify", prompt:"請判斷下列反應或過程屬於放熱或吸熱：", sample:"植物的光合作用", sampleSub:"[[CO2]] 與水生成葡萄糖和氧氣", bins: opts("吸熱","放熱"), answer:"a", hint:"需要持續吸收陽光。", explanation:"光合作用吸收光能轉為化學能儲存於葡萄糖，屬於吸熱反應。" },
+        { id:"s2-27", unit:"stage2", sec:"2-4", subtype:"choice", prompt:"某反應的 ΔH < 0，下列敘述何者正確？", sample:"反應熱 ΔH", sampleSub:"ΔH = 生成物熱含量 − 反應物熱含量", bins: opts("放熱，生成物能量低於反應物","放熱，生成物能量高於反應物","吸熱，生成物能量低於反應物","吸熱，生成物能量高於反應物"), answer:"a", hint:"ΔH 為負，代表系統能量減少。", explanation:"ΔH < 0 表示生成物熱含量小於反應物，多出的能量以熱放出。" },
+        { id:"s2-28", unit:"stage2", sec:"2-4", subtype:"dial", prompt:"【反應熱計量】[[H2]] + ½ [[O2]] → [[H2O]](l)，ΔH = −286 kJ。燃燒 4 g 氫氣（分子量 2）共放出多少 kJ？", unitLabel:"kJ", min:0, max:1200, step:1, start:100, quickPicks:[143,286,572,1144], answer:572, hint:"先求氫氣莫耳數。", explanation:"4 g 氫氣為 2 mol，放熱 2 × 286 = 572 kJ。" },
+        { id:"s2-29", unit:"stage2", sec:"2-4", subtype:"dial", prompt:"【反應熱計量】甲烷的莫耳燃燒熱為放熱 890 kJ/mol。燃燒 8 g 甲烷（分子量 16）放出多少 kJ？", unitLabel:"kJ", min:0, max:2000, step:5, start:100, quickPicks:[223,445,890,1780], answer:445, hint:"8 g 甲烷是幾莫耳？", explanation:"8 ÷ 16 = 0.5 mol，放熱 0.5 × 890 = 445 kJ。" },
+        { id:"s2-30", unit:"stage2", sec:"2-4", subtype:"choice", prompt:"已知 [[H2]] + ½ [[O2]] → [[H2O]](l)，ΔH = −286 kJ，則 [[H2O]](l) → [[H2]] + ½ [[O2]] 的 ΔH 為何？", sample:"反應熱的方向性", sampleSub:"逆反應", bins: opts("+286 kJ","−286 kJ","+572 kJ","0 kJ"), answer:"a", hint:"反應式反向寫，ΔH 變號。", explanation:"逆反應的反應熱大小相同、正負號相反，故 ΔH = +286 kJ。" }
       ],
 
-      /* ---------- 第三關：溶液調配與酸鹼戰（滴定管與互動燒杯） ---------- */
+      /* ---------- 第三關：溶液、酸鹼與氧化還原（3-1 ～ 3-5） ---------- */
       stage3: [
         {
           id: "s3-1",
           unit: "stage3",
+          sec: "3-2",
           subtype: "conc_wt",
-          prompt: "【重量百分濃度調配】燒杯中已有 80 g 純水，請加入適量食鹽（[[NaCl]]），調配出精準的「20% 食鹽水溶液」：",
+          prompt: "【重量百分濃度調配】燒杯中已有 80 g 純水，請加入適量食鹽（[[NaCl]]），調配出精確的「20% 食鹽水溶液」：",
           initSolute: 0,
           initSolvent: 80,
           targetPct: 20,
@@ -1578,14 +1727,15 @@
             { label: "+10 g 食鹽", dSolute: 10, dSolvent: 0 },
             { label: "+20 g 純水", dSolute: 0, dSolvent: 20 }
           ],
-          hint: "重量百分濃度 = 溶質重 ÷（溶質重 + 溶劑重）× 100%。設加入 x 克食鹽，x / (80 + x) = 0.2！",
-          explanation: "解方程式 x / (80 + x) = 20% → x = 20 g。此時溶質 20 g、溶液總重 100 g，濃度剛好為 20%（切勿誤算為 80 × 20% = 16 g！）。"
+          hint: "重量百分濃度 = 溶質重 ÷（溶質重 + 溶劑重）× 100%。設加入 x 克食鹽，x / (80 + x) = 0.2。",
+          explanation: "解方程式 x / (80 + x) = 20% 得 x = 20 g。此時溶質 20 g、溶液總重 100 g，濃度為 20%（留意分母為溶液總重，而非純水重）。"
         },
         {
           id: "s3-2",
           unit: "stage3",
+          sec: "3-2",
           subtype: "conc_wt",
-          prompt: "【溶液稀釋挑戰】燒杯內有 100 g 的 30% 糖水（含糖 30 g、水 70 g）。請加入純水將其稀釋成「15% 糖水」：",
+          prompt: "【溶液稀釋】燒杯內有 100 g 的 30% 糖水（含蔗糖 30 g、水 70 g）。請加入純水將其稀釋成「15% 糖水」：",
           initSolute: 30,
           initSolvent: 70,
           targetPct: 15,
@@ -1595,12 +1745,13 @@
             { label: "+50 g 純水", dSolute: 0, dSolvent: 50 },
             { label: "+10 g 蔗糖", dSolute: 10, dSolvent: 0 }
           ],
-          hint: "稀釋前後溶質重（30 g）不變！濃度減半（30% → 15%），溶液總重應該變為幾倍？",
-          explanation: "濃度由 30% 稀釋為一半的 15%，故溶液總重需由 100 g 變為 200 g，需額外加入 100 g 純水（總水量達 170 g）。"
+          hint: "稀釋前後溶質重（30 g）維持不變。濃度減半（30% → 15%）時，溶液總重應增為原本的兩倍。",
+          explanation: "濃度由 30% 稀釋為 15%，溶液總重需由 100 g 增至 200 g，故需再加入 100 g 純水（總水量 170 g）。"
         },
         {
           id: "s3-3",
           unit: "stage3",
+          sec: "3-2",
           subtype: "conc_molar",
           prompt: "【體積莫耳濃度調配】請調配「0.5 M」的葡萄糖水溶液，且溶液總體積恰好為「2.0 L」：",
           initMoles: 0,
@@ -1613,14 +1764,15 @@
             { label: "+0.5 mol 葡萄糖", dMol: 0.5, dVol: 0 },
             { label: "+0.5 L 加水定容", dMol: 0, dVol: 0.5 }
           ],
-          hint: "公式：溶質莫耳數 n = M × V（公升）= 0.5 × 2.0！",
-          explanation: "體積莫耳濃度 M = 溶質莫耳數(mol) ÷ 溶液體積(L)。欲得 2.0 L 的 0.5 M 溶液，需溶質 0.5 × 2.0 = 1.0 mol，並定容至 2.0 L。"
+          hint: "溶質莫耳數 n = M × V（公升）= 0.5 × 2.0。",
+          explanation: "體積莫耳濃度 M = 溶質莫耳數 (mol) ÷ 溶液體積 (L)。欲配製 2.0 L 的 0.5 M 溶液，需溶質 0.5 × 2.0 = 1.0 mol，並定容至 2.0 L。"
         },
         {
           id: "s3-4",
           unit: "stage3",
+          sec: "3-2",
           subtype: "conc_molar",
-          prompt: "【體積莫耳濃度稀釋】燒杯中有 1.0 L 的 2.0 M 食鹽水（含 2.0 mol [[NaCl]]）。請加水稀釋使濃度變為「0.5 M」：",
+          prompt: "【莫耳濃度稀釋】燒杯中有 1.0 L 的 2.0 M 食鹽水（含 2.0 mol [[NaCl]]）。請加水稀釋使濃度成為「0.5 M」：",
           initMoles: 2.0,
           initVol: 1.0,
           targetM: 0.5,
@@ -1630,67 +1782,137 @@
             { label: "+0.5 L 純水", dMol: 0, dVol: 0.5 },
             { label: "+1.0 L 純水", dMol: 0, dVol: 1.0 }
           ],
-          hint: "利用稀釋公式 M₁V₁ = M₂V₂：2.0 × 1.0 = 0.5 × V₂！",
-          explanation: "稀釋前後溶質莫耳數不變（2.0 mol），由 M₁V₁ = M₂V₂ 得最終體積 V₂ = 4.0 L，故需再加入 3.0 L 純水。"
+          hint: "依稀釋公式 M₁V₁ = M₂V₂：2.0 × 1.0 = 0.5 × V₂。",
+          explanation: "稀釋前後溶質莫耳數不變（2.0 mol），由 M₁V₁ = M₂V₂ 得最終體積 V₂ = 4.0 L，故需加入 3.0 L 純水。"
         },
         {
           id: "s3-5",
           unit: "stage3",
+          sec: "3-4",
           subtype: "ph_titration",
-          prompt: "【酚酞滴定戰】燒杯內為 pH = 3 的稀鹽酸，已滴入「酚酞指示劑」（目前無色）。請滴加 [[NaOH]] 使溶液呈鹼性，讓酚酞變為「粉紅色（pH ≥ 9）」！",
+          prompt: "【酚酞滴定】燒杯內為 pH = 3 的稀鹽酸，已加入酚酞指示劑（無色）。請滴加 [[NaOH]] 使溶液呈鹼性，讓酚酞顯現「粉紅色（pH ≥ 9）」：",
           indicator: "phenolphthalein",
           initPH: 3,
           checkFn: (ph) => ph >= 9,
           targetDesc: "pH ≥ 9（粉紅色）",
-          hint: "酚酞的變色範圍約在 pH 8.2～10.0，在酸性與中性皆為無色，鹼性才轉粉紅！",
-          explanation: "酚酞指示劑在酸性及中性（pH < 8.2）呈無色，滴加氫氧化鈉（[[NaOH]]）使溶液轉為鹼性（pH ≥ 9）時會顯現鮮明粉紅色。"
+          hint: "酚酞變色範圍約在 pH 8.2～10.0，在酸性與中性皆為無色，鹼性時呈粉紅色。",
+          explanation: "酚酞指示劑在酸性及中性（pH < 8.2）呈無色，滴加氫氧化鈉（[[NaOH]]）使溶液呈鹼性（pH ≥ 9）時轉為粉紅色。"
         },
         {
           id: "s3-6",
           unit: "stage3",
+          sec: "3-4",
           subtype: "ph_titration",
-          prompt: "【石蕊酸鹼中和】燒杯內為 pH = 11 的 [[NaOH]] 溶液，加入「石蕊指示劑」呈藍色。請滴加稀鹽酸中和至精準的「中性（pH = 7，紫色）」！",
+          prompt: "【酸鹼中和】燒杯內為 pH = 11 的 [[NaOH]] 溶液，加入石蕊指示劑呈藍色。請滴加稀鹽酸中和至「中性（pH = 7，紫色）」：",
           indicator: "litmus",
           initPH: 11,
           checkFn: (ph) => ph === 7,
           targetDesc: "pH = 7（紫色中性）",
-          hint: "每次滴加酸會降低 pH，請細心調至剛好 pH = 7！",
-          explanation: "酸鹼中和（[[H^+]] + [[OH^-]] → [[H2O]]）達到中性 pH = 7 時，石蕊指示劑會由鹼性的藍色轉為中性的紫色。"
+          hint: "滴加稀鹽酸可降低 pH 值，調整至精準的 pH = 7 即可。",
+          explanation: "酸鹼中和反應（[[H^+]] + [[OH^-]] → [[H2O]]）達中性 pH = 7 時，石蕊指示劑由鹼性藍色轉為中性紫色。"
         },
         {
           id: "s3-7",
           unit: "stage3",
+          sec: "3-3",
           subtype: "beaker_reaction",
-          prompt: "【離子沉澱檢驗】燒杯中含有未知的「氯離子（[[Cl^-]]）」。請從試劑架滴入正確試劑，使其產生白色氯化銀（[[AgCl]]）沉澱！",
-          initColor: "rgba(148, 163, 184, 0.25)",
+          prompt: "【沉澱檢驗】燒杯中含有「氯離子（[[Cl^-]]）」。請選擇適當試劑加入燒杯，使其生成白色氯化銀（[[AgCl]]）沉澱：",
+          initColor: "rgba(148, 163, 184, 0.22)",
           initLabel: "無色澄清含 [[Cl^-]] 水溶液",
           reagents: [
-            { id: "AgNO3", label: "滴入硝酸銀 [[AgNO3]]", effect: "white", resultColor: "rgba(226, 232, 240, 0.55)", resultText: "產生大量白色 AgCl 沉澱！" },
-            { id: "NaNO3", label: "滴入硝酸鈉 [[NaNO3]]", effect: "none", resultColor: "rgba(148, 163, 184, 0.25)", resultText: "無明顯變化" },
-            { id: "KCl", label: "滴入氯化鉀 [[KCl]]", effect: "none", resultColor: "rgba(148, 163, 184, 0.25)", resultText: "無明顯變化" },
-            { id: "HNO3", label: "滴入稀硝酸 [[HNO3]]", effect: "none", resultColor: "rgba(148, 163, 184, 0.25)", resultText: "無明顯變化" }
+            { id: "AgNO3", label: "加入硝酸銀 [[AgNO3]]", effect: "white", resultColor: "rgba(226, 232, 240, 0.65)", resultText: "生成白色 AgCl 沉澱" },
+            { id: "NaNO3", label: "加入硝酸鈉 [[NaNO3]]", effect: "none", resultColor: "rgba(148, 163, 184, 0.22)", resultText: "無明顯變化" },
+            { id: "KCl", label: "加入氯化鉀 [[KCl]]", effect: "none", resultColor: "rgba(148, 163, 184, 0.22)", resultText: "無明顯變化" },
+            { id: "HNO3", label: "加入稀硝酸 [[HNO3]]", effect: "none", resultColor: "rgba(148, 163, 184, 0.22)", resultText: "無明顯變化" }
           ],
           answer: "AgNO3",
-          hint: "沉澱表口訣：氯、溴、碘遇到銀離子（[[Ag^+]]）會形成難溶於水的沉澱！",
-          explanation: "銀離子與氯離子結合會產生難溶的白色氯化銀沉澱：[[Ag^+]] + [[Cl^-]] → [[AgCl]](s)，且不溶於稀硝酸。鈉、鉀、硝酸根離子通常皆可溶。"
+          hint: "鹵素離子（氯、溴、碘離子）與銀離子（[[Ag^+]]）結合會形成難溶於水的沉澱。",
+          explanation: "銀離子與氯離子結合會產生難溶的白色氯化銀沉澱：[[Ag^+]] + [[Cl^-]] → [[AgCl]](s)，且不溶於稀硝酸。鈉、鉀及硝酸根離子通常皆可溶。"
         },
         {
           id: "s3-8",
           unit: "stage3",
+          sec: "3-5",
           subtype: "beaker_reaction",
-          prompt: "【氧化還原置換】燒杯中為藍色的硫酸銅（[[CuSO4]]）水溶液。請投入一種「活性大於銅」的金屬片，使銅離子還原析出紅棕色銅！",
-          initColor: "rgba(56, 189, 248, 0.65)",
+          prompt: "【氧化還原置換】燒杯中為藍色的硫酸銅（[[CuSO4]]）水溶液。請投入一種「活性大於銅」的金屬片，使銅離子還原析出紅棕色銅：",
+          initColor: "rgba(2, 132, 199, 0.56)",
           initLabel: "藍色 [[CuSO4]] 水溶液",
           reagents: [
-            { id: "Zn", label: "投入鋅片 [[Zn]]", effect: "copper", resultColor: "rgba(56, 189, 248, 0.25)", resultText: "藍色變淡，析出紅棕色銅！" },
-            { id: "Ag", label: "投入銀片 [[Ag]]", effect: "none", resultColor: "rgba(56, 189, 248, 0.65)", resultText: "無反應（銀活性小於銅）" },
-            { id: "Au", label: "投入金片 [[Au]]", effect: "none", resultColor: "rgba(56, 189, 248, 0.65)", resultText: "無反應（金活性極小）" },
-            { id: "Pt", label: "投入鉑片 [[Pt]]", effect: "none", resultColor: "rgba(56, 189, 248, 0.65)", resultText: "無反應（鉑活性小於銅）" }
+            { id: "Zn", label: "投入鋅片 [[Zn]]", effect: "copper", resultColor: "rgba(2, 132, 199, 0.2)", resultText: "溶液藍色變淡，底部析出紅棕色銅" },
+            { id: "Ag", label: "投入銀片 [[Ag]]", effect: "none", resultColor: "rgba(2, 132, 199, 0.56)", resultText: "無明顯反應（銀活性小於銅）" },
+            { id: "Au", label: "投入金片 [[Au]]", effect: "none", resultColor: "rgba(2, 132, 199, 0.56)", resultText: "無明顯反應（金活性極低）" },
+            { id: "Pt", label: "投入鉑片 [[Pt]]", effect: "none", resultColor: "rgba(2, 132, 199, 0.56)", resultText: "無明顯反應（鉑活性小於銅）" }
           ],
           answer: "Zn",
-          hint: "回想金屬活性順序：K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Hg > Ag > Pt > Au。",
-          explanation: "鋅（[[Zn]]）活性大於銅（[[Cu]]），會失去電子被氧化成 [[Zn^2+]]，同時將藍色的 [[Cu^2+]] 還原為紅棕色金屬銅：[[Zn]] + [[Cu^2+]] → [[Zn^2+]] + [[Cu]]。"
-        }
+          hint: "參考常見金屬活性順序：K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Hg > Ag > Pt > Au。",
+          explanation: "鋅（[[Zn]]）活性大於銅（[[Cu]]），會失去電子被氧化為 [[Zn^2+]]，並將藍色 [[Cu^2+]] 還原為紅棕色金屬銅：[[Zn]] + [[Cu^2+]] → [[Zn^2+]] + [[Cu]]。"
+        },
+
+        /* 3-1 溶液的種類與特性 */
+        { id:"s3-9", unit:"stage3", sec:"3-1", subtype:"choice", prompt:"下列何者屬於「固態溶液」？", sample:"溶液的種類", sampleSub:"溶液不一定是液態", bins: opts("黃銅（銅鋅合金）","空氣","汽水","食鹽水"), answer:"a", hint:"均勻混合且呈固態。", explanation:"黃銅是鋅均勻溶於銅中形成的固態溶液；空氣為氣態溶液，汽水與食鹽水為液態溶液。" },
+        { id:"s3-10", unit:"stage3", sec:"3-1", subtype:"choice", prompt:"以雷射光照射時，可觀察到明顯光束路徑（廷得耳效應）的是下列何者？", sample:"廷得耳效應", sampleSub:"膠體粒子可散射光線", bins: opts("稀釋的牛奶","食鹽水","糖水","酒精水溶液"), answer:"a", hint:"找出膠體溶液。", explanation:"牛奶為膠體，粒子大小約 1～1000 nm，可散射光線；真溶液粒子太小，不產生明顯散射。" },
+        { id:"s3-11", unit:"stage3", sec:"3-1", subtype:"choice", prompt:"下列何者溶於水後為「非電解質」？", sample:"電解質與非電解質", sampleSub:"依水溶液能否導電區分", bins: opts("蔗糖","氯化鈉","鹽酸","氫氧化鈉"), answer:"a", hint:"溶解後以分子形式存在，不解離。", explanation:"蔗糖溶於水仍以分子存在，不產生離子，水溶液不導電。" },
+        { id:"s3-12", unit:"stage3", sec:"3-1", subtype:"classify", prompt:"請判斷下列混合物的類型：", sample:"靜置後會分層沉降的泥水", sampleSub:"顆粒較大，肉眼可見混濁", bins: opts("懸浮液","膠體溶液","真溶液"), answer:"a", hint:"靜置後粒子會沉下來。", explanation:"懸浮液的粒子大於約 1000 nm，靜置後會沉降，可用過濾法分離。" },
+        /* 3-2 水溶液的濃度（補充） */
+        { id:"s3-13", unit:"stage3", sec:"3-2", subtype:"conc_wt", prompt:"【重量百分濃度調配】燒杯中已有 90 g 純水，請加入適量食鹽（[[NaCl]]），調配出「10% 食鹽水溶液」：", initSolute:0, initSolvent:90, targetPct:10, soluteName:"食鹽", controls:[{label:"+5 g 食鹽",dSolute:5,dSolvent:0},{label:"+10 g 食鹽",dSolute:10,dSolvent:0},{label:"+20 g 純水",dSolute:0,dSolvent:20}], hint:"分母是溶液總重（溶質＋溶劑）。", explanation:"10 ÷ (10 + 90) = 10%，需加入 10 g 食鹽。" },
+        { id:"s3-14", unit:"stage3", sec:"3-2", subtype:"conc_wt", prompt:"【溶液濃縮】燒杯內有 100 g 的 10% 糖水（蔗糖 10 g、水 90 g）。請加入蔗糖使其成為「25% 糖水」：", initSolute:10, initSolvent:90, targetPct:25, soluteName:"蔗糖", controls:[{label:"+5 g 蔗糖",dSolute:5,dSolvent:0},{label:"+10 g 蔗糖",dSolute:10,dSolvent:0},{label:"+10 g 純水",dSolute:0,dSolvent:10}], hint:"加入 x g 蔗糖後：(10 + x) / (100 + x) = 0.25。", explanation:"解得 x = 20 g，此時溶質 30 g、溶液 120 g，濃度 25%。" },
+        { id:"s3-15", unit:"stage3", sec:"3-2", subtype:"conc_molar", prompt:"【體積莫耳濃度調配】請調配「0.2 M」的蔗糖水溶液，且溶液總體積恰好為「2.5 L」：", initMoles:0, initVol:1.0, targetM:0.2, targetVol:2.5, soluteName:"蔗糖", controls:[{label:"+0.25 mol 蔗糖",dMol:0.25,dVol:0},{label:"+0.5 mol 蔗糖",dMol:0.5,dVol:0},{label:"+0.5 L 加水定容",dMol:0,dVol:0.5}], hint:"n = M × V。", explanation:"0.2 × 2.5 = 0.5 mol，並定容至 2.5 L。" },
+        { id:"s3-16", unit:"stage3", sec:"3-2", subtype:"conc_molar", prompt:"【體積莫耳濃度調配】請調配「1.5 M」的尿素水溶液，且溶液總體積恰好為「1.0 L」：", initMoles:0, initVol:0.5, targetM:1.5, targetVol:1.0, soluteName:"尿素", controls:[{label:"+0.25 mol 尿素",dMol:0.25,dVol:0},{label:"+0.5 mol 尿素",dMol:0.5,dVol:0},{label:"+0.5 L 加水定容",dMol:0,dVol:0.5}], hint:"溶質莫耳數 = 1.5 × 1.0。", explanation:"需溶質 1.5 mol，並定容至 1.0 L。" },
+        { id:"s3-17", unit:"stage3", sec:"3-2", subtype:"dial", prompt:"【百萬分點濃度】1 公斤的水樣中含有 5 毫克的鉛離子，濃度為多少 ppm？", unitLabel:"ppm", min:0, max:100, step:1, start:1, quickPicks:[0.5,5,50,100], answer:5, hint:"ppm 即每公斤溶液中含溶質的毫克數。", explanation:"5 mg ÷ 1 kg = 5 × 10⁻⁶，即 5 ppm。" },
+        { id:"s3-18", unit:"stage3", sec:"3-2", subtype:"dial", prompt:"【稀釋】欲配製 600 mL 的 1 M 鹽酸，需取用多少 mL 的 12 M 濃鹽酸？", unitLabel:"mL", min:0, max:200, step:5, start:100, quickPicks:[12,50,60,120], answer:50, hint:"M₁V₁ = M₂V₂。", explanation:"12 × V = 1 × 600，V = 50 mL。" },
+        /* 3-3 溶解度（補充） */
+        { id:"s3-19", unit:"stage3", sec:"3-3", subtype:"choice", prompt:"打開汽水瓶蓋後大量冒泡，主要原因為何？", sample:"氣體的溶解度", sampleSub:"開瓶瞬間壓力改變", bins: opts("壓力下降使 [[CO2]] 溶解度減小","壓力下降使 [[CO2]] 溶解度增大","溫度下降使 [[CO2]] 溶解度減小","水分解產生氣體"), answer:"a", hint:"氣體溶解度與其分壓成正比（亨利定律）。", explanation:"瓶內原以高壓溶入 [[CO2]]，開瓶後壓力下降、溶解度減小，氣體逸出。" },
+        { id:"s3-20", unit:"stage3", sec:"3-3", subtype:"choice", prompt:"在某飽和食鹽水中再加入少量食鹽（溫度不變），結果為何？", sample:"飽和溶液", sampleSub:"已達溶解平衡", bins: opts("食鹽沉在底部，濃度不變","食鹽繼續溶解，濃度變大","食鹽沉在底部，濃度變小","整杯溶液立即結晶"), answer:"a", hint:"飽和代表此溫度下已溶到上限。", explanation:"飽和溶液在定溫下濃度固定，再加入的溶質無法淨溶解，沉於底部。" },
+        { id:"s3-21", unit:"stage3", sec:"3-3", subtype:"dial", prompt:"【溶解度】某溫度下食鹽的溶解度為 36 g／100 g 水，250 g 水最多可溶解多少公克食鹽？", unitLabel:"g", min:0, max:150, step:1, start:36, quickPicks:[36,72,90,108], answer:90, hint:"溶解量與水量成正比。", explanation:"36 × 250 / 100 = 90 g。" },
+        { id:"s3-22", unit:"stage3", sec:"3-3", subtype:"dial", prompt:"【再結晶】設硝酸鉀在 60°C 溶解度 110 g、20°C 溶解度 32 g（每 100 g 水）。100 g 水的 60°C 飽和溶液冷卻至 20°C，析出多少公克？", unitLabel:"g", min:0, max:150, step:1, start:32, quickPicks:[32,68,78,142], answer:78, hint:"兩溫度溶解度的差。", explanation:"110 − 32 = 78 g。" },
+        { id:"s3-23", unit:"stage3", sec:"3-3", subtype:"beaker_reaction", prompt:"【沉澱檢驗】燒杯中含有「鋇離子（[[Ba^2+]]）」。請選擇適當試劑，使其生成白色硫酸鋇沉澱：", initColor:"rgba(148, 163, 184, 0.22)", initLabel:"無色澄清含 [[Ba^2+]] 水溶液", reagents:[{id:"Na2SO4",label:"加入硫酸鈉 [[Na2SO4]]",effect:"white",resultColor:"rgba(226, 232, 240, 0.65)",resultText:"生成白色 BaSO4 沉澱"},{id:"NaNO3",label:"加入硝酸鈉 [[NaNO3]]",effect:"none",resultColor:"rgba(148, 163, 184, 0.22)",resultText:"無明顯變化"},{id:"KCl",label:"加入氯化鉀 [[KCl]]",effect:"none",resultColor:"rgba(148, 163, 184, 0.22)",resultText:"無明顯變化"}], answer:"Na2SO4", hint:"哪一個試劑含有硫酸根離子？", explanation:"[[Ba^2+]] + [[SO4^2-]] → [[BaSO4]](s)，硫酸鋇為難溶的白色固體。" },
+        { id:"s3-24", unit:"stage3", sec:"3-3", subtype:"beaker_reaction", prompt:"【沉澱反應】燒杯中為硝酸鉛 [[Pb(NO3)2]] 水溶液。請選擇適當試劑，使其生成黃色沉澱：", initColor:"rgba(148, 163, 184, 0.22)", initLabel:"無色 [[Pb(NO3)2]] 水溶液", reagents:[{id:"KI",label:"加入碘化鉀 [[KI]]",effect:"yellow",resultColor:"rgba(250, 204, 21, 0.3)",resultText:"生成黃色 PbI2 沉澱"},{id:"KNO3",label:"加入硝酸鉀 [[KNO3]]",effect:"none",resultColor:"rgba(148, 163, 184, 0.22)",resultText:"無明顯變化"},{id:"HNO3",label:"加入稀硝酸 [[HNO3]]",effect:"none",resultColor:"rgba(148, 163, 184, 0.22)",resultText:"無明顯變化"}], answer:"KI", hint:"鉛離子與某種鹵素離子形成鮮黃色沉澱。", explanation:"[[Pb^2+]] + 2 [[I^-]] → [[PbI2]](s)，碘化鉛為黃色沉澱。" },
+        /* 3-4 水溶液中的酸鹼反應（補充） */
+        { id:"s3-25", unit:"stage3", sec:"3-4", subtype:"ph_titration", prompt:"【酚酞滴定】燒杯內為 pH = 12 的 [[NaOH]] 溶液，已加入酚酞（粉紅色）。請滴加稀鹽酸至粉紅色「完全消失（pH < 8）」：", indicator:"phenolphthalein", initPH:12, checkFn:(ph) => ph < 8, targetDesc:"pH < 8（無色）", hint:"酚酞在酸性與中性皆為無色。", explanation:"加酸中和使 pH 降至 8 以下，酚酞由粉紅色變為無色。" },
+        { id:"s3-26", unit:"stage3", sec:"3-4", subtype:"ph_titration", prompt:"【石蕊指示劑】燒杯內為 pH = 4 的稀酸，加入石蕊呈紅色。請滴加鹼液使其變為「藍色（鹼性）」：", indicator:"litmus", initPH:4, checkFn:(ph) => ph > 7, targetDesc:"pH > 7（藍色鹼性）", hint:"石蕊遇酸呈紅色、遇鹼呈藍色。", explanation:"加鹼使 pH 大於 7，石蕊轉為藍色。" },
+        { id:"s3-27", unit:"stage3", sec:"3-4", subtype:"classify", prompt:"請判斷下列物質的水溶液性質分類：", sample:"醋酸 [[CH3COOH]]", sampleSub:"食醋的主要酸性成分", bins: opts("酸","鹼","鹽"), answer:"a", hint:"可部分解離出 [[H^+]]。", explanation:"醋酸在水中部分解離出 [[H^+]]，屬於弱酸；結構中的 −COOH 不會解離出 [[OH^-]]。" },
+        { id:"s3-28", unit:"stage3", sec:"3-4", subtype:"dial", prompt:"【pH 值】25°C 時，某水溶液的 [[H^+]] 濃度為 0.001 M，其 pH 值為多少？", unitLabel:"（pH）", min:0, max:14, step:1, start:7, quickPicks:[1,3,7,11], answer:3, hint:"pH = −log[[[H^+]]]。", explanation:"0.001 = 10⁻³，pH = 3。" },
+        { id:"s3-29", unit:"stage3", sec:"3-4", subtype:"dial", prompt:"【中和計量】中和 10 mL 的 0.1 M [[H2SO4]]，需要多少 mL 的 0.1 M [[NaOH]]？", unitLabel:"mL", min:0, max:50, step:5, start:5, quickPicks:[5,10,20,30], answer:20, hint:"硫酸是雙質子酸。", explanation:"[[H^+]] 毫莫耳數 = 0.1 × 10 × 2 = 2，需 2 ÷ 0.1 = 20 mL [[NaOH]]。" },
+        /* 3-5 氧化還原反應（補充） */
+        { id:"s3-30", unit:"stage3", sec:"3-5", subtype:"choice", prompt:"反應 [[Zn]] + [[Cu^2+]] → [[Zn^2+]] + [[Cu]] 中，何者是「還原劑」？", sample:"鋅銅置換反應", sampleSub:"還原劑本身被氧化", bins: opts("[[Zn]]","[[Cu^2+]]","[[Zn^2+]]","[[Cu]]"), answer:"a", hint:"找出反應物中失去電子者。", explanation:"[[Zn]] 失去電子被氧化，使 [[Cu^2+]] 還原，故 [[Zn]] 為還原劑。" },
+        { id:"s3-31", unit:"stage3", sec:"3-5", subtype:"choice", prompt:"下列何者「不是」氧化還原反應？", sample:"氧化數是否改變", sampleSub:"判斷依據", bins: opts("[[HCl]] + [[NaOH]] → [[NaCl]] + [[H2O]]","2 [[Mg]] + [[O2]] → 2 [[MgO]]","[[Fe]] + [[Cu^2+]] → [[Fe^2+]] + [[Cu]]","[[CH4]] + 2 [[O2]] → [[CO2]] + 2 [[H2O]]"), answer:"a", hint:"酸鹼中和中各原子的氧化數有改變嗎？", explanation:"酸鹼中和僅為離子重新組合，各元素氧化數不變，不是氧化還原反應。" },
+        { id:"s3-32", unit:"stage3", sec:"3-5", subtype:"dial", prompt:"【氧化數】過錳酸鉀 [[KMnO4]] 中，錳（Mn）的氧化數為多少？（正值）", unitLabel:"（氧化數 +）", min:0, max:8, step:1, start:2, quickPicks:[2,4,6,7], answer:7, hint:"K 為 +1、O 為 −2，總和為 0。", explanation:"(+1) + x + 4×(−2) = 0，x = +7。" },
+        { id:"s3-33", unit:"stage3", sec:"3-5", subtype:"dial", prompt:"【氧化數】硫酸 [[H2SO4]] 中，硫（S）的氧化數為多少？（正值）", unitLabel:"（氧化數 +）", min:0, max:8, step:1, start:2, quickPicks:[2,4,6,8], answer:6, hint:"H 為 +1、O 為 −2，總和為 0。", explanation:"2×(+1) + x + 4×(−2) = 0，x = +6。" },
+        { id:"s3-34", unit:"stage3", sec:"3-5", subtype:"beaker_reaction", prompt:"【氧化還原置換】燒杯中為無色硝酸銀 [[AgNO3]] 水溶液。請投入一種金屬片，使銀析出且溶液逐漸轉為藍色：", initColor:"rgba(148, 163, 184, 0.22)", initLabel:"無色 [[AgNO3]] 水溶液", reagents:[{id:"Cu",label:"投入銅片 [[Cu]]",effect:"silver",resultColor:"rgba(2, 132, 199, 0.4)",resultText:"析出銀白色銀，溶液轉藍"},{id:"Au",label:"投入金片 [[Au]]",effect:"none",resultColor:"rgba(148, 163, 184, 0.22)",resultText:"無明顯反應（金活性小於銀）"},{id:"Pt",label:"投入鉑片 [[Pt]]",effect:"none",resultColor:"rgba(148, 163, 184, 0.22)",resultText:"無明顯反應（鉑活性小於銀）"}], answer:"Cu", hint:"需活性大於銀，且其離子呈藍色。", explanation:"[[Cu]] + 2 [[Ag^+]] → [[Cu^2+]] + 2 [[Ag]]，銅活性大於銀，生成藍色的 [[Cu^2+]]。" }
+      ],
+
+      /* ---------- 第四關：生活中的化學（4-1 ～ 4-4） ---------- */
+      stage4: [
+        /* 4-1 生物體分子 */
+        { id:"s4-1", unit:"stage4", sec:"4-1", subtype:"classify", prompt:"請將下列物質歸類至正確的生物分子類別：", sample:"澱粉", sampleSub:"米飯與馬鈴薯的主要成分", bins: opts("醣類","蛋白質","脂質","核酸"), answer:"a", hint:"由許多葡萄糖分子連接而成。", explanation:"澱粉是由葡萄糖聚合而成的多醣，屬於醣類。" },
+        { id:"s4-2", unit:"stage4", sec:"4-1", subtype:"classify", prompt:"請將下列物質歸類至正確的生物分子類別：", sample:"胰島素", sampleSub:"由胺基酸組成，調節血糖", bins: opts("蛋白質","醣類","脂質","核酸"), answer:"a", hint:"組成單元是胺基酸。", explanation:"胰島素由胺基酸以肽鍵連接而成，屬於蛋白質。" },
+        { id:"s4-3", unit:"stage4", sec:"4-1", subtype:"classify", prompt:"請將下列物質歸類至正確的生物分子類別：", sample:"DNA（去氧核糖核酸）", sampleSub:"儲存遺傳訊息", bins: opts("核酸","蛋白質","醣類","脂質"), answer:"a", hint:"組成單元是核苷酸。", explanation:"DNA 由核苷酸聚合而成，屬於核酸。" },
+        { id:"s4-4", unit:"stage4", sec:"4-1", subtype:"choice", prompt:"蔗糖水解後可得到下列何種產物？", sample:"蔗糖（雙醣）", sampleSub:"[[C12H22O11]]", bins: opts("葡萄糖與果糖","兩分子葡萄糖","葡萄糖與半乳糖","兩分子果糖"), answer:"a", hint:"麥芽糖水解得兩分子葡萄糖，乳糖得葡萄糖與半乳糖。", explanation:"蔗糖水解生成一分子葡萄糖與一分子果糖。" },
+        { id:"s4-5", unit:"stage4", sec:"4-1", subtype:"choice", prompt:"油脂（三酸甘油酯）是由下列何者結合而成？", sample:"油脂的組成", sampleSub:"屬於脂質", bins: opts("甘油與脂肪酸","胺基酸","葡萄糖","核苷酸"), answer:"a", hint:"水解後可得一種三元醇。", explanation:"1 分子甘油與 3 分子脂肪酸脫水結合形成三酸甘油酯。" },
+        { id:"s4-6", unit:"stage4", sec:"4-1", subtype:"choice", prompt:"檢驗食物中是否含有澱粉，常用下列何種試劑？", sample:"澱粉檢驗", sampleSub:"呈藍黑色表示含澱粉", bins: opts("碘液","酚酞","石蕊試紙","澄清石灰水"), answer:"a", hint:"黃褐色的溶液。", explanation:"澱粉遇碘液呈藍黑色。" },
+        /* 4-2 藥物與界面活性劑 */
+        { id:"s4-7", unit:"stage4", sec:"4-2", subtype:"classify", prompt:"請判斷下列藥物的主要類別：", sample:"氫氧化鋁 [[Al(OH)3]] 製劑", sampleSub:"用於舒緩胃酸過多", bins: opts("制酸劑","抗生素","解熱鎮痛劑","消毒劑"), answer:"a", hint:"以鹼性物質中和胃酸。", explanation:"氫氧化鋁可中和胃液中的鹽酸：[[Al(OH)3]] + 3 [[HCl]] → [[AlCl3]] + 3 [[H2O]]。" },
+        { id:"s4-8", unit:"stage4", sec:"4-2", subtype:"classify", prompt:"請判斷下列藥物的主要類別：", sample:"阿斯匹靈", sampleSub:"由水楊酸衍生而來", bins: opts("解熱鎮痛劑","抗生素","制酸劑","消毒劑"), answer:"a", hint:"常用於退燒與止痛。", explanation:"阿斯匹靈（乙醯柳酸）具解熱、鎮痛與抗發炎作用。" },
+        { id:"s4-9", unit:"stage4", sec:"4-2", subtype:"choice", prompt:"關於抗生素（如青黴素），下列敘述何者正確？", sample:"抗生素", sampleSub:"應依醫師指示使用", bins: opts("對抗細菌感染，對病毒無效","對抗病毒性感冒最有效","症狀改善即可自行停藥","主要用於中和胃酸"), answer:"a", hint:"感冒多由病毒引起。", explanation:"抗生素作用於細菌，對病毒無效；濫用或任意停藥易產生抗藥性細菌。" },
+        { id:"s4-10", unit:"stage4", sec:"4-2", subtype:"choice", prompt:"油脂與氫氧化鈉共熱製造肥皂的反應稱為什麼？", sample:"肥皂的製造", sampleSub:"同時生成甘油", bins: opts("皂化反應","酯化反應","聚合反應","酸鹼滴定"), answer:"a", hint:"名稱與產物肥皂有關。", explanation:"油脂在鹼性條件下水解，生成脂肪酸鈉（肥皂）與甘油，稱為皂化反應。" },
+        { id:"s4-11", unit:"stage4", sec:"4-2", subtype:"choice", prompt:"肥皂清除油污時，分子的排列方式為何？", sample:"微胞", sampleSub:"界面活性劑兼具親水端與親油端", bins: opts("親油端插入油污，親水端朝向水","親水端插入油污，親油端朝向水","兩端都插入油污","兩端都朝向水"), answer:"a", hint:"相似者互溶。", explanation:"親油端伸入油污、親水端朝外與水接觸，形成微胞將油污分散於水中。" },
+        { id:"s4-12", unit:"stage4", sec:"4-2", subtype:"choice", prompt:"在硬水中使用肥皂，清潔力降低的原因為何？", sample:"硬水與肥皂", sampleSub:"硬水含較多礦物質離子", bins: opts("[[Ca^2+]]、[[Mg^2+]] 與肥皂生成沉澱","[[Na^+]] 使肥皂分解","硬水呈強酸性","硬水不含氧氣"), answer:"a", hint:"洗完後常見白色皂垢。", explanation:"鈣、鎂離子與脂肪酸根結合成難溶的皂垢，消耗肥皂。" },
+        { id:"s4-13", unit:"stage4", sec:"4-2", subtype:"dial", prompt:"【皂化計量】1 mol 三酸甘油酯完全皂化，需要多少莫耳的 [[NaOH]]？", unitLabel:"mol", min:0, max:6, step:1, start:1, quickPicks:[1,2,3,4], answer:3, hint:"三酸甘油酯含幾個酯基？", explanation:"每個分子含 3 個酯基，需 3 mol [[NaOH]]，生成 3 mol 肥皂與 1 mol 甘油。" },
+        /* 4-3 環境與化學 */
+        { id:"s4-14", unit:"stage4", sec:"4-3", subtype:"choice", prompt:"下列何者是造成酸雨的主要污染物？", sample:"酸雨", sampleSub:"一般指 pH 小於 5.0～5.6 的降水", bins: opts("[[SO2]] 與氮氧化物","[[N2]] 與 [[O2]]","甲烷與氬氣","氦氣與氖氣"), answer:"a", hint:"溶於雨水後可形成硫酸與硝酸。", explanation:"硫氧化物與氮氧化物在大氣中反應生成硫酸、硝酸，使雨水 pH 值下降。" },
+        { id:"s4-15", unit:"stage4", sec:"4-3", subtype:"choice", prompt:"下列何者「不是」主要的溫室氣體？", sample:"溫室效應", sampleSub:"氣體吸收紅外線", bins: opts("[[N2]]","[[CO2]]","[[CH4]]","[[N2O]]"), answer:"a", hint:"大氣中含量最多的氣體幾乎不吸收紅外線。", explanation:"氮氣幾乎不吸收紅外線；二氧化碳、甲烷與氧化亞氮皆為溫室氣體。" },
+        { id:"s4-16", unit:"stage4", sec:"4-3", subtype:"choice", prompt:"破壞平流層臭氧層的主要物質為何？", sample:"臭氧層破洞", sampleSub:"紫外線照射量增加", bins: opts("氟氯碳化物","二氧化碳","二氧化硫","氮氣"), answer:"a", hint:"早期常用作冷媒與噴霧推進劑。", explanation:"氟氯碳化物受紫外線分解出氯原子，催化臭氧分解。" },
+        { id:"s4-17", unit:"stage4", sec:"4-3", subtype:"choice", prompt:"水體「優養化」主要與哪些元素的過量排放有關？", sample:"優養化", sampleSub:"藻類大量繁殖、水中溶氧下降", bins: opts("氮與磷","汞與鎘","鈉與氯","氦與氖"), answer:"a", hint:"肥料與含磷清潔劑。", explanation:"氮、磷是植物營養鹽，過量排入水中使藻類暴增，分解時消耗大量溶氧。" },
+        { id:"s4-18", unit:"stage4", sec:"4-3", subtype:"choice", prompt:"汽車觸媒轉化器可將 [[CO]] 與 [[NO]] 主要轉化為下列何者？", sample:"觸媒轉化器", sampleSub:"以鉑、鈀、銠等為觸媒", bins: opts("[[CO2]] 與 [[N2]]","[[C]] 與 [[NO2]]","[[CH4]] 與 [[NH3]]","[[CO2]] 與 [[HNO3]]"), answer:"a", hint:"轉成毒性較低的穩定氣體。", explanation:"2 [[CO]] + 2 [[NO]] → 2 [[CO2]] + [[N2]]。" },
+        { id:"s4-19", unit:"stage4", sec:"4-3", subtype:"choice", prompt:"下列何者最符合「綠色化學」的理念？", sample:"綠色化學", sampleSub:"從源頭減少危害", bins: opts("設計製程，從源頭減少廢棄物","排放前才大量加水稀釋","增加有毒溶劑用量","使用一次性且難分解的材料"), answer:"a", hint:"預防勝於處理。", explanation:"綠色化學強調污染預防、提高原子經濟性、使用較安全的物質與可再生原料。" },
+        { id:"s4-20", unit:"stage4", sec:"4-3", subtype:"dial", prompt:"【空氣品質】PM2.5 是指氣動粒徑小於或等於多少微米（μm）的懸浮微粒？", unitLabel:"μm", min:0, max:15, step:0.5, start:5, quickPicks:[1,2.5,10], answer:2.5, hint:"答案就藏在名稱裡。", explanation:"PM2.5 指粒徑 2.5 μm 以下的細懸浮微粒，可深入肺泡。" },
+        /* 4-4 化學的現代應用 */
+        { id:"s4-21", unit:"stage4", sec:"4-4", subtype:"choice", prompt:"製造積體電路晶片最常用的半導體材料為何？", sample:"半導體", sampleSub:"導電性介於導體與絕緣體之間", bins: opts("矽","銅","硫","鈉"), answer:"a", hint:"位於週期表第 14 族。", explanation:"矽是最廣泛使用的半導體材料，經摻雜可調整導電性。" },
+        { id:"s4-22", unit:"stage4", sec:"4-4", subtype:"choice", prompt:"光纖的主要材料為何？", sample:"光纖通訊", sampleSub:"利用全反射傳遞光訊號", bins: opts("高純度二氧化矽","金屬銅","石墨","聚氯乙烯"), answer:"a", hint:"與石英、玻璃相同的主要成分。", explanation:"光纖以高純度 [[SiO2]] 製成，損耗低，適合長距離傳輸。" },
+        { id:"s4-23", unit:"stage4", sec:"4-4", subtype:"choice", prompt:"一般所稱「奈米材料」的尺度範圍約為何？", sample:"奈米科技", sampleSub:"1 nm = 10⁻⁹ m", bins: opts("1～100 nm","1～100 μm","1～100 mm","小於 0.001 nm"), answer:"a", hint:"介於原子分子與微米之間。", explanation:"奈米材料至少有一個維度在約 1～100 nm，性質常與塊材不同。" },
+        { id:"s4-24", unit:"stage4", sec:"4-4", subtype:"choice", prompt:"氫氧燃料電池放電時的主要產物為何？", sample:"燃料電池", sampleSub:"化學能直接轉為電能", bins: opts("水","二氧化碳","二氧化硫","臭氧"), answer:"a", hint:"反應物是氫氣與氧氣。", explanation:"總反應為 2 [[H2]] + [[O2]] → 2 [[H2O]]，使用端僅排出水。" },
+        { id:"s4-25", unit:"stage4", sec:"4-4", subtype:"choice", prompt:"聚乙烯（PE）是由乙烯經何種反應製得？", sample:"合成高分子", sampleSub:"單體含碳碳雙鍵", bins: opts("加成聚合","縮合聚合","皂化反應","中和反應"), answer:"a", hint:"聚合時沒有脫去小分子。", explanation:"乙烯的雙鍵打開後彼此連接成長鏈，沒有副產物，屬加成聚合。" },
+        { id:"s4-26", unit:"stage4", sec:"4-4", subtype:"choice", prompt:"下列何者常作為「光觸媒」，照光後可分解污染物？", sample:"光觸媒", sampleSub:"用於抗菌與自潔塗層", bins: opts("二氧化鈦 [[TiO2]]","氯化鈉 [[NaCl]]","碳酸鈣 [[CaCO3]]","氧化鈣 [[CaO]]"), answer:"a", hint:"一種鈦的氧化物。", explanation:"[[TiO2]] 受紫外光激發後產生具強氧化力的物種，可分解有機污染物。" }
       ]
     };
 
@@ -1699,11 +1921,8 @@
        ========================================================================= */
     function formatFormula(str) {
       let s = String(str);
-      // 同位素標記：例如 14_6C -> <sup>14</sup><sub>6</sub>C
       s = s.replace(/(\d+)_(\d+)([A-Z][a-z]?)/g, "<sup>$1</sup><sub>$2</sub>$3");
-      // 電荷標記：例如 ^2+, ^2-, ^+, ^-
       s = s.replace(/\^(\d*[+-])/g, "<sup>$1</sup>");
-      // 化學下標：緊接在英文字母或右括號後的數字
       s = s.replace(/([A-Za-z\)])(\d+)/g, "$1<sub>$2</sub>");
       return s;
     }
@@ -1730,8 +1949,12 @@
     }
 
     /* =========================================================================
-       3. 遊戲狀態機 (State Machine)
+       3. 狀態機 (State Machine)
        ========================================================================= */
+    function newUnitStats() {
+      return Object.fromEntries(UNIT_KEYS.map(u => [u, { correct: 0, total: 0 }]));
+    }
+
     const state = {
       screen: "START_SCREEN",
       mode: "all",
@@ -1747,13 +1970,8 @@
       timerId: null,
       toastTimerId: null,
       timeLeft: QUESTION_TIME_LIMIT,
-      unitStats: {
-        stage1: { correct: 0, total: 0 },
-        stage2: { correct: 0, total: 0 },
-        stage3: { correct: 0, total: 0 }
-      },
+      unitStats: newUnitStats(),
       wrongList: [],
-      // 單題互動暫存狀態
       coeffs: [],
       dialVal: 0,
       lab: {}
@@ -1764,25 +1982,31 @@
       document.getElementById(id).classList.add("active");
     }
 
+    // 依小節輪流抽題，確保每一節都出現；有實作互動（天平、燒杯）的小節優先抽一題實作題
+    function pickBySection(unit, count) {
+      const hands = ["balance", "conc_wt", "conc_molar", "ph_titration", "beaker_reaction"];
+      const bank = QUESTION_BANK[unit];
+      const sections = shuffleArray([...new Set(bank.map(q => q.sec))]).map(sec => {
+        const list = shuffleArray(bank.filter(q => q.sec === sec));
+        const first = list.find(q => hands.includes(q.subtype));
+        return first ? [first, ...list.filter(q => q !== first)] : list;
+      });
+      const picked = [];
+      for (let round = 0; picked.length < count && sections.some(s => s[round]); round++) {
+        sections.forEach(s => {
+          if (s[round] && picked.length < count) picked.push(s[round]);
+        });
+      }
+      return shuffleArray(picked);
+    }
+
     function startGame(mode) {
       state.mode = mode;
 
-      // 建立洗牌後的試煉題組
-      if (mode === "stage1") {
-        state.queue = shuffleArray(QUESTION_BANK.stage1).slice(0, 8);
-      } else if (mode === "stage2") {
-        const bal = shuffleArray(QUESTION_BANK.stage2.filter(q => q.subtype === "balance")).slice(0, 3);
-        const dial = shuffleArray(QUESTION_BANK.stage2.filter(q => q.subtype === "dial")).slice(0, 3);
-        state.queue = shuffleArray([...bal, ...dial]);
-      } else if (mode === "stage3") {
-        state.queue = shuffleArray(QUESTION_BANK.stage3).slice(0, 6);
+      if (mode === "all") {
+        state.queue = UNIT_KEYS.flatMap(u => pickBySection(u, 4));
       } else {
-        // 學測真題練習：依序過三關（每關 4 題，共 12 題）
-        const s1 = shuffleArray(QUESTION_BANK.stage1).slice(0, 4);
-        const s2b = shuffleArray(QUESTION_BANK.stage2.filter(q => q.subtype === "balance")).slice(0, 2);
-        const s2d = shuffleArray(QUESTION_BANK.stage2.filter(q => q.subtype === "dial")).slice(0, 2);
-        const s3 = shuffleArray(QUESTION_BANK.stage3).slice(0, 4);
-        state.queue = [...s1, ...shuffleArray([...s2b, ...s2d]), ...s3];
+        state.queue = pickBySection(mode, QUESTIONS_PER_STAGE[mode]);
       }
 
       state.qIndex = 0;
@@ -1792,11 +2016,7 @@
       state.maxCombo = 0;
       state.catalyst = 0;
       state.wrongList = [];
-      state.unitStats = {
-        stage1: { correct: 0, total: 0 },
-        stage2: { correct: 0, total: 0 },
-        stage3: { correct: 0, total: 0 }
-      };
+      state.unitStats = newUnitStats();
 
       switchScreen("screen-play");
       loadCurrentQuestion();
@@ -1817,13 +2037,13 @@
     }
 
     /* =========================================================================
-       4. HUD、計時器與催化劑大招
+       4. HUD、計時器與解題提示功能
        ========================================================================= */
     function updateHUD() {
       const q = state.queue[state.qIndex];
-      const boss = BOSS_META[q.unit];
+      const meta = UNIT_META[q.unit];
       const total = state.queue.length;
-      const bossPct = Math.max(0, Math.round(((total - state.qIndex) / total) * 100));
+      const remainPct = Math.max(0, Math.round(((total - state.qIndex) / total) * 100));
 
       document.getElementById("hud-hp-text").textContent = `${state.hp} / ${state.maxHp}`;
       document.getElementById("hud-hp-bar").style.width = `${(state.hp / state.maxHp) * 100}%`;
@@ -1831,27 +2051,27 @@
       document.getElementById("hud-cat-text").textContent = `${state.catalyst}%`;
       document.getElementById("hud-cat-bar").style.width = `${state.catalyst}%`;
 
-      document.getElementById("hud-boss-name").textContent = `👾 ${boss.name}`;
-      document.getElementById("hud-boss-hp-text").textContent = `${bossPct}%`;
-      document.getElementById("hud-boss-bar").style.width = `${bossPct}%`;
+      document.getElementById("hud-unit-name").textContent = `剩餘題組進度`;
+      document.getElementById("hud-remain-text").textContent = `${remainPct}%`;
+      document.getElementById("hud-remain-bar").style.width = `${remainPct}%`;
 
       document.getElementById("hud-progress-text").textContent = `${state.qIndex + 1} / ${total}`;
       document.getElementById("hud-score").textContent = `得分：${state.score}`;
-      document.getElementById("hud-combo").textContent = `Combo ×${state.combo}`;
+      document.getElementById("hud-combo").textContent = `連續答對 ${state.combo} 題`;
 
-      document.getElementById("boss-avatar").textContent = boss.avatar;
-      document.getElementById("boss-title").textContent = `${boss.name}（${boss.unit}）`;
-      document.getElementById("boss-quote").textContent = boss.quote;
+      document.getElementById("unit-code").textContent = meta.code;
+      document.getElementById("unit-title").textContent = meta.name;
+      document.getElementById("unit-desc").textContent = meta.focus;
 
       const catBtn = document.getElementById("btn-catalyst");
       if (state.catalyst >= 100 && !state.catalystBoostActive) {
         catBtn.disabled = false;
         catBtn.classList.add("ready");
-        catBtn.textContent = "⚡ 施放催化劑大招（就緒！）";
+        catBtn.textContent = "啟用解題提示（就緒）";
       } else {
         catBtn.disabled = true;
         catBtn.classList.remove("ready");
-        catBtn.textContent = state.catalystBoostActive ? "⚡ 催化強化生效中！" : `⚡ 催化劑 (${state.catalyst}%)`;
+        catBtn.textContent = state.catalystBoostActive ? "提示輔助生效中" : `解題提示 (${state.catalyst}%)`;
       }
     }
 
@@ -1864,7 +2084,7 @@
         renderTimer();
         if (state.timeLeft <= 0) {
           stopTimer();
-          handleAnswer(false, "時間到！反應超時未能及時完成實驗。");
+          handleAnswer(false, "作答超時，未能於時間內完成本題。");
         }
       }, 1000);
     }
@@ -1891,7 +2111,7 @@
       renderTimer();
 
       const hintBox = document.getElementById("hint-box");
-      hintBox.innerHTML = `<strong>⚡ 催化劑大招啟動！</strong>（額外獲得 +15 秒，本題答對分數 1.5 倍並回復 1 點生命值）<br>💡 催化線索：${formatChemText(q.hint)}`;
+      hintBox.innerHTML = `<strong>已啟用解題提示</strong>（時間 +15 秒，本題答對計分 1.5 倍並回復 1 次容錯）<br>觀念線索：${formatChemText(q.hint)}`;
       hintBox.classList.add("show");
       updateHUD();
     }
@@ -1909,30 +2129,35 @@
       updateHUD();
 
       const arena = document.getElementById("stage-arena");
-      if (q.unit === "stage1") {
+      if (["classify", "change", "separation", "choice"].includes(q.subtype)) {
         renderStage1(q, arena);
-      } else if (q.unit === "stage2") {
-        if (q.subtype === "balance") {
-          renderStage2Balance(q, arena);
-        } else {
-          renderStage2Dial(q, arena);
-        }
+      } else if (q.subtype === "balance") {
+        renderStage2Balance(q, arena);
+      } else if (q.subtype === "dial") {
+        renderStage2Dial(q, arena);
       } else {
         renderStage3(q, arena);
       }
       startTimer(QUESTION_TIME_LIMIT);
     }
 
-    /* ---------- 第一關渲染：輸送帶拖曳／點擊分類 ---------- */
+    const STAGE_INFO = {
+      stage1: { label: "第一關", title: "物質分類與分離" },
+      stage2: { label: "第二關", title: "微觀粒子與反應式" },
+      stage3: { label: "第三關", title: "溶液濃度與酸鹼反應" },
+      stage4: { label: "第四關", title: "生活中的化學" }
+    };
+
+    function stageHeader(q, kind) {
+      const info = STAGE_INFO[q.unit];
+      return `<div class="q-header"><div class="q-meta"><span class="q-stage-title">${info.label}</span><span>${info.title}${kind ? `（${kind}）` : ""}</span></div></div>`;
+    }
+
+    /* ---------- 分類／選擇題渲染：拖曳／點擊分類（各關共用） ---------- */
     function renderStage1(q, arena) {
       const shuffledBins = shuffleArray(q.bins);
       arena.innerHTML = `
-        <div class="q-header">
-          <div class="q-meta">
-            <span class="q-stage-title">第一關</span>
-            <span>物質分類與分離塔（支援拖曳卡片或直接點擊下方容器）</span>
-          </div>
-        </div>
+        ${stageHeader(q)}
         <div class="q-prompt">${formatChemText(q.prompt)}</div>
 
         <div class="conveyor-zone">
@@ -1940,15 +2165,15 @@
             <div class="sample-name">${formatChemText(q.sample)}</div>
             <div class="sample-sub">${formatChemText(q.sampleSub)}</div>
           </div>
-          <div class="conveyor-belt"></div>
+          <div class="sample-drag-hint">可拖曳上方樣本卡片至對應類別，或直接點擊下方選項。</div>
         </div>
 
         <div class="bins-grid">
           ${shuffledBins.map(bin => `
             <div class="beaker-bin" data-bin-id="${bin.id}">
-              <span class="bin-icon">${bin.icon}</span>
-              <div class="bin-title">${bin.title}</div>
-              <div class="bin-hint">${bin.hint}</div>
+              ${bin.code ? `<span class="bin-code">${bin.code}</span>` : ""}
+              <div class="bin-title">${formatChemText(bin.title)}</div>
+              ${bin.hint ? `<div class="bin-hint">${bin.hint}</div>` : ""}
             </div>
           `).join("")}
         </div>
@@ -1977,7 +2202,6 @@
           binEl.classList.remove("drag-over");
           submitStage1(binId);
         });
-        // 手機與滑鼠皆可直接點擊目標容器
         binEl.addEventListener("click", () => submitStage1(binId));
       });
     }
@@ -1986,7 +2210,7 @@
       const q = state.queue[state.qIndex];
       const correctBin = q.bins.find(b => b.id === q.answer);
       const isCorrect = chosenBinId === q.answer;
-      handleAnswer(isCorrect, `正確分類：${correctBin.title}`);
+      handleAnswer(isCorrect, `${q.subtype === "choice" ? "正確答案" : "正確分類"}：${correctBin.title}`);
     }
 
     /* ---------- 第二關 A 渲染：係數平衡天平 ---------- */
@@ -2007,33 +2231,28 @@
       const rightHtml = q.products.map((p, i) => renderTerm(p, q.reactants.length + i)).join(`<span class="eq-op">+</span>`);
 
       arena.innerHTML = `
-        <div class="q-header">
-          <div class="q-meta">
-            <span class="q-stage-title">第二關</span>
-            <span>微觀粒子反應爐（係數平衡天平）</span>
-          </div>
-        </div>
+        ${stageHeader(q, "係數平衡")}
         <div class="q-prompt">${formatChemText(q.prompt)}</div>
 
         <div class="balance-visual">
           <svg width="360" height="105" viewBox="0 0 360 105">
             <!-- 底座與支點 -->
-            <polygon points="180,55 162,96 198,96" fill="#334155" stroke="#64748b" stroke-width="2" />
-            <rect x="130" y="94" width="100" height="8" rx="4" fill="#475569" />
+            <polygon points="180,55 164,95 196,95" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
+            <rect x="132" y="94" width="96" height="7" rx="3" fill="#64748b" />
             <!-- 橫梁與秤盤 -->
             <g id="balance-beam" class="balance-beam-group">
-              <line x1="65" y1="55" x2="295" y2="55" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" />
-              <circle cx="180" cy="55" r="7" fill="#f8fafc" />
+              <line x1="65" y1="55" x2="295" y2="55" stroke="#1e3a5f" stroke-width="4.5" stroke-linecap="round" />
+              <circle cx="180" cy="55" r="6" fill="#ffffff" stroke="#1e3a5f" stroke-width="2.5" />
               <!-- 左秤盤 -->
-              <line x1="65" y1="55" x2="48" y2="82" stroke="#94a3b8" stroke-width="2" />
-              <line x1="65" y1="55" x2="82" y2="82" stroke="#94a3b8" stroke-width="2" />
-              <path d="M40 82 Q65 94 90 82 Z" fill="#0284c7" />
-              <text x="65" y="44" fill="#94a3b8" font-size="12" text-anchor="middle" font-weight="700">反應物</text>
+              <line x1="65" y1="55" x2="48" y2="82" stroke="#64748b" stroke-width="1.8" />
+              <line x1="65" y1="55" x2="82" y2="82" stroke="#64748b" stroke-width="1.8" />
+              <path d="M40 82 Q65 93 90 82 Z" fill="#1e3a5f" />
+              <text x="65" y="43" fill="#334155" font-size="12" text-anchor="middle" font-weight="700">反應物</text>
               <!-- 右秤盤 -->
-              <line x1="295" y1="55" x2="278" y2="82" stroke="#94a3b8" stroke-width="2" />
-              <line x1="295" y1="55" x2="312" y2="82" stroke="#94a3b8" stroke-width="2" />
-              <path d="M270 82 Q295 94 320 82 Z" fill="#059669" />
-              <text x="295" y="44" fill="#94a3b8" font-size="12" text-anchor="middle" font-weight="700">生成物</text>
+              <line x1="295" y1="55" x2="278" y2="82" stroke="#64748b" stroke-width="1.8" />
+              <line x1="295" y1="55" x2="312" y2="82" stroke="#64748b" stroke-width="1.8" />
+              <path d="M270 82 Q295 93 320 82 Z" fill="#0f766e" />
+              <text x="295" y="43" fill="#334155" font-size="12" text-anchor="middle" font-weight="700">生成物</text>
             </g>
           </svg>
           <div id="atom-compare" class="atom-compare"></div>
@@ -2048,7 +2267,7 @@
         <div id="balance-notice" class="inline-notice" style="text-align:center; margin-bottom:12px;"></div>
 
         <div style="text-align:center;">
-          <button class="btn btn-primary" onclick="submitBalance()">⚖️ 驗證反應平衡</button>
+          <button class="btn btn-primary" onclick="submitBalance()">驗證反應平衡</button>
         </div>
       `;
 
@@ -2097,13 +2316,13 @@
         rightTotal += r;
         const ok = l === r;
         if (!ok) allMatched = false;
-        return `<span class="atom-chip ${ok ? "balanced" : "unbalanced"}">${el}：左 ${l} ｜ 右 ${r} ${ok ? "✓" : "≠"}</span>`;
+        return `<span class="atom-chip ${ok ? "balanced" : "unbalanced"}">${el}：左 ${l} ／ 右 ${r} ${ok ? "（守恆）" : "（未平）"}</span>`;
       }).join("");
 
       document.getElementById("atom-compare").innerHTML = chipsHtml;
 
       let angle = Math.max(-14, Math.min(14, (rightTotal - leftTotal) * 2.2));
-      if (angle === 0 && !allMatched) angle = 4; // 總數巧合相等但特定原子未平衡時微傾提示
+      if (angle === 0 && !allMatched) angle = 4;
       document.getElementById("balance-beam").style.transform = `rotate(${angle}deg)`;
     }
 
@@ -2117,7 +2336,7 @@
         const g = arrayGcd(state.coeffs);
         if (g > 1) {
           document.getElementById("balance-notice").textContent =
-            `💡 左右原子數已經平衡，但係數皆為 ${g} 的倍數，請化為「最簡整數比」再驗證！`;
+            `左右原子數已平衡，但各係數皆為 ${g} 的倍數，請化為最簡整數比後再驗證。`;
           return;
         }
         handleAnswer(true, `正確係數比：${q.answer.join(" : ")}`);
@@ -2126,25 +2345,20 @@
       }
     }
 
-    /* ---------- 第二關 B 渲染：原子結構與莫耳數位轉盤 ---------- */
+    /* ---------- 第二關 B 渲染：原子結構與莫耳數值設定 ---------- */
     function renderStage2Dial(q, arena) {
       state.dialVal = q.start;
       arena.innerHTML = `
-        <div class="q-header">
-          <div class="q-meta">
-            <span class="q-stage-title">第二關</span>
-            <span>微觀粒子反應爐（數位轉盤計算）</span>
-          </div>
-        </div>
+        ${stageHeader(q, "數值計算")}
         <div class="q-prompt">${formatChemText(q.prompt)}</div>
 
         <div class="dial-panel">
-          <div style="font-size:13px; color:var(--text-sub);">請調整轉盤或點擊下方快捷數字</div>
+          <div style="font-size:13px; color:var(--text-muted);">請微調數值或點選下方快捷選項</div>
           <div class="dial-display">
             <button class="dial-btn" onclick="stepDial(-1)">−</button>
             <div>
               <div id="dial-num" class="dial-number">${state.dialVal}</div>
-              <div style="font-size:13px; color:var(--text-sub); margin-top:6px;">${q.unitLabel}</div>
+              <div style="font-size:13px; color:var(--text-secondary); margin-top:6px;">${q.unitLabel}</div>
             </div>
             <button class="dial-btn" onclick="stepDial(1)">+</button>
           </div>
@@ -2153,7 +2367,7 @@
             ${q.quickPicks.map(v => `<button class="quick-chip" onclick="setDial(${v})">${v}</button>`).join("")}
           </div>
 
-          <button class="btn btn-primary" onclick="submitDial()">🔬 送出計算結果</button>
+          <button class="btn btn-primary" onclick="submitDial()">確認並送出</button>
         </div>
       `;
     }
@@ -2176,12 +2390,12 @@
       handleAnswer(isCorrect, `正確數值：${q.answer} ${q.unitLabel}`);
     }
 
-    /* ---------- 第三關渲染：滴定管調配、指示劑變色與沉澱實驗 ---------- */
+    /* ---------- 第三關渲染：滴定調配、指示劑變色與沉澱實驗 ---------- */
     function renderStage3(q, arena) {
       if (q.subtype === "conc_wt") {
         state.lab = { solute: q.initSolute, solvent: q.initSolvent };
         arena.innerHTML = `
-          <div class="q-header"><div class="q-meta"><span class="q-stage-title">第三關</span><span>溶液調配與酸鹼戰（重量百分濃度）</span></div></div>
+          <div class="q-header"><div class="q-meta"><span class="q-stage-title">第三關</span><span>溶液濃度與酸鹼反應（重量百分濃度）</span></div></div>
           <div class="q-prompt">${formatChemText(q.prompt)}</div>
           <div class="lab-bench">
             <div class="beaker-stage">
@@ -2197,14 +2411,14 @@
                 <div class="metric-box"><div class="metric-label">${q.soluteName}（溶質）</div><div id="m-solute" class="metric-val">0 g</div></div>
                 <div class="metric-box"><div class="metric-label">純水（溶劑）</div><div id="m-solvent" class="metric-val">0 g</div></div>
                 <div class="metric-box"><div class="metric-label">溶液總重</div><div id="m-total" class="metric-val">0 g</div></div>
-                <div class="metric-box"><div class="metric-label">目前重量百分濃度</div><div id="m-pct" class="metric-val" style="color:var(--accent-green);">0%</div></div>
+                <div class="metric-box"><div class="metric-label">目前重量百分濃度</div><div id="m-pct" class="metric-val" style="color:var(--teal);">0%</div></div>
               </div>
               <div class="reagent-buttons">
                 ${q.controls.map((c, i) => `<button class="btn" onclick="adjustWtLab(${i})">${c.label}</button>`).join("")}
-                <button class="btn btn-outline" onclick="resetLab()">↺ 重置燒杯</button>
+                <button class="btn btn-outline" onclick="resetLab()">重置燒杯</button>
               </div>
               <div>
-                <button class="btn btn-success" onclick="submitWtLab()">🧪 完成調配並檢測</button>
+                <button class="btn btn-success" onclick="submitWtLab()">完成調配並檢核</button>
               </div>
             </div>
           </div>
@@ -2213,7 +2427,7 @@
       } else if (q.subtype === "conc_molar") {
         state.lab = { moles: q.initMoles, vol: q.initVol };
         arena.innerHTML = `
-          <div class="q-header"><div class="q-meta"><span class="q-stage-title">第三關</span><span>溶液調配與酸鹼戰（體積莫耳濃度）</span></div></div>
+          <div class="q-header"><div class="q-meta"><span class="q-stage-title">第三關</span><span>溶液濃度與酸鹼反應（體積莫耳濃度）</span></div></div>
           <div class="q-prompt">${formatChemText(q.prompt)}</div>
           <div class="lab-bench">
             <div class="beaker-stage">
@@ -2228,14 +2442,14 @@
               <div class="metrics-grid">
                 <div class="metric-box"><div class="metric-label">${q.soluteName}莫耳數</div><div id="m-mol" class="metric-val">0 mol</div></div>
                 <div class="metric-box"><div class="metric-label">溶液體積</div><div id="m-vol" class="metric-val">0 L</div></div>
-                <div class="metric-box" style="grid-column:1 / -1;"><div class="metric-label">目前體積莫耳濃度 (M)</div><div id="m-molar" class="metric-val" style="color:var(--accent-green);">0 M</div></div>
+                <div class="metric-box" style="grid-column:1 / -1;"><div class="metric-label">目前體積莫耳濃度 (M)</div><div id="m-molar" class="metric-val" style="color:var(--teal);">0 M</div></div>
               </div>
               <div class="reagent-buttons">
                 ${q.controls.map((c, i) => `<button class="btn" onclick="adjustMolarLab(${i})">${c.label}</button>`).join("")}
-                <button class="btn btn-outline" onclick="resetLab()">↺ 重置燒杯</button>
+                <button class="btn btn-outline" onclick="resetLab()">重置燒杯</button>
               </div>
               <div>
-                <button class="btn btn-success" onclick="submitMolarLab()">🧪 完成調配並檢測</button>
+                <button class="btn btn-success" onclick="submitMolarLab()">完成調配並檢核</button>
               </div>
             </div>
           </div>
@@ -2244,7 +2458,7 @@
       } else if (q.subtype === "ph_titration") {
         state.lab = { ph: q.initPH };
         arena.innerHTML = `
-          <div class="q-header"><div class="q-meta"><span class="q-stage-title">第三關</span><span>溶液調配與酸鹼戰（滴定與指示劑變色）</span></div></div>
+          <div class="q-header"><div class="q-meta"><span class="q-stage-title">第三關</span><span>溶液濃度與酸鹼反應（滴定與指示劑）</span></div></div>
           <div class="q-prompt">${formatChemText(q.prompt)}</div>
           <div class="lab-bench">
             <div class="beaker-stage">
@@ -2258,22 +2472,21 @@
             <div class="lab-controls">
               <div class="metrics-grid">
                 <div class="metric-box"><div class="metric-label">目前 pH 值</div><div id="m-ph" class="metric-val">pH 7</div></div>
-                <div class="metric-box"><div class="metric-label">指示劑顯色</div><div id="m-color-name" class="metric-val" style="font-size:16px;">--</div></div>
+                <div class="metric-box"><div class="metric-label">指示劑顯色</div><div id="m-color-name" class="metric-val" style="font-size:15.5px;">--</div></div>
               </div>
               <div class="reagent-buttons">
-                <button class="btn btn-warning" onclick="adjustPH(-2)">💧 滴入強酸 [[HCl]] (−2)</button>
-                <button class="btn" onclick="adjustPH(-1)">💧 微滴稀酸 (−1)</button>
-                <button class="btn" onclick="adjustPH(1)">💧 微滴稀鹼 (+1)</button>
-                <button class="btn btn-primary" onclick="adjustPH(2)">💧 滴入強鹼 [[NaOH]] (+2)</button>
-                <button class="btn btn-outline" onclick="resetLab()">↺ 重置</button>
+                <button class="btn btn-warning" onclick="adjustPH(-2)">滴入強酸 [[HCl]] (−2)</button>
+                <button class="btn" onclick="adjustPH(-1)">微滴稀酸 (−1)</button>
+                <button class="btn" onclick="adjustPH(1)">微滴稀鹼 (+1)</button>
+                <button class="btn btn-primary" onclick="adjustPH(2)">滴入強鹼 [[NaOH]] (+2)</button>
+                <button class="btn btn-outline" onclick="resetLab()">重置</button>
               </div>
               <div>
-                <button class="btn btn-success" onclick="submitPHLab()">✅ 確認滴定終點</button>
+                <button class="btn btn-success" onclick="submitPHLab()">確認滴定終點</button>
               </div>
             </div>
           </div>
         `;
-        // 格式化按鈕內的化學式
         arena.querySelectorAll(".reagent-buttons .btn").forEach(b => {
           b.innerHTML = formatChemText(b.textContent);
         });
@@ -2282,7 +2495,7 @@
         const reagents = shuffleArray(q.reagents);
         state.lab = { chosen: null };
         arena.innerHTML = `
-          <div class="q-header"><div class="q-meta"><span class="q-stage-title">第三關</span><span>溶液調配與酸鹼戰（沉澱與氧化還原實驗）</span></div></div>
+          <div class="q-header"><div class="q-meta"><span class="q-stage-title">第三關</span><span>溶液濃度與酸鹼反應（沉澱與氧化還原）</span></div></div>
           <div class="q-prompt">${formatChemText(q.prompt)}</div>
           <div class="lab-bench">
             <div class="beaker-stage">
@@ -2297,11 +2510,11 @@
               <div id="lab-readout" class="lab-readout">${formatChemText(q.initLabel)}</div>
             </div>
             <div class="lab-controls">
-              <div style="font-size:14px; color:var(--text-sub);">請從下方試劑架選擇一種試劑加入燒杯觀察反應：</div>
+              <div style="font-size:14px; color:var(--text-secondary);">請由下方試劑選項擇一加入燒杯，觀察實驗變化：</div>
               <div class="reagent-buttons" style="flex-direction:column;">
                 ${reagents.map(r => `
                   <button class="btn" style="justify-content:flex-start;" onclick="triggerBeakerReaction('${r.id}')">
-                    🧫 ${formatChemText(r.label)}
+                    ${formatChemText(r.label)}
                   </button>
                 `).join("")}
               </div>
@@ -2354,7 +2567,7 @@
       const heightPct = Math.min(88, Math.max(22, (total / 240) * 85));
       const liq = document.getElementById("beaker-liq");
       liq.style.height = `${heightPct}%`;
-      liq.style.backgroundColor = `rgba(56, 189, 248, ${Math.min(0.85, 0.35 + pct / 100)})`;
+      liq.style.backgroundColor = `rgba(14, 116, 144, ${Math.min(0.82, 0.32 + pct / 100)})`;
     }
 
     function submitWtLab() {
@@ -2363,7 +2576,7 @@
       const total = solute + solvent;
       const pct = total > 0 ? (solute / total) * 100 : 0;
       const isCorrect = Math.abs(pct - q.targetPct) < 0.15 && solute > 0;
-      handleAnswer(isCorrect, `目標濃度為 ${q.targetPct}%（你的調配結果：${pct.toFixed(1)}%）`);
+      handleAnswer(isCorrect, `目標濃度為 ${q.targetPct}%（目前調配結果：${pct.toFixed(1)}%）`);
     }
 
     function adjustMolarLab(ctrlIdx) {
@@ -2385,7 +2598,7 @@
       const heightPct = Math.min(88, Math.max(20, (vol / 4.5) * 85));
       const liq = document.getElementById("beaker-liq");
       liq.style.height = `${heightPct}%`;
-      liq.style.backgroundColor = `rgba(52, 211, 153, ${Math.min(0.85, 0.3 + molar * 0.25)})`;
+      liq.style.backgroundColor = `rgba(15, 118, 110, ${Math.min(0.82, 0.28 + molar * 0.25)})`;
     }
 
     function submitMolarLab() {
@@ -2396,7 +2609,7 @@
       const volOk = q.targetVol === null ? true : Math.abs(vol - q.targetVol) < 0.05;
       const isCorrect = molarOk && volOk;
       const expectStr = q.targetVol ? `${q.targetM} M 且總體積 ${q.targetVol.toFixed(1)} L` : `${q.targetM} M`;
-      handleAnswer(isCorrect, `目標條件：${expectStr}（你的結果：${molar.toFixed(2)} M，${vol.toFixed(1)} L）`);
+      handleAnswer(isCorrect, `目標條件：${expectStr}（目前結果：${molar.toFixed(2)} M，${vol.toFixed(1)} L）`);
     }
 
     function adjustPH(delta) {
@@ -2407,14 +2620,13 @@
 
     function getIndicatorStyle(indicator, ph) {
       if (indicator === "phenolphthalein") {
-        if (ph < 8) return { color: "rgba(226, 232, 240, 0.28)", name: "無色（酸性／中性）" };
-        if (ph === 8) return { color: "rgba(244, 114, 182, 0.38)", name: "極淡粉紅（剛轉鹼）" };
-        return { color: "rgba(236, 72, 153, 0.8)", name: "鮮明粉紅色（鹼性）" };
+        if (ph < 8) return { color: "rgba(203, 213, 225, 0.3)", name: "無色（酸性／中性）" };
+        if (ph === 8) return { color: "rgba(244, 114, 182, 0.35)", name: "淡粉紅色（微鹼）" };
+        return { color: "rgba(219, 39, 119, 0.72)", name: "粉紅色（鹼性）" };
       }
-      // litmus 石蕊
-      if (ph <= 6) return { color: "rgba(248, 113, 113, 0.78)", name: "紅色（酸性）" };
-      if (ph === 7) return { color: "rgba(167, 139, 250, 0.78)", name: "紫色（中性）" };
-      return { color: "rgba(56, 189, 248, 0.8)", name: "藍色（鹼性）" };
+      if (ph <= 6) return { color: "rgba(220, 38, 38, 0.7)", name: "紅色（酸性）" };
+      if (ph === 7) return { color: "rgba(124, 58, 237, 0.7)", name: "紫色（中性）" };
+      return { color: "rgba(37, 99, 235, 0.74)", name: "藍色（鹼性）" };
     }
 
     function updatePHLabUI() {
@@ -2429,7 +2641,7 @@
     function submitPHLab() {
       const q = state.queue[state.qIndex];
       const isCorrect = q.checkFn(state.lab.ph);
-      handleAnswer(isCorrect, `目標狀態：${q.targetDesc}（你停在 pH ${state.lab.ph}）`);
+      handleAnswer(isCorrect, `目標狀態：${q.targetDesc}（目前停在 pH ${state.lab.ph}）`);
     }
 
     function triggerBeakerReaction(reagentId) {
@@ -2442,10 +2654,9 @@
       liq.style.backgroundColor = r.resultColor;
       prec.className = "precipitate-layer";
       if (r.effect === "white") prec.classList.add("white");
-      if (r.effect === "copper") prec.classList.add("copper");
+      if (r.effect !== "white" && r.effect !== "none") prec.classList.add(r.effect);
       document.getElementById("lab-readout").textContent = r.resultText;
 
-      // 稍微停頓讓學生看見燒杯變化與沉澱動畫再進行判定
       stopTimer();
       const buttons = document.querySelectorAll("#stage-arena .btn");
       buttons.forEach(b => b.disabled = true);
@@ -2457,7 +2668,7 @@
     }
 
     /* =========================================================================
-       6. 作答判定（答對直接進入下一題，答錯才顯示回饋解析彈窗）與結算報告
+       6. 作答判定（答對直接進入下一題，答錯才顯示觀念解析彈窗）與測驗報告
        ========================================================================= */
     function advanceToNext() {
       if (state.hp <= 0 || state.qIndex >= state.queue.length - 1) {
@@ -2473,7 +2684,7 @@
       const q = state.queue[state.qIndex];
       state.unitStats[q.unit].total++;
 
-      const bossBanner = document.getElementById("boss-banner");
+      const unitBanner = document.getElementById("unit-banner");
 
       if (isCorrect) {
         state.unitStats[q.unit].correct++;
@@ -2490,12 +2701,13 @@
           state.catalyst = Math.min(100, state.catalyst + 35);
         }
 
-        bossBanner.classList.remove("hit");
-        void bossBanner.offsetWidth;
-        bossBanner.classList.add("hit");
+        unitBanner.classList.remove("hit");
+        void unitBanner.offsetWidth;
+        unitBanner.classList.add("hit");
+        setTimeout(() => unitBanner.classList.remove("hit"), 450);
 
         updateHUD();
-        showToast(`✅ 答對了！獲得 +${gained} 分`, 1300);
+        showToast(`答對（+${gained} 分）`, 1200);
         advanceToNext();
         return;
       }
@@ -2504,9 +2716,9 @@
       state.hp = Math.max(0, state.hp - 1);
       state.combo = 0;
       state.wrongList.push({
-        unitName: BOSS_META[q.unit].unit,
+        unitName: UNIT_META[q.unit].unit,
         prompt: q.prompt,
-        sample: q.sample || "",
+        sample: q.subtype === "choice" ? "" : q.sample || "",
         answerSummary,
         explanation: q.explanation
       });
@@ -2514,14 +2726,14 @@
       const statusEl = document.getElementById("modal-status");
       const titleEl = document.getElementById("modal-title");
       statusEl.className = "modal-status status-err";
-      statusEl.textContent = "❌ 實驗發生偏差（生命值 −1）";
-      titleEl.textContent = "🧪 實驗室筆記：觀念解析";
+      statusEl.textContent = "答題未通過（容錯次數 −1）";
+      titleEl.textContent = "觀念解析";
 
       document.getElementById("modal-answer").innerHTML = formatChemText(answerSummary);
       document.getElementById("modal-note").innerHTML = formatChemText(q.explanation);
 
       const isEnding = state.hp <= 0 || state.qIndex >= state.queue.length - 1;
-      document.getElementById("modal-next-btn").textContent = isEnding ? "查看實驗結算報告 →" : "理解觀念，繼續實驗 →";
+      document.getElementById("modal-next-btn").textContent = isEnding ? "檢視測驗報告 →" : "繼續下一題 →";
 
       updateHUD();
       document.getElementById("feedback-modal").classList.add("open");
@@ -2536,40 +2748,34 @@
       stopTimer();
       switchScreen("screen-report");
 
-      const totalAnswered =
-        state.unitStats.stage1.total +
-        state.unitStats.stage2.total +
-        state.unitStats.stage3.total;
-      const totalCorrect =
-        state.unitStats.stage1.correct +
-        state.unitStats.stage2.correct +
-        state.unitStats.stage3.correct;
+      const totalAnswered = UNIT_KEYS.reduce((n, u) => n + state.unitStats[u].total, 0);
+      const totalCorrect = UNIT_KEYS.reduce((n, u) => n + state.unitStats[u].correct, 0);
       const acc = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
 
-      let rank = "C", rankTitle = "見習學徒（建議多複習實驗室筆記！）";
-      if (acc >= 90 && state.hp > 0) { rank = "S"; rankTitle = "首席煉金術師（觀念極度穩固！）"; }
-      else if (acc >= 75) { rank = "A"; rankTitle = "進階藥劑師（掌握度優良！）"; }
-      else if (acc >= 55) { rank = "B"; rankTitle = "實驗室研究員（再補強易錯點！）"; }
+      let rank = "C", rankTitle = "待加強 — 建議重溫下方錯題解析";
+      if (acc >= 90 && state.hp > 0) { rank = "S"; rankTitle = "精熟 — 核心觀念掌握穩固"; }
+      else if (acc >= 75) { rank = "A"; rankTitle = "優良 — 整體觀念表現良好"; }
+      else if (acc >= 55) { rank = "B"; rankTitle = "基礎 — 建議針對錯題加強複習"; }
 
       document.getElementById("report-heading").textContent =
-        state.hp > 0 ? "🎉 試煉通關！迷思魔王已被淨化" : "🧪 體力耗盡，但實驗筆記已完整收錄！";
+        state.hp > 0 ? "演練完成" : "演練結束（錯誤率過高）";
       document.getElementById("report-rank").textContent = rank;
       document.getElementById("report-rank-title").textContent = rankTitle;
       document.getElementById("rep-score").textContent = state.score;
       document.getElementById("rep-acc").textContent = `${acc}%`;
       document.getElementById("rep-combo").textContent = state.maxCombo;
 
-      // 繪製三大單元雷達圖與進度條
-      const pcts = ["stage1", "stage2", "stage3"].map(u => {
+      const pcts = UNIT_KEYS.map(u => {
         const st = state.unitStats[u];
         return st.total > 0 ? Math.round((st.correct / st.total) * 100) : null;
       });
       renderRadarChart(pcts);
 
       const unitLabels = [
-        { key: "stage1", label: "一、物質的組成", color: "var(--accent-blue)" },
-        { key: "stage2", label: "二、物質的構造與反應", color: "var(--accent-purple)" },
-        { key: "stage3", label: "三、溶液與化學反應", color: "var(--accent-green)" }
+        { key: "stage1", label: "一、物質的組成", color: "var(--navy)" },
+        { key: "stage2", label: "二、物質間的反應", color: "var(--indigo)" },
+        { key: "stage3", label: "三、溶液與化學反應", color: "var(--teal)" },
+        { key: "stage4", label: "四、生活中的化學", color: "var(--plum)" }
       ];
 
       document.getElementById("mastery-bars").innerHTML = unitLabels.map((u, idx) => {
@@ -2588,19 +2794,18 @@
         `;
       }).join("");
 
-      // 錯題回顧區
       const wrongSec = document.getElementById("wrong-review-section");
       if (state.wrongList.length === 0) {
-        wrongSec.innerHTML = `<div class="lab-note" style="border-left-color:var(--accent-green); text-align:center;">🌟 太強了！本次試煉全數答對，沒有任何迷思錯題！</div>`;
+        wrongSec.innerHTML = `<div class="lab-note" style="border-left-color:var(--teal); text-align:center;">本次演練全數答對，無錯題紀錄。</div>`;
       } else {
         wrongSec.innerHTML = `
-          <h3 style="margin-top:16px; font-size:17px;">📝 本次錯題實驗室筆記（共 ${state.wrongList.length} 題）</h3>
+          <h3 style="margin-top:18px; font-size:16.5px; color:var(--text-primary);">錯題觀念整理（共 ${state.wrongList.length} 題）</h3>
           <div class="wrong-list">
             ${state.wrongList.map((w, i) => `
               <div class="wrong-item">
-                <div style="color:var(--accent-orange); font-weight:700; margin-bottom:4px;">${i + 1}. [${w.unitName}] ${formatChemText(w.sample || w.prompt)}</div>
-                <div style="color:var(--accent-blue); font-size:13px; margin-bottom:6px;">${formatChemText(w.answerSummary)}</div>
-                <div style="color:var(--text-main);">${formatChemText(w.explanation)}</div>
+                <div style="color:var(--text-primary); font-weight:700; margin-bottom:4px;">${i + 1}. [${w.unitName}] ${formatChemText(w.sample || w.prompt)}</div>
+                <div style="color:var(--navy); font-size:13px; font-weight:600; margin-bottom:6px;">${formatChemText(w.answerSummary)}</div>
+                <div style="color:var(--text-secondary);">${formatChemText(w.explanation)}</div>
               </div>
             `).join("")}
           </div>
@@ -2610,19 +2815,18 @@
 
     function renderRadarChart(pcts) {
       const svg = document.getElementById("radar-svg");
-      const cx = 120, cy = 118, r = 72;
-      // 三角形三個頂點：上(物質組成)、右下(構造反應)、左下(溶液反應)
-      const angles = [-Math.PI / 2, Math.PI / 6, (5 * Math.PI) / 6];
+      const cx = 150, cy = 112, r = 72;
+      const angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
       const pt = (ang, ratio) => [cx + Math.cos(ang) * r * ratio, cy + Math.sin(ang) * r * ratio];
 
       const rings = [0.33, 0.66, 1].map(ratio => {
         const pts = angles.map(a => pt(a, ratio).join(",")).join(" ");
-        return `<polygon points="${pts}" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1" />`;
+        return `<polygon points="${pts}" fill="none" stroke="#cbd5e1" stroke-width="1" />`;
       }).join("");
 
       const axes = angles.map(a => {
         const [x, y] = pt(a, 1);
-        return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(148,163,184,0.25)" />`;
+        return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#cbd5e1" />`;
       }).join("");
 
       const dataPts = angles.map((a, i) => {
@@ -2633,16 +2837,17 @@
       svg.innerHTML = `
         ${rings}
         ${axes}
-        <polygon points="${dataPts}" fill="rgba(56, 189, 248, 0.28)" stroke="#38bdf8" stroke-width="2.5" />
-        <text x="120" y="28" fill="#cbd5e1" font-size="12" text-anchor="middle" font-weight="700">物質組成</text>
-        <text x="206" y="176" fill="#cbd5e1" font-size="12" text-anchor="middle" font-weight="700">構造與反應</text>
-        <text x="34" y="176" fill="#cbd5e1" font-size="12" text-anchor="middle" font-weight="700">溶液與酸鹼</text>
+        <polygon points="${dataPts}" fill="rgba(30, 58, 95, 0.2)" stroke="#1e3a5f" stroke-width="2" />
+        <text x="150" y="28" fill="#334155" font-size="12" text-anchor="middle" font-weight="700">物質組成</text>
+        <text x="230" y="116" fill="#334155" font-size="12" text-anchor="start" font-weight="700">構造與反應</text>
+        <text x="150" y="203" fill="#334155" font-size="12" text-anchor="middle" font-weight="700">溶液與酸鹼</text>
+        <text x="75" y="116" fill="#334155" font-size="12" text-anchor="end" font-weight="700">生活中的化學</text>
       `;
     }
 
     function copyReportText() {
-      const totalAnswered = state.unitStats.stage1.total + state.unitStats.stage2.total + state.unitStats.stage3.total;
-      const totalCorrect = state.unitStats.stage1.correct + state.unitStats.stage2.correct + state.unitStats.stage3.correct;
+      const totalAnswered = UNIT_KEYS.reduce((n, u) => n + state.unitStats[u].total, 0);
+      const totalCorrect = UNIT_KEYS.reduce((n, u) => n + state.unitStats[u].correct, 0);
       const acc = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
       const rank = document.getElementById("report-rank").textContent;
 
@@ -2652,33 +2857,35 @@
       };
 
       const modeName = {
-        all: "學測真題練習（三關連戰）",
-        stage1: "第一關：物質分類與分離塔",
-        stage2: "第二關：微觀粒子反應爐",
-        stage3: "第三關：溶液調配與酸鹼戰"
+        all: "四單元綜合評量",
+        stage1: "第一關：物質分類與分離",
+        stage2: "第二關：微觀粒子與反應式",
+        stage3: "第三關：溶液濃度與酸鹼反應",
+        stage4: "第四關：生活中的化學"
       }[state.mode];
 
       const reportStr = [
-        `【煉金實驗室：高一必修化學試煉戰報】`,
-        `挑戰模式：${modeName}`,
-        `評級：${rank} 級 ｜ 總分：${state.score} ｜ 正確率：${acc}% ｜ 最高連擊：${state.maxCombo}`,
+        `【核心觀念演練摘要】`,
+        `測驗項目：${modeName}`,
+        `評級：${rank} 級 ｜ 總分：${state.score} ｜ 正確率：${acc}% ｜ 最高連對：${state.maxCombo}`,
         `--- 各單元掌握度 ---`,
         fmtUnit("stage1", "1. 物質的組成"),
-        fmtUnit("stage2", "2. 物質的構造與反應"),
+        fmtUnit("stage2", "2. 物質間的反應"),
         fmtUnit("stage3", "3. 溶液與化學反應"),
+        fmtUnit("stage4", "4. 生活中的化學"),
         state.wrongList.length > 0
-          ? `需加強重點：${state.wrongList.map(w => w.unitName).filter((v, i, a) => a.indexOf(v) === i).join("、")}（共 ${state.wrongList.length} 題已閱讀解析）`
-          : `表現優異：全數答對無錯題！`
+          ? `建議複習單元：${state.wrongList.map(w => w.unitName).filter((v, i, a) => a.indexOf(v) === i).join("、")}（錯題共 ${state.wrongList.length} 題）`
+          : `測驗表現：全數答對，無錯題紀錄。`
       ].join("\n");
 
       navigator.clipboard.writeText(reportStr).then(() => {
-        showToast("✅ 已複製學習歷程戰報，可直接貼至 Google Classroom！", 2600);
+        showToast("已複製測驗摘要至剪貼簿", 2200);
       }).catch(() => {
-        prompt("請手動複製下方戰報文字：", reportStr);
+        prompt("請複製以下測驗摘要：", reportStr);
       });
     }
 
-    function showToast(msg, duration = 2200) {
+    function showToast(msg, duration = 2000) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
@@ -2690,3 +2897,23 @@
   </script>
 </body>
 </html>
+<!-- meow! -->
+<!-- meow! -->
+<!-- meow! -->
+<!-- meow! -->
+<!-- meow! -->
+<!-- meow! -->
+<!-- meow! -->
+<!-- gemini再給我罷工啊 什麼鬼流量過高 嗚嗚嗚嗚嗚嗚嗚 -->
+<!-- 只好嚴肅交給claude了 -->
+<!-- meow! -->
+<!-- meow! -->
+<!-- meow! -->
+<!-- meow! -->
+<!-- meow! -->
+<!-- meow! -->
+<!-- meow! -->
+<!-- meow! -->
+<!-- meow! -->
+<!-- meow! -->
+<!-- meow! -->
